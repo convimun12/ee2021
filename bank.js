@@ -1,1261 +1,1261 @@
 const BANK = {
- "sections": [
-  {
-   "id": "1.1",
-   "title": "Bộ giảm áp cấp cho động cơ một chiều",
-   "short": "Giảm áp động cơ",
-   "fig": "motor",
-   "part": 0,
-   "first": 1,
-   "last": 8
-  },
-  {
-   "id": "1.2",
-   "title": "Bộ tăng áp hãm tái sinh",
-   "short": "Tăng áp tái sinh",
-   "fig": "regen",
-   "part": 0,
-   "first": 9,
-   "last": 14
-  },
-  {
-   "id": "1.3",
-   "title": "Bộ biến đổi kép đảo dòng",
-   "short": "Kép đảo dòng",
-   "fig": "reversible",
-   "part": 0,
-   "first": 15,
-   "last": 20
-  },
-  {
-   "id": "1.4",
-   "title": "Bộ biến đổi kép đảo áp",
-   "short": "Kép đảo áp",
-   "fig": "voltage",
-   "part": 0,
-   "first": 21,
-   "last": 25
-  },
-  {
-   "id": "1.5",
-   "title": "Cầu H một chiều làm việc ở bốn góc phần tư",
-   "short": "Cầu H bốn góc",
-   "fig": "bridge",
-   "part": 0,
-   "first": 26,
-   "last": 30
-  },
-  {
-   "id": "1.6",
-   "title": "Bộ nguồn giảm áp Buck",
-   "short": "Buck",
-   "fig": "buck",
-   "part": 0,
-   "first": 31,
-   "last": 46
-  },
-  {
-   "id": "1.7",
-   "title": "Bộ nguồn tăng áp Boost",
-   "short": "Boost",
-   "fig": "boost",
-   "part": 0,
-   "first": 47,
-   "last": 57
-  },
-  {
-   "id": "1.8",
-   "title": "Bộ nguồn tăng giảm áp đảo cực Buck–Boost",
-   "short": "Buck–Boost đảo cực",
-   "fig": "inv",
-   "part": 0,
-   "first": 58,
-   "last": 68
-  },
-  {
-   "id": "2.1",
-   "title": "Nghịch lưu áp một pha bán cầu",
-   "short": "Bán cầu một pha",
-   "fig": "half",
-   "part": 1,
-   "first": 69,
-   "last": 78
-  },
-  {
-   "id": "2.2",
-   "title": "Cầu H một pha điều khiển sóng vuông",
-   "short": "Cầu H sóng vuông",
-   "fig": "bridge",
-   "part": 1,
-   "first": 79,
-   "last": 90
-  },
-  {
-   "id": "2.3",
-   "title": "Cầu H điều chế SinPWM lưỡng cực",
-   "short": "PWM lưỡng cực",
-   "fig": "bridge",
-   "part": 1,
-   "first": 91,
-   "last": 99
-  },
-  {
-   "id": "2.4",
-   "title": "Cầu H điều chế SinPWM đơn cực",
-   "short": "PWM đơn cực",
-   "fig": "bridge",
-   "part": 1,
-   "first": 100,
-   "last": 107
-  },
-  {
-   "id": "2.5",
-   "title": "Nghịch lưu ba pha sáu bước, tải sao",
-   "short": "Sáu bước nối sao",
-   "fig": "three",
-   "part": 1,
-   "first": 108,
-   "last": 117
-  },
-  {
-   "id": "2.6",
-   "title": "Nghịch lưu ba pha sáu bước, tải tam giác",
-   "short": "Sáu bước tam giác",
-   "fig": "delta",
-   "part": 1,
-   "first": 118,
-   "last": 123
-  },
-  {
-   "id": "2.7",
-   "title": "Nghịch lưu áp ba pha điều chế SinPWM",
-   "short": "SinPWM ba pha",
-   "fig": "three",
-   "part": 1,
-   "first": 124,
-   "last": 136
-  }
- ],
- "items": [
-  {
-   "id": 1,
-   "s": "1.1",
-   "q": "Phân tích hoạt động của bộ giảm áp tải R–L–E trong một chu kỳ dòng liên tục. Vì sao dòng vẫn chạy khi ngắt S?",
-   "a": "Khi S đóng, dòng đi từ cực dương P qua S, R, L, E rồi về cực âm N. Diode D[0] bị phân cực ngược, u[t] = U và dòng tăng nếu U > E + Ri[t].\nKhi S ngắt, L duy trì chiều dòng nên D[0] dẫn theo vòng N → D[0] → R → L → E → N. Điện áp hai đầu tải gần bằng 0, nhưng u[L] = −E − Ri[t] vẫn làm dòng giảm."
-  },
-  {
-   "id": 2,
-   "s": "1.1",
-   "q": "Tỉ số đóng D quyết định điện áp trung bình và tốc độ động cơ như thế nào?",
-   "a": "D = t[on]/T là phần chu kỳ S nhận lệnh đóng. Ở chế độ dòng liên tục, tải nhận U trong DT và 0 trong thời gian còn lại nên U[t] = DU. Với từ thông không đổi, E = KΦω = DU − RI[t]. Vì vậy, nếu mômen tải gần như giữ nguyên thì tăng D làm tốc độ xác lập tăng."
-  },
-  {
-   "id": 3,
-   "s": "1.1",
-   "q": "Vì sao có thể coi sức điện động E không đổi trong một chu kỳ đóng cắt, dù dòng phần ứng vẫn nhấp nhô?",
-   "a": "Quán tính cơ làm tốc độ thay đổi chậm hơn nhiều so với dòng điện. Khi từ thông được giữ cố định, E tỉ lệ với tốc độ nên gần như không đổi trong một chu kỳ. Trong khi đó, điện áp trên L đổi ngay khi chuyển mạch nên dòng và mômen điện từ vẫn có gợn."
-  },
-  {
-   "id": 4,
-   "s": "1.1",
-   "q": "Khi dòng phần ứng gián đoạn, điện áp tải trong khoảng thứ ba bằng bao nhiêu? Vì sao công thức U[t] = DU mất chính xác?",
-   "a": "Gọi t[2] là thời điểm dòng giảm về 0 sau khi S ngắt. Từ t[2] đến T, cả S và D[0] đều khóa, dòng và đạo hàm dòng đều bằng 0 nên R và L không còn sụt áp. Hai đầu tải vẫn có điện áp E của động cơ. Lấy trung bình ba khoảng cho U[t] = DU + E(1 − t[2]/T)."
-  },
-  {
-   "id": 5,
-   "s": "1.1",
-   "q": "Vì sao giảm tải cơ dễ làm dòng phần ứng gián đoạn? Điều này ảnh hưởng thế nào đến truyền động tốc độ thấp?",
-   "a": "Khi mômen cản giảm, dòng trung bình cần thiết cũng giảm. Nếu độ gợn còn lớn, dòng chạm 0 trước xung kế tiếp và diode ngăn dòng đảo chiều. Mômen điện từ khi ấy xuất hiện theo từng xung, dễ gây rung ở tốc độ thấp. Tăng điện cảm nối tiếp hoặc tăng tần số băm giúp thu hẹp khoảng dòng bằng 0. Gọi t[2] là thời điểm dòng về 0 trong DCM, ta có các trạng thái sau.",
-   "table": "motor"
-  },
-  {
-   "id": 6,
-   "s": "1.1",
-   "q": "Tại sao động cơ có thể nhận dòng gần liên tục trong khi dòng lấy từ nguồn lại có dạng xung? Bộ lọc vào có tác dụng gì?",
-   "a": "Khi S dẫn, nguồn cấp toàn bộ dòng phần ứng. Khi S ngắt, dòng khép vòng qua D[0] nên dòng qua cổng vào của bộ băm bằng 0. Tụ lọc gần khóa cung cấp phần dòng xung, còn cuộn cảm đầu vào hạn chế biến thiên dòng trên đường cấp. Nhờ đó điện áp nguồn ít nhấp nhô hơn."
-  },
-  {
-   "id": 7,
-   "s": "1.1",
-   "q": "Nếu bỏ diode tự do hoặc mắc ngược cực diode thì hậu quả khác nhau thế nào?",
-   "a": "Nếu thiếu diode, khi S ngắt, dòng phần ứng chỉ còn đường qua các phần tử ký sinh. Điện áp có thể tăng mạnh và làm hỏng khóa. Nếu đảo cực D[0], diode lại dẫn khi S đóng, tạo đường ngắn mạch qua nguồn và S. Chiều mắc đúng phải cho dòng tự do đi từ N lên đầu dương tải."
-  },
-  {
-   "id": 8,
-   "s": "1.1",
-   "q": "Khi nào chỉ cần bộ giảm áp một khóa để điều tốc? Nêu giới hạn khi cần dừng nhanh.",
-   "a": "Quạt DC chỉ chạy một chiều và được phép giảm tốc tự nhiên có thể dùng bộ giảm áp. S và D[0] cho dòng phần ứng dương, điện áp trung bình không âm nên mạch làm việc ở góc phần tư I. Giảm D làm giảm mômen kéo, nhưng cấu trúc này không tạo được dòng âm để hãm tái sinh khi động cơ vẫn quay thuận."
-  },
-  {
-   "id": 9,
-   "s": "1.2",
-   "q": "Trong chế độ hãm tái sinh, năng lượng từ đâu đến và dòng đi theo đường nào khi đóng, ngắt S?",
-   "a": "Động cơ đang quay hoạt động như máy phát. Khi S đóng, dòng phát đi từ cực dương E qua L, R, S về cực âm E. Diode D[0] khóa, u[t] ≈ 0 và L tích năng lượng nếu E > Ri.\nKhi S ngắt, dòng đi từ E qua L, R, D[0] vào cực dương P của nguồn U rồi qua N về E. Cuộn cảm nhả năng lượng cùng với máy phát, đưa công suất về phía nguồn."
-  },
-  {
-   "id": 10,
-   "s": "1.2",
-   "q": "Vì sao động cơ có E nhỏ hơn U vẫn đẩy được dòng về nguồn? D có ý nghĩa gì trong quá trình này?",
-   "a": "Khi S ngắt, L tạo điện áp có chiều hỗ trợ E để duy trì dòng. Nếu dòng phát có giá trị trung bình I[g] và liên tục, cân bằng điện áp trên L cho E − RI[g] = (1 − D)U. Bỏ qua R, ta được U = E/(1 − D). Mạch tăng mức điện áp ở phía nhận nhờ tích và nhả năng lượng theo chu kỳ."
-  },
-  {
-   "id": 11,
-   "s": "1.2",
-   "q": "Trên đồ thị có trục ngang U[t] và trục đứng I[t], hãm tái sinh khi quay thuận thuộc góc nào? Vì sao hình mạch có thể vẽ dòng dương?",
-   "a": "Quy ước I[t] dương khi đi vào cực dương động cơ thì lúc hãm, U[t] > 0 và I[t] < 0. Điểm làm việc nằm ở góc IV trên hệ trục đã nêu, công suất tại cổng động cơ âm. Nếu mũi tên dòng phát hướng ra khỏi động cơ, số đo I[g] = −I[t] lại dương. Chiều năng lượng vẫn giữ nguyên."
-  },
-  {
-   "id": 12,
-   "s": "1.2",
-   "q": "Điều gì xảy ra khi dòng phát về 0 trước lần đóng S kế tiếp? So sánh hãm ở CCM và DCM.",
-   "a": "Sau khi dòng về 0, D[0] tự khóa, S chưa đóng nên máy phát tạm thời hở mạch và u[t] = E nếu 0 < E < U. Trong DCM, mômen hãm mất đi ở khoảng này, nên quan hệ giữa D và dòng hãm phụ thuộc tải. Trong CCM, dòng phát được duy trì, mômen hãm thường đều hơn."
-  },
-  {
-   "id": 13,
-   "s": "1.2",
-   "q": "Tại sao không thể duy trì hãm tái sinh đến lúc xe đứng yên chỉ bằng cách tăng D?",
-   "a": "Khi tốc độ giảm, E và công suất cơ có thể thu hồi đều giảm. Tăng D kéo dài thời gian tích năng lượng nhưng đồng thời rút ngắn thời gian trả dòng về nguồn. Ở tốc độ bằng 0, sức điện động do quay bằng 0. Vì vậy phải dùng cơ cấu hãm khác nếu cần giữ xe đứng yên."
-  },
-  {
-   "id": 14,
-   "s": "1.2",
-   "q": "So sánh hãm tái sinh với hãm bằng điện trở khi hạ tải trên cơ cấu nâng.",
-   "a": "Khi hạ tải, thế năng có thể biến thành điện năng. Nếu pin hoặc bộ biến đổi phía nguồn nhận được công suất, hãm tái sinh tiết kiệm năng lượng nhưng cần kiểm soát dòng nạp. Khi phía nguồn không nhận được, tụ DC tích điện và điện áp tăng. Bộ băm hãm với điện trở tiêu tán năng lượng thành nhiệt, đổi lại phải chọn đủ công suất nhiệt cho chu kỳ hạ tải."
-  },
-  {
-   "id": 15,
-   "s": "1.3",
-   "q": "Phân tích phần tử thực sự dẫn ở hai trạng thái kích của bộ đảo dòng khi dòng tải dương và khi dòng tải âm.",
-   "a": "Gọi A là điểm giữa S[1] và S[4], dòng dương đi từ A qua tải về N. Khi kích S[1], dòng dương đi P → S[1] → A → tải → N, còn dòng âm đi N → tải → A → D[1] → P. Cả hai trường hợp đều có u[t] = U.\nKhi kích S[4], dòng dương đi N → D[4] → A → tải → N, còn dòng âm đi N → tải → A → S[4] → N. Khi ấy u[t] = 0."
-  },
-  {
-   "id": 16,
-   "s": "1.3",
-   "q": "Cả bộ giảm áp và bộ đảo dòng đều có U[t] = DU. Vì sao phải dùng thêm một khóa công suất?",
-   "a": "Công thức điện áp chỉ cho biết hai mức 0 và U được duy trì bao lâu. Bộ giảm áp một khóa chặn dòng âm, trong khi S[4] và D[1] của bộ đảo dòng tạo đường tích năng lượng và trả năng lượng về nguồn. Nhờ đó cùng một chiều điện áp, động cơ có thể chuyển từ kéo sang hãm mà không cần đảo dây."
-  },
-  {
-   "id": 17,
-   "s": "1.3",
-   "q": "Giữ tốc độ gần như không đổi, phải thay đổi D thế nào để chuyển từ kéo sang hãm?",
-   "a": "Với D là tỉ lệ thời gian chọn nhánh trên, dòng trung bình xác lập thỏa RI[t] = DU − E. Khi DU > E, dòng dương tạo mômen kéo. Giảm D để DU < E làm dòng tiến về giá trị âm và tạo mômen hãm. Vì có L, dòng phải đi qua 0 trước khi đổi dấu."
-  },
-  {
-   "id": 18,
-   "s": "1.3",
-   "q": "Dòng tải đi qua 0 trong chu kỳ có đồng nghĩa với DCM không?",
-   "a": "DCM đòi hỏi có một khoảng thời gian hữu hạn mà dòng bằng 0. Ở bộ đảo dòng kích bổ sung lý tưởng, khi dòng đi qua 0, đường dẫn có thể chuyển ngay từ diode sang transistor hoặc ngược lại. Vì vậy việc cắt trục 0 tại một thời điểm vẫn phù hợp với chế độ dòng liên tục hai chiều."
-  },
-  {
-   "id": 19,
-   "s": "1.3",
-   "q": "Nếu dòng trung bình bằng 0, có thể kết luận linh kiện không nóng và nguồn không cấp công suất không?",
-   "a": "Dòng có thể dao động quanh 0 nên giá trị hiệu dụng vẫn khác 0. Điện trở phần ứng sinh nhiệt theo RI[rms]² và các van vẫn có tổn hao dẫn, đóng cắt. Khi E không đổi, phần công suất cơ trung bình EI[t] bằng 0, nhưng nguồn vẫn phải bù tổn hao ở trạng thái xác lập."
-  },
-  {
-   "id": 20,
-   "s": "1.3",
-   "q": "Giải thích cách dùng một nhánh hai khóa nối pin điện áp thấp với thanh cái DC điện áp cao.",
-   "a": "Đặt cuộn cảm giữa pin và điểm giữa nhánh. Khi sạc pin, điều chế khóa trên để hạ áp từ thanh cái, dòng đi qua cuộn cảm vào pin. Khi pin cấp điện, khóa dưới tạo khoảng tích năng lượng rồi dòng đi qua diode trên về thanh cái. Một mạch đảm nhiệm cả hai chiều nên giảm số tầng chuyển đổi, đổi lại cần kiểm soát dòng sạc và xả.",
-   "table": "bid"
-  },
-  {
-   "id": 21,
-   "s": "1.4",
-   "q": "Với dòng tải từ A sang B, giải thích cách bộ đảo áp tạo +U và −U khi S[1], S[2] được kích đồng thời.",
-   "a": "Khi cả hai khóa dẫn, dòng đi P → S[1] → A → tải → B → S[2] → N, nên u[AB] = +U. Khi cả hai khóa ngắt, L duy trì dòng theo đường N → D[4] → A → tải → B → D[3] → P. Lúc này A nối với N, B nối với P nên u[AB] = −U và nguồn nhận năng lượng."
-  },
-  {
-   "id": 22,
-   "s": "1.4",
-   "q": "Giữ S[2] dẫn và điều chế S[1] thì điện áp thay đổi ra sao? Nếu giữ S[2] tắt thì sao?",
-   "a": "Khi S[2] dẫn, S[1] đóng tạo +U, còn khi S[1] ngắt dòng vòng qua D[4], tải và S[2] tạo 0. Do đó U[t] = DU.\nKhi S[2] tắt, S[1] đóng cho dòng vòng qua S[1], tải và D[3] tạo 0. S[1] ngắt thì D[4], D[3] trả dòng về nguồn ở mức −U. Với dòng liên tục, U[t] = −(1 − D)U."
-  },
-  {
-   "id": 23,
-   "s": "1.4",
-   "q": "Tại sao cùng một D mà cách kích đồng thời hai khóa lại cho điện áp khác cách giữ một khóa dẫn?",
-   "a": "Kích đồng thời tạo +U trong DT và −U trong (1 − D)T, do đó U[t] = (2D − 1)U khi dòng liên tục. Giữ S[2] dẫn thay mức −U bằng 0 nên U[t] = DU. Chẳng hạn D = 0,5 cho điện áp trung bình lần lượt bằng 0 và U/2 vì diện tích phần xung âm khác nhau."
-  },
-  {
-   "id": 24,
-   "s": "1.4",
-   "q": "Dòng có thể giữ dương mãi khi điện áp trung bình âm và tải chỉ gồm R, L hay không? Liên hệ DCM.",
-   "a": "Với tải RL thụ động ở xác lập tuần hoàn, U[t] = RI[t] nên không thể duy trì I[t] dương với U[t] âm. Năng lượng ban đầu của L chỉ duy trì dòng trong một thời gian. Khi dòng về 0, hai diode khóa và khoảng −U kết thúc. Muốn trả công suất lâu dài phải có nguồn năng lượng phía tải với cực tính thích hợp."
-  },
-  {
-   "id": 25,
-   "s": "1.4",
-   "q": "Nêu ứng dụng của bộ đảo áp và so sánh với bộ đảo dòng theo hai trục U[t] ngang, I[t] đứng.",
-   "a": "Bộ đảo áp làm việc ở góc I và II, phù hợp với cuộn kích từ cần dòng một chiều nhưng cần điện áp âm để khử từ nhanh. Bộ đảo dòng làm việc ở góc I và IV, phù hợp với động cơ quay thuận cần đảo chiều mômen. Hai mạch đều dùng hai khóa điều khiển, nhưng vị trí khóa và diode quyết định đại lượng được đổi dấu."
-  },
-  {
-   "id": 26,
-   "s": "1.5",
-   "q": "Vì sao cầu H cho phép đổi dấu độc lập điện áp và dòng điện? Hãy xác định đường dòng ứng với từng cặp chéo.",
-   "a": "Chọn S[1], S[2] tạo +U. Dòng dương đi P → S[1] → A → tải → B → S[2] → N, dòng âm đi N → D[2] → B → tải → A → D[1] → P.\nChọn S[3], S[4] tạo −U. Dòng âm đi P → S[3] → B → tải → A → S[4] → N, dòng dương đi N → D[4] → A → tải → B → D[3] → P. Cặp chéo đặt cực tính áp, còn dòng phụ thuộc năng lượng trong tải."
-  },
-  {
-   "id": 27,
-   "s": "1.5",
-   "q": "Giải thích ý nghĩa vật lý của bốn góc phần tư đối với truyền động có từ thông không đổi.",
-   "a": "Lấy U[t] làm trục ngang và I[t] làm trục đứng. Ở góc I và III, hai đại lượng cùng dấu nên tải nhận công suất DC. Ở góc II và IV, chúng trái dấu nên tải trả công suất DC. Với sụt áp phần ứng nhỏ, dấu áp phản ánh chiều quay và dấu dòng phản ánh chiều mômen. Khi đó I và III tương ứng kéo thuận và kéo ngược. Góc II ứng với hãm khi quay ngược, góc IV ứng với hãm khi quay thuận."
-  },
-  {
-   "id": 28,
-   "s": "1.5",
-   "q": "So sánh điều khiển cầu H bằng hai cặp chéo luân phiên với điều khiển giữ cố định một nhánh.",
-   "a": "Luân phiên hai cặp chéo tạo điện áp ±U, nên U[t] = (2D − 1)U. Giữ S[1] đóng rồi điều chế S[2] bổ sung với S[3] tạo +U và 0. Muốn tạo −U và 0, có thể giữ S[4] đóng rồi điều chế S[3] bổ sung với S[2]. Cách thứ hai giảm bước nhảy điện áp từ 2U xuống U và giảm số lần chuyển mạch của nhánh cố định."
-  },
-  {
-   "id": 29,
-   "s": "1.5",
-   "q": "Tại sao ra lệnh đảo áp đột ngột không làm động cơ đảo chiều quay ngay?",
-   "a": "Điện cảm giữ dòng theo chiều cũ ngay sau khi đổi điện áp. Trong khoảng này dòng đi qua diode và có thể trả năng lượng về thanh cái. Sau đó dòng đổi dấu, mômen đổi chiều, còn tốc độ giảm dần do quán tính. Đảo điện áp quá nhanh có thể làm dòng tăng mạnh vì điện áp đặt và sức điện động cùng tác dụng làm đổi dòng."
-  },
-  {
-   "id": 30,
-   "s": "1.5",
-   "q": "Chọn bộ băm cho quạt, xe chỉ chạy tiến có phanh tái sinh và trục servo phải quay hai chiều. Căn cứ nào quyết định chi phí?",
-   "a": "Quạt chỉ cần kéo thuận nên dùng một khóa và diode. Xe phải hãm khi chạy tiến cần nhánh đảo dòng hai khóa. Trục servo cần cả hai chiều quay và hai chiều mômen nên dùng cầu H bốn khóa. Khi cùng mức công suất và công nghệ, thêm khóa thường làm tăng chi phí mạch kích, bảo vệ và tản nhiệt. Đổi lại, cầu H đáp ứng đủ bốn chế độ."
-  },
-  {
-   "id": 31,
-   "s": "1.6",
-   "q": "Phân tích hai khoảng dẫn của Buck có lọc LC ở CCM. Tại sao điện áp tải không nhảy giữa 0 và U như điện áp nút chuyển mạch?",
-   "a": "Khi S đóng, dòng đi P → S → L → ngõ ra → N. Diode D[0] khóa, u[L] = U − U[o] nên dòng tăng. Khi S ngắt, dòng đi N → D[0] → L → ngõ ra → N, u[L] = −U[o] nên dòng giảm.\nNút trước L đổi mức giữa U và 0. Sau L, tụ C nhận hoặc cấp phần dòng chênh lệch với tải, vì vậy điện áp tải chỉ còn gợn nhỏ quanh U[o]."
-  },
-  {
-   "id": 32,
-   "s": "1.6",
-   "q": "Chứng minh quan hệ U[o] = DU bằng ý nghĩa vật lý của cân bằng volt–giây.",
-   "a": "Ở xác lập tuần hoàn, i[L] cuối chu kỳ bằng i[L] đầu chu kỳ. Vì u[L] = L di[L]/dt, tổng diện tích có dấu dưới đường u[L] phải bằng 0. Với Buck lý tưởng ở CCM, (U − U[o])DT = U[o](1 − D)T, suy ra U[o] = DU. Nếu hai diện tích chưa cân bằng, dòng sẽ trôi qua từng chu kỳ."
-  },
-  {
-   "id": 33,
-   "s": "1.6",
-   "q": "Vì sao dòng trung bình qua L bằng dòng tải nhưng dòng trung bình qua S lại nhỏ hơn?",
-   "a": "Tại ngõ ra, i[C] = i[L] − i[o]. Tụ trở về cùng điện áp sau mỗi chu kỳ nên tổng điện tích nạp và xả bằng nhau, suy ra I[L] = I[o]. Khóa chỉ mang i[L] trong DT. Với dòng tam giác ở CCM, trung bình dòng qua khóa trên cả chu kỳ bằng DI[o], phần còn lại do diode đảm nhiệm."
-  },
-  {
-   "id": 34,
-   "s": "1.6",
-   "q": "Tụ Buck có luôn nạp khi S đóng và xả khi S ngắt không? Xác định lúc điện áp tụ đạt cực trị.",
-   "a": "Tụ nạp khi i[L] > i[o] và xả khi i[L] < i[o]. Đầu khoảng S đóng, i[L] có thể vẫn nhỏ hơn dòng tải nên tụ còn xả. Bỏ qua điện trở nối tiếp của tụ, điện áp đạt cực tiểu khi i[L] cắt i[o] theo chiều tăng và đạt cực đại khi cắt theo chiều giảm."
-  },
-  {
-   "id": 35,
-   "s": "1.6",
-   "q": "Giải thích ảnh hưởng của D, L và tần số đóng cắt đến gợn dòng. Vì sao D = 0,5 là trường hợp đáng chú ý?",
-   "a": "Trong DT, dòng tăng một lượng Δi[L] = (U − U[o])D/(Lf[s]). Thay U[o] = DU được Δi[L] = UD(1 − D)/(Lf[s]). Với U, L và f[s] cố định, tích D(1 − D) lớn nhất tại D = 0,5. Tăng L hoặc f[s] làm gợn giảm, nhưng tăng L cũng làm dòng thay đổi chậm hơn khi tải tăng đột ngột."
-  },
-  {
-   "id": 36,
-   "s": "1.6",
-   "q": "Nhận biết CCM, biên dẫn và DCM trên dạng sóng Buck dùng diode. Suy ra dòng tải tới hạn.",
-   "a": "Trong CCM, đáy dòng I[L,min] = I[o] − Δi[L]/2 lớn hơn 0. Tại biên, dòng vừa về 0 đúng lúc chu kỳ mới bắt đầu, nên I[o,gh] = Δi[L]/2. Nếu dòng về 0 sớm hơn, diode tự khóa và có một khoảng cả S lẫn diode đều ngắt. Khi đó dòng qua L bằng 0 suốt một đoạn, đặc trưng của DCM."
-  },
-  {
-   "id": 37,
-   "s": "1.6",
-   "q": "Tại sao Buck chạy DCM có thể cho U[o] lớn hơn DU dù vẫn là mạch giảm áp?",
-   "a": "Gọi δT là thời gian diode dẫn. Trong khoảng trống, L không có dòng, u[L] = 0 và C một mình cấp tải. Cân bằng volt–giây cho U[o]/U = D/(D + δ). Vì D + δ < 1 nên U[o] > DU, nhưng δ > 0 vẫn bảo đảm U[o] < U. Tải thay đổi làm δ thay đổi nên D không còn quyết định duy nhất điện áp ra."
-  },
-  {
-   "id": 38,
-   "s": "1.6",
-   "q": "Tải thuần trở thay đổi thế nào sẽ đưa Buck từ CCM sang DCM? Liên hệ với nguồn nuôi vi xử lý.",
-   "a": "Khi R tăng, I[o] = U[o]/R giảm. Ở biên, thay I[o] = Δi[L]/2 cho L[gh] = (1 − D)R/(2f[s]). Với L cố định, tải càng nhẹ càng dễ vào DCM. Nguồn vi xử lý thường ưu tiên CCM khi xử lý nặng để hạn chế dòng đỉnh, còn khi nghỉ có thể dùng DCM kết hợp bỏ xung để giảm số lần đóng cắt."
-  },
-  {
-   "id": 39,
-   "s": "1.6",
-   "q": "Tại sao tăng điện dung chưa chắc giảm đáng kể độ gợn điện áp? Nêu cách chọn tụ có xét ESR.",
-   "a": "Gợn do thay đổi điện tích xấp xỉ Δi[L]/(8f[s]C) khi dòng tam giác ở CCM và dòng tải gần như không đổi. Điện trở nối tiếp tương đương ESR còn tạo một thành phần cỡ ESR × Δi[L]. Nếu thành phần này chi phối, tăng C ít cải thiện gợn. Khi chọn tụ cần xét cả ESR, dòng gợn hiệu dụng và điện áp định mức."
-  },
-  {
-   "id": 40,
-   "s": "1.6",
-   "q": "Giải thích diễn biến điện áp ra ngay sau khi tải tăng đột ngột. Hồi tiếp khôi phục điện áp bằng cách nào?",
-   "a": "Dòng L chưa thể tăng ngay nên C cấp phần thiếu, làm điện áp ra sụt. ESR gây bước sụt ban đầu, còn điện dung quyết định tốc độ sụt tiếp theo. Bộ điều khiển nhận sai lệch, tăng D để dòng L tăng, cấp tải và nạp bù tụ. Thời gian phục hồi phụ thuộc L, C, giới hạn dòng và tốc độ đáp ứng của vòng điều khiển."
-  },
-  {
-   "id": 41,
-   "s": "1.6",
-   "q": "So sánh điều khiển vòng hở, vòng kín và giải thích vì sao tăng độ lợi quá mức có thể gây dao động.",
-   "a": "Vòng hở cố định D nên điện áp ra biến thiên theo nguồn và sụt áp linh kiện. Vòng kín so sánh điện áp đo với giá trị đặt rồi điều chỉnh D để giảm sai lệch. Tuy nhiên, bộ lọc LC và quá trình cập nhật PWM gây trễ pha. Nếu độ lợi còn lớn tại tần số có trễ pha quá nhiều, hiệu chỉnh đến muộn có thể làm dao động tăng lên."
-  },
-  {
-   "id": 42,
-   "s": "1.6",
-   "q": "Lập mô hình từng khoảng của Buck và giải thích khi nào có thể thay bằng mô hình trung bình.",
-   "a": "Chọn i[L] và u[C] làm biến trạng thái. Khi S đóng, L di[L]/dt = U − u[C]. Khi S ngắt và diode dẫn, L di[L]/dt = −u[C]. Cả hai khoảng đều có C du[C]/dt = i[L] − u[C]/R. Lấy trung bình theo D và 1 − D cho mô hình mô tả biến thiên chậm ở CCM. Muốn xét gợn hoặc ứng suất tại cạnh xung phải trở lại từng trạng thái."
-  },
-  {
-   "id": 43,
-   "s": "1.6",
-   "q": "Vì sao ở cùng D, điện áp ra thực tế thường thấp hơn DU? Khi nào chỉnh lưu đồng bộ có lợi?",
-   "a": "Trong CCM, nếu sụt áp dẫn trên khóa và diode là V[S], V[F], điện trở dây quấn là r[L] thì U[o] ≈ D(U − V[S]) − (1 − D)V[F] − I[o]r[L]. Với ngõ ra điện áp thấp, dòng lớn, phần mất trên diode có thể chiếm tỉ lệ đáng kể. Thay diode bằng MOSFET điều khiển đúng lúc giảm tổn hao nếu I[rms]²R[DS(on)] và công suất kích nhỏ hơn tổn hao diode."
-  },
-  {
-   "id": 44,
-   "s": "1.6",
-   "q": "Giảm từ 12 V xuống 5 V cho tải dòng lớn, tại sao thường chọn Buck thay cho ổn áp tuyến tính?",
-   "a": "Ổn áp tuyến tính phải tiêu tán gần (12 − 5)I[o] thành nhiệt. Buck chủ yếu cho khóa làm việc ở trạng thái dẫn có sụt áp nhỏ hoặc trạng thái khóa có dòng rất nhỏ, nên thường cần ít tản nhiệt hơn khi tải lớn. Đổi lại, Buck cần L, C, mạch điều khiển và biện pháp hạn chế nhiễu đóng cắt."
-  },
-  {
-   "id": 45,
-   "s": "1.6",
-   "q": "So sánh PWM tần số cố định với điều khiển thay đổi tần số khi nguồn có cả chế độ làm việc và chờ.",
-   "a": "PWM tần số cố định thay đổi độ rộng xung, giúp dự đoán vị trí phổ nhiễu và chọn bộ lọc. Khi tải rất nhẹ, năng lượng mất cho mỗi lần kích có thể chiếm phần lớn công suất vào. Giảm tần số hoặc bỏ xung giúp tiết kiệm điện chờ, nhưng làm phổ nhiễu thay đổi và gợn điện áp có thể tăng."
-  },
-  {
-   "id": 46,
-   "s": "1.6",
-   "q": "Muốn kiểm chứng một nguồn Buck hoạt động đúng, cần đối chiếu những dạng sóng và công suất nào?",
-   "a": "So sánh xung điều khiển, điện áp nút chuyển mạch, dòng L và điện áp ra để kiểm tra D, độ dốc dòng, chế độ dẫn và độ gợn. Ở xác lập, lấy trung bình tích u(t)i(t) tại mỗi cổng trên cùng khoảng đo. Hiệu suất η = P[ra]/P[vào], còn hiệu số P[vào] − P[ra] là công suất tổn hao. Chỉ so tỉ số điện áp sẽ bỏ qua sự thay đổi dòng."
-  },
-  {
-   "id": 47,
-   "s": "1.7",
-   "q": "Phân tích các đường dòng của Boost trong CCM. Khoảng nào nguồn và cuộn cảm cùng cấp điện cho tải?",
-   "a": "Trong chế độ dòng liên tục CCM, dòng điện qua cuộn cảm luôn dương (\\(i_L(t) > 0\\)) suốt chu kỳ đóng cắt \\(T\\), và bộ nguồn tăng áp Boost làm việc luân phiên qua hai khoảng ứng với trạng thái đóng và ngắt của khóa bán dẫn \\(S\\).\n\nTrong khoảng khóa \\(S\\) đóng (\\(0 < t \\le DT\\)), dòng điện từ nguồn khép vòng cục bộ theo đường \\(P \\rightarrow L \\rightarrow S \\rightarrow N\\). Nút chuyển mạch giữa cuộn cảm \\(L\\) và diode \\(D_0\\) bị kéo xuống gần cực âm \\(N\\), trong khi cathode của \\(D_0\\) nối với đầu ra ở điện thế \\(U_o > 0\\), nên diode \\(D_0\\) bị phân cực ngược và khóa. Khi đó điện áp đặt lên cuộn cảm là \\(u_L = U > 0\\), dòng \\(i_L\\) tăng tuyến tính và cuộn cảm tích trữ năng lượng từ trường; toàn bộ dòng điện tải trong khoảng này do tụ lọc đầu ra \\(C\\) phóng ra cung cấp.\n\nTrong khoảng khóa \\(S\\) ngắt (\\(DT < t \\le T\\)), do tính quán tính từ trường, cuộn cảm \\(L\\) duy trì chiều dòng điện đang chạy và đảo cực tính điện áp, đẩy điện thế nút chuyển mạch vượt trên \\(U_o\\) làm diode \\(D_0\\) phân cực thuận và dẫn. Dòng điện đi từ nguồn qua cuộn cảm và diode sang đầu ra theo đường \\(P \\rightarrow L \\rightarrow D_0 \\rightarrow \\text{tải} \\parallel C \\rightarrow N\\).\n\nLúc này điện áp đặt trên cuộn cảm mang giá trị âm:\n\\[\nu_L = U - U_o < 0\n\\]\nDòng điện \\(i_L\\) giảm dần, năng lượng từ trường tích trữ trong cuộn cảm được giải phóng nối tiếp cùng nguồn \\(U\\) để cấp điện cho tải, đồng thời phần dòng vượt quá nhu cầu tải sẽ nạp bù năng lượng cho tụ \\(C\\).\n\nNhư vậy, chính trong khoảng khóa \\(S\\) ngắt (khi diode \\(D_0\\) dẫn), nguồn \\(U\\) và cuộn cảm \\(L\\) mắc nối tiếp nhau cùng cung cấp năng lượng cho tải và tụ đầu ra; còn trong khoảng \\(S\\) đóng, tải hoàn toàn tách khỏi nguồn và chỉ do tụ \\(C\\) duy trì."
-  },
-  {
-   "id": 48,
-   "s": "1.7",
-   "q": "Vì sao tăng D làm tăng điện áp Boost trong CCM dù thời gian cấp điện trực tiếp cho tải giảm?",
-   "a": "Trong chế độ xác lập dòng liên tục CCM, dòng điện qua cuộn cảm \\(L\\) ở cuối mỗi chu kỳ đóng cắt phải trở về đúng giá trị đầu chu kỳ. Theo điều kiện cân bằng volt–giây trên cuộn cảm lý tưởng, giá trị trung bình của điện áp cuộn cảm trong một chu kỳ \\(T\\) phải bằng 0:\n\\[\nU \\cdot DT + (U - U_o)(1 - D)T = 0 \\implies U_o = \\frac{U}{1 - D}\n\\]\n\nVề bản chất vật lý, trong khoảng \\(DT\\) khi khóa \\(S\\) đóng, cuộn cảm chịu điện áp không đổi \\(u_L = U\\), nên lượng tăng dòng điện tỷ lệ thuận với \\(D\\). Khi tăng \\(D\\), thời gian tích trữ năng lượng trong cuộn cảm dài hơn, đồng thời khoảng thời gian nhả năng lượng \\((1 - D)T\\) khi diode dẫn bị thu hẹp tương ứng.\n\nĐể dòng điện cuộn cảm kịp giảm trở về giá trị ban đầu trong khoảng thời gian \\((1 - D)T\\) ngắn hơn đó, tốc độ giảm dòng \\(\\left|\\frac{di_L}{dt}\\right| = \\frac{U_o - U}{L}\\) bắt buộc phải lớn hơn. Với nguồn \\(U\\) và điện cảm \\(L\\) không đổi, mạch phải tự nâng điện áp đầu ra \\(U_o\\) lên cao hơn để tạo ra điện áp ngược \\(U - U_o\\) đủ lớn kéo dòng \\(i_L\\) xuống.\n\nXét theo cân bằng năng lượng, tuy khoảng thời gian truyền năng lượng sang tải giảm đi, nhưng nhờ điện áp đầu ra \\(U_o\\) tăng cao hơn, tổng năng lượng mà cuộn cảm và nguồn giải phóng trong khoảng \\((1 - D)T\\) vẫn cân bằng đúng với phần năng lượng lớn hơn đã tích trữ trong khoảng \\(DT\\).\n\nVì vậy, điện áp đầu ra của bộ Boost tăng khi tăng \\(D\\) không phải do thời gian nối tải kéo dài, mà chính là hệ quả tất yếu của điều kiện cân bằng từ thông trên cuộn cảm trong trạng thái xác lập CCM."
-  },
-  {
-   "id": 49,
-   "s": "1.7",
-   "q": "Có thể cho D tiến tới 1 để đạt điện áp tùy ý không? Nếu giữ S đóng liên tục, tải nhận năng lượng từ đâu?",
-   "a": "Trong điều kiện lý tưởng và chế độ dòng liên tục CCM, điện áp đầu ra của bộ Boost được xác định bởi:\n\\[\nU_o = \\frac{U}{1 - D}\n\\]\n\nTheo công thức, khi \\(D\\) tiến đến 1, điện áp đầu ra tiến đến vô cùng. Tuy nhiên, điều này không thể xảy ra trong thực tế.\n\nKhi tăng \\(D\\), thời gian khóa bán dẫn dẫn điện tăng lên, làm tăng thời gian tích trữ năng lượng trong cuộn cảm. Đồng thời, thời gian khóa ngắt giảm xuống, khiến khoảng thời gian truyền năng lượng từ nguồn và cuộn cảm sang tải bị thu hẹp.\n\nĐể duy trì công suất đầu ra, dòng điện qua cuộn cảm và khóa bán dẫn có thể tăng rất lớn. Điều này làm tăng tổn hao dẫn, nhiệt độ linh kiện và nguy cơ bão hòa cuộn cảm. Điện trở ký sinh của cuộn cảm, điện trở dẫn của khóa và sụt áp trên diode cũng làm hệ số tăng áp thực tế sai lệch so với lý thuyết.\n\nĐặc biệt, khi \\(D = 1\\), khóa luôn dẫn, diode bị phân cực ngược và không còn khoảng thời gian truyền năng lượng sang đầu ra. Tụ điện phải tự cấp năng lượng cho tải nên điện áp đầu ra sẽ giảm dần.\n\nVì vậy, trong thiết kế thực tế, duty cycle phải được giới hạn để bảo đảm khả năng truyền năng lượng, hiệu suất và an toàn cho linh kiện. Không thể chỉ dựa vào công thức lý tưởng để lựa chọn \\(D\\)."
-  },
-  {
-   "id": 50,
-   "s": "1.7",
-   "q": "So sánh dòng nguồn và dòng diode của Boost với Buck. Vì sao tăng áp lại làm dòng đầu vào lớn?",
-   "a": "Trong mạch Boost, cuộn cảm \\(L\\) mắc nối tiếp ngay tại ngõ vào nên dòng điện lấy từ nguồn chính là dòng cuộn cảm liên tục \\(i_L\\), có độ gợn tương đối nhỏ ở chế độ CCM. Trong khi đó, diode \\(D_0\\) chỉ dẫn trong khoảng khóa ngắt \\((1 - D)T\\), nên dòng qua diode là dòng xung gián đoạn nối trực tiếp sang tụ lọc và tải đầu ra.\n\nNgược lại, ở mạch Buck, khóa bán dẫn \\(S\\) đặt ngay sau nguồn nên dòng lấy từ nguồn bị băm thành xung trong khoảng \\(DT\\), còn cuộn cảm \\(L\\) nằm ở phía đầu ra giúp làm phẳng dòng tải. Diode tự do ở Buck cũng dẫn dòng xung trong khoảng \\((1 - D)T\\), nhưng dòng diode cộng nối tiếp với dòng khóa \\(S\\) để duy trì dòng cuộn cảm liên tục đi vào tải.\n\nXét giá trị trung bình ở chế độ CCM lý tưởng của bộ Boost, tải chỉ nhận dòng cuộn cảm qua diode trong phần chu kỳ \\((1 - D)T\\), đồng thời theo định luật bảo toàn công suất \\(U I_{\\text{vào}} = U_o I_o\\):\n\\[\nI_o = I_D = (1 - D)I_L \\implies I_{\\text{vào}} = I_L = \\frac{I_o}{1 - D} = \\frac{U_o}{U} I_o\n\\]\n\nQuan hệ trên cho thấy với cùng một công suất tiêu thụ ở tải, vì điện áp đầu vào \\(U\\) thấp hơn điện áp đầu ra \\(U_o\\), nên phía điện áp thấp bắt buộc phải mang dòng điện lớn hơn theo đúng tỉ số tăng áp \\(\\frac{U_o}{U}\\). Khi xét thêm hiệu suất thực tế \\(\\eta < 1\\), dòng đầu vào trung bình còn lớn hơn nữa, bằng \\(\\frac{U_o}{\\eta U} I_o\\).\n\nVì vậy, khi thiết kế mạch Boost có tỉ số tăng áp cao, cuộn cảm \\(L\\) và khóa \\(S\\) phải được chọn theo dòng đầu vào và dòng hiệu dụng rất lớn, chứ không thể ước lượng theo dòng tải đầu ra."
-  },
-  {
-   "id": 51,
-   "s": "1.7",
-   "q": "Xác định điện áp khóa của S và điện áp ngược của diode Boost. Vì sao điện áp ngược diode không bằng U[o] − U?",
-   "a": "Trong mô hình lý tưởng của bộ Boost ở chế độ CCM, quá trình đóng ngắt luân phiên của khóa \\(S\\) và diode \\(D_0\\) kẹp điện thế nút chuyển mạch \\(X\\) (điểm nối giữa \\(L\\), khóa \\(S\\) và anode của \\(D_0\\)) giữa hai mức xác định là \\(0\\) và \\(U_o\\) so với cực âm \\(N\\).\n\nKhi khóa \\(S\\) ngắt và diode \\(D_0\\) dẫn, nút \\(X\\) được nối thông sang đầu ra nên có điện thế xấp xỉ \\(U_o\\) so với \\(N\\). Do cực còn lại của khóa \\(S\\) nối trực tiếp với \\(N\\), điện áp chặn cực đại đặt lên khóa \\(S\\) là:\n\\[\nU_{S,\\max} = U_o\n\\]\n\nKhi khóa \\(S\\) đóng, nút \\(X\\) — cũng chính là anode của diode \\(D_0\\) — bị kéo xuống gần \\(0\\text{ V}\\) so với \\(N\\), trong khi cathode của \\(D_0\\) vẫn gắn với tụ đầu ra ở điện thế \\(U_o\\). Vì vậy điện áp phân cực ngược mà diode phải chặn có độ lớn là:\n\\[\nU_{D,\\text{ngược}} = V_K - V_A = U_o - 0 = U_o\n\\]\n\nNhận định sai lầm rằng diode chỉ chịu \\(U_o - U\\) bắt nguồn từ việc coi nhầm anode diode nối trực tiếp vào cực dương nguồn \\(U\\). Thực tế nguồn \\(U\\) nằm phía trước cuộn cảm \\(L\\); khi \\(S\\) đóng, toàn bộ điện áp nguồn \\(U\\) đặt lên cuộn cảm \\(L\\) để tích năng lượng, còn anode diode bị \\(S\\) kéo về \\(N\\) nên hiệu điện thế hai cổng \\(U_o - U\\) không phải điện áp ngược trên diode.\n\nTrong thiết kế thực tế, cả khóa \\(S\\) lẫn diode \\(D_0\\) đều phải chọn mức điện áp chịu đựng lớn hơn \\(U_o\\) với hệ số dự phòng an toàn để chịu được xung quá áp chuyển mạch do điện cảm ký sinh gây ra."
-  },
-  {
-   "id": 52,
-   "s": "1.7",
-   "q": "Vì sao tụ đầu ra Boost thường phải chịu dòng xung lớn? Giải thích cách ước lượng gợn áp.",
-   "a": "Khác với mạch Buck có cuộn cảm nối thẳng với tải giúp làm phẳng dòng đầu ra, ở mạch Boost năng lượng chỉ được đưa sang đầu ra qua diode \\(D_0\\) dưới dạng các xung dòng gián đoạn. Tụ lọc đầu ra \\(C\\) vì vậy phải gánh toàn bộ phần chênh lệch giữa dòng diode dạng xung và dòng tải trung bình \\(I_o\\).\n\nCụ thể, trong khoảng khóa \\(S\\) đóng (\\(DT\\)), diode khóa nên dòng từ cuộn cảm không đi ra tải; tụ \\(C\\) phải phóng toàn bộ dòng tải với \\(i_C = -I_o\\). Ngay khi khóa \\(S\\) ngắt, diode đột ngột dẫn dòng cuộn cảm \\(i_L\\) lớn hơn \\(I_o\\), làm dòng tụ nhảy bậc sang dương với \\(i_C = i_L - I_o\\) để nạp bù lại phần điện tích vừa mất. Biên độ nhảy bậc lớn tại mỗi lần chuyển mạch tạo ra dòng gợn hiệu dụng rất cao qua tụ.\n\nĐể ước lượng độ gợn điện áp đỉnh–đỉnh do điện dung \\(C\\) (trong trường hợp lý tưởng bỏ qua điện trở nối tiếp tương đương \\(\\text{ESR}\\)), ta xét lượng điện tích mà tụ mất đi trong suốt khoảng phóng \\(DT\\):\n\\[\n\\Delta Q = I_o \\cdot DT = \\frac{I_o D}{f_s} \\implies \\Delta U_{o,C} \\approx \\frac{\\Delta Q}{C} = \\frac{I_o D}{C f_s}\n\\]\n\nTrong thực tế, do dòng tụ thay đổi đột ngột một lượng lớn tại thời điểm đóng ngắt, thành phần sụt áp trên điện trở nội \\(\\text{ESR}\\) của tụ (\\(\\Delta U_{\\text{ESR}} = \\Delta i_C \\cdot \\text{ESR}\\)) thường đóng góp rất đáng kể vào gợn áp tổng. Đồng thời, dòng hiệu dụng lớn đi qua \\(\\text{ESR}\\) gây phát nóng mạnh bên trong tụ.\n\nVì thế, khi chọn tụ đầu ra cho mạch Boost không thể chỉ dựa vào điện dung \\(C\\) theo công thức lý thuyết, mà còn phải ưu tiên loại tụ có \\(\\text{ESR}\\) thấp và định mức dòng gợn cho phép đủ lớn để bảo đảm chất lượng điện áp và tuổi thọ linh kiện."
-  },
-  {
-   "id": 53,
-   "s": "1.7",
-   "q": "Xác định biên CCM/DCM của Boost. Vì sao không đặt trực tiếp I[o] = Δi[L]/2 như ở Buck?",
-   "a": "Biên giữa chế độ dòng liên tục CCM và gián đoạn DCM xảy ra khi dòng điện qua cuộn cảm \\(L\\) giảm vừa chạm \\(0\\) đúng cuối chu kỳ đóng cắt \\(T\\). Tại trạng thái tới hạn này, dạng sóng dòng cuộn cảm có dạng tam giác với đáy bằng \\(0\\) và biên độ đỉnh bằng độ gợn dòng đỉnh–đỉnh \\(\\Delta i_L\\).\n\nGiá trị trung bình của dòng cuộn cảm tại biên bằng một nửa biên độ tam giác, trong đó \\(\\Delta i_L\\) xác định từ khoảng khóa \\(S\\) đóng chịu điện áp \\(U\\):\n\\[\nI_{L,\\text{gh}} = \\frac{\\Delta i_L}{2} = \\frac{U D}{2 L f_s}\n\\]\n\nTuy nhiên, ở mạch Boost, cuộn cảm \\(L\\) nằm phía đầu vào nên tải không nhận dòng cuộn cảm suốt cả chu kỳ mà chỉ nhận qua diode trong khoảng \\((1 - D)T\\), tức là \\(I_o = (1 - D)I_L\\). Thay vào biểu thức dòng cuộn cảm tới hạn, ta thu được dòng tải tới hạn của Boost:\n\\[\nI_{o,\\text{gh}} = (1 - D)\\frac{\\Delta i_L}{2} = \\frac{U D (1 - D)}{2 L f_s}\n\\]\n\nKhông thể đặt trực tiếp \\(I_{o,\\text{gh}} = \\frac{\\Delta i_L}{2}\\) như ở mạch Buck vì trong Buck cuộn cảm mắc nối tiếp ngay trước tải nên dòng tải trung bình luôn bằng dòng cuộn cảm trung bình (\\(I_o = I_L\\)). Dùng công thức của Buck cho Boost sẽ đánh đồng dòng nguồn với dòng tải, dẫn tới xác định sai dòng tải tới hạn cao hơn thực tế \\(\\frac{1}{1 - D}\\) lần.\n\nTừ biểu thức biên của Boost, dễ thấy với cùng \\(U, L, f_s\\), dòng tải tới hạn đạt cực đại tại \\(D = 0{,}5\\); kết quả này là cơ sở để chọn điện cảm \\(L\\) tối thiểu nếu muốn mạch duy trì CCM trên toàn dải tải thiết kế."
-  },
-  {
-   "id": 54,
-   "s": "1.7",
-   "q": "Khi Boost vào DCM, điện áp nút chuyển mạch trong khoảng dòng bằng 0 là bao nhiêu? Tại sao hệ số tăng áp phụ thuộc tải?",
-   "a": "Khi tải giảm xuống dưới mức tới hạn, dòng điện qua cuộn cảm \\(i_L\\) giảm về \\(0\\) trước khi chu kỳ đóng cắt \\(T\\) kết thúc, đưa mạch Boost sang chế độ dòng gián đoạn DCM. Mỗi chu kỳ lúc này chia thành ba khoảng: khóa \\(S\\) dẫn trong \\(DT\\), diode \\(D_0\\) dẫn trong \\(\\delta T\\) (với \\(D + \\delta < 1\\)), và khoảng thứ ba có độ dài \\((1 - D - \\delta)T\\) mà cả hai van đều khóa.\n\nTrong khoảng thứ ba khi dòng cuộn cảm giữ bằng \\(0\\) (\\(i_L = 0\\) và \\(\\frac{di_L}{dt} = 0\\)), điện áp trên cuộn cảm lý tưởng bằng \\(u_L = 0\\). Do một đầu cuộn cảm nối với nguồn \\(U\\), đầu còn lại — chính là nút chuyển mạch \\(X\\) — không còn bị diode kẹp ở \\(U_o\\) nữa mà trở về đúng bằng điện áp nguồn \\(U\\) so với cực âm \\(N\\), trong khi tụ \\(C\\) tự cấp điện cho tải.\n\nÁp dụng cân bằng volt–giây cho cuộn cảm trên hai khoảng thực sự có điện áp khác \\(0\\) là \\(DT\\) và \\(\\delta T\\), ta thu được hệ số tăng áp ở chế độ DCM:\n\\[\nU \\cdot DT + (U - U_o)\\delta T = 0 \\implies \\frac{U_o}{U} = 1 + \\frac{D}{\\delta}\n\\]\n\nBiểu thức trên cho thấy hệ số tăng áp trong DCM phụ thuộc trực tiếp vào tỉ phần thời gian diode dẫn \\(\\delta\\) chứ không chỉ phụ thuộc vào \\(D\\). Năng lượng cuộn cảm tích được mỗi chu kỳ phụ thuộc vào \\(U, D, L, f_s\\), còn điện lượng cần cấp ra phụ thuộc vào dòng tải \\(I_o\\). Khi tải nhẹ đi (giảm \\(I_o\\)), điện áp đầu ra \\(U_o\\) dâng cao hơn khiến dòng cuộn cảm giảm nhanh hơn và khoảng \\(\\delta\\) bị thu hẹp lại.\n\nVì vậy, trong DCM hệ số tăng áp phụ thuộc mạnh vào tải và có thể tăng rất cao khi gần không tải; trong thiết kế thực tế cần vòng hồi tiếp điều chỉnh \\(D\\) kịp thời cùng cơ chế bảo vệ quá áp đầu ra khi tải giảm đột ngột."
-  },
-  {
-   "id": 55,
-   "s": "1.7",
-   "q": "Trong hệ điện mặt trời có thanh cái 400 V, vì sao có thể dùng Boost cho dàn pin làm việc quanh 340 V? Chọn CCM hay DCM?",
-   "a": "Trong hệ thống điện mặt trời có thanh cái một chiều ổn định ở \\(400\\text{ V}\\), điện áp làm việc của dàn pin quang điện (khoảng \\(340\\text{ V}\\)) luôn thấp hơn điện áp thanh cái. Bộ biến đổi Boost hoàn toàn phù hợp để ghép nối hai mức điện áp này nhờ khả năng nâng áp liên tục theo quan hệ lý tưởng:\n\\[\nU_o = \\frac{U}{1 - D} \\implies D \\approx 1 - \\frac{340}{400} = 0{,}15\n\\]\n\nNgoài nhiệm vụ nâng áp, tầng Boost còn trực tiếp thực hiện thuật toán bám điểm công suất cực đại (MPPT) cho dàn pin. Khi tầng nghịch lưu giữ ổn định điện áp thanh cái tại \\(400\\text{ V}\\), việc điều chỉnh tỉ số đóng \\(D\\) sẽ điều khiển điện áp đầu cực và dòng điện rút ra từ dàn pin, giúp dàn pin luôn làm việc tại điểm công suất tối ưu dù bức xạ mặt trời và nhiệt độ thay đổi.\n\nVề chế độ dẫn, ở dải công suất trung bình và công suất lớn nên thiết kế mạch làm việc trong chế độ dòng liên tục CCM. Do cuộn cảm nằm ngay phía dàn pin, CCM giữ cho dòng đầu vào liên tục với độ gợn \\(\\Delta i_L\\) nhỏ, giúp điểm làm việc của dàn pin bám sát đỉnh công suất MPPT hơn, đồng thời giảm dòng đỉnh và tổn hao dẫn trên khóa bán dẫn, diode và cuộn cảm.\n\nTuy nhiên, khi bức xạ mặt trời yếu (lúc sáng sớm, chiều muộn hoặc nhiều mây), dòng điện từ dàn pin giảm mạnh xuống dưới mức tới hạn, mạch Boost dùng diode thường sẽ tự động chuyển sang chế độ dòng gián đoạn DCM. Ở công suất nhỏ này, dòng đỉnh thấp nên không gây quá tải linh kiện và còn giảm tổn hao phục hồi ngược của diode.\n\nTóm lại, cần chọn cuộn cảm \\(L\\) để bộ Boost vận hành ở CCM trong phần lớn dải công suất phát chính nhằm tối ưu hiệu suất và độ ổn định MPPT, đồng thời bộ điều khiển phải xử lý mượt quá trình chuyển sang DCM khi bức xạ thấp."
-  },
-  {
-   "id": 56,
-   "s": "1.7",
-   "q": "Khi tăng D để nâng điện áp, vì sao điện áp Boost có thể sụt trước khi tăng?",
-   "a": "Khi bộ Boost đang hoạt động ổn định trong chế độ dòng liên tục CCM và ta đột ngột tăng tỉ số đóng \\(D\\) để nâng điện áp đầu ra \\(U_o\\), điện áp đầu ra không tăng ngay mà có thể bị sụt giảm tạm thời trước khi hồi phục và đạt giá trị xác lập cao hơn.\n\nNguyên nhân vật lý trực tiếp bắt nguồn từ quán tính dòng điện của cuộn cảm \\(L\\). Ngay tại thời điểm tăng \\(D\\), dòng điện trung bình qua cuộn cảm \\(I_L\\) không thể tăng tức thời do tốc độ biến thiên dòng bị giới hạn bởi điện cảm \\(L\\). Trong khi đó, khoảng thời gian khóa \\(S\\) ngắt là \\((1 - D)T\\) lại bị rút ngắn ngay lập tức ở chu kỳ đóng cắt kế tiếp.\n\nVì năng lượng chỉ được truyền từ cuộn cảm sang đầu ra trong khoảng diode dẫn \\((1 - D)T\\), dòng điện trung bình đưa tới nút đầu ra trong vài chu kỳ đầu tiên giảm đột ngột theo quan hệ:\n\\[\nI_D = (1 - D)I_L\n\\]\nKhi lượng điện tích cấp sang đầu ra tạm thời nhỏ hơn nhu cầu của tải, tụ lọc \\(C\\) buộc phải phóng bù phần thiếu hụt, làm điện áp đầu ra \\(U_o\\) sụt xuống trước.\n\nChỉ sau một số chu kỳ, khi khoảng tích năng lượng \\(DT\\) dài hơn đã kịp đẩy dòng cuộn cảm \\(I_L\\) tăng lên đủ lớn, dòng trung bình qua diode \\((1 - D)I_L\\) mới vượt trở lại dòng tải để nạp nâng điện áp tụ \\(C\\) lên mức mới cao hơn. Trong lý thuyết điều khiển tự động, phản ứng ngược chiều ban đầu này tương ứng với một điểm không nằm bên phải mặt phẳng phức (RHP zero) của hàm truyền từ \\(D\\) đến \\(U_o\\).\n\nChính đặc tính đáp ứng ngược pha này giới hạn tốc độ điều khiển của bộ Boost trong CCM; khi thiết kế mạch hồi tiếp cần giới hạn băng thông vòng điện áp đủ thấp dưới tần số điểm không bên phải để bảo đảm hệ thống ổn định."
-  },
-  {
-   "id": 57,
-   "s": "1.7",
-   "q": "Tắt xung S có cô lập được tải của Boost khi có sự cố ngắn mạch đầu ra không?",
-   "a": "Việc tắt hoàn toàn xung điều khiển khóa \\(S\\) (đưa \\(D = 0\\)) không thể cô lập tải của bộ Boost khi xảy ra sự cố ngắn mạch ở đầu ra. Đây là hạn chế cố hữu về an toàn xuất phát từ cấu trúc đường truyền công suất trực tiếp của mạch.\n\nNgay cả khi khóa \\(S\\) mở hoàn toàn, giữa nguồn đầu vào và tải vẫn luôn tồn tại đường dẫn điện trực tiếp qua cuộn cảm và diode theo vòng:\n\\[\nP \\rightarrow L \\rightarrow D_0 \\rightarrow \\text{tải (ngắn mạch)} \\rightarrow N\n\\]\n\nKhi đầu ra bị ngắn mạch (\\(U_o \\approx 0\\)), diode \\(D_0\\) bị phân cực thuận trực tiếp bởi nguồn \\(U\\). Gần như toàn bộ điện áp nguồn đặt lên cuộn cảm \\(L\\) và các điện trở ký sinh rất nhỏ trên mạch, khiến dòng sự cố tăng nhanh theo tốc độ \\(\\frac{di}{dt} \\approx \\frac{U}{L}\\) và chỉ bị giới hạn bởi nội trở nguồn, điện trở dây quấn và điện trở thuận của diode.\n\nDòng ngắn mạch lớn kéo dài sẽ nhanh chóng gây bão hòa lõi từ cuộn cảm, phá hỏng nhiệt diode \\(D_0\\) hoặc gây cháy đường cấp, dù bộ điều khiển đã khóa hoàn toàn tín hiệu PWM của khóa \\(S\\).\n\nVì vậy, trong các bộ nguồn Boost thực tế bắt buộc phải bố trí phần tử cắt bảo vệ độc lập trên đường nguồn (như cầu chì, aptomat một chiều, rơle hoặc khóa bán dẫn cắt nối tiếp đầu vào), hoặc chuyển sang các cấu trúc có cách ly khi yêu cầu cô lập ngắn mạch triệt để."
-  },
-  {
-   "id": 58,
-   "s": "1.8",
-   "q": "Phân tích hai khoảng của Buck–Boost đảo cực. Vì sao đầu ra mang điện thế âm so với điểm chung N?",
-   "a": "Khi S đóng, dòng đi P → S → L → N. Diode khóa và C cấp tải. Khi S ngắt, L giữ dòng từ nút X xuống N, kéo điện thế X xuống thấp để diode dẫn.\nDòng khép vòng X → L → N → tải hoặc tụ → cực ra B → D[0] → X. Dòng qua tải đi từ N đến B nên N là cực dương của tải. Khi lấy N làm mốc, U[o] = V[B] − V[N] < 0."
-  },
-  {
-   "id": 59,
-   "s": "1.8",
-   "q": "Chứng minh mạch có thể tăng hoặc giảm độ lớn điện áp. Tại D = 0,5, hai cực dương nguồn và tải có trùng nhau không?",
-   "a": "Ở CCM, L chịu U khi S đóng và U[o] âm khi diode dẫn. Từ DU + (1 − D)U[o] = 0 suy ra U[o]/U = −D/(1 − D). Độ lớn điện áp ra nhỏ hơn, bằng hoặc lớn hơn U khi D tương ứng nhỏ hơn, bằng hoặc lớn hơn 0,5. Tại D = 0,5, đầu ra là −U so với N, hai cực dương vẫn khác nhau."
-  },
-  {
-   "id": 60,
-   "s": "1.8",
-   "q": "So sánh quá trình truyền năng lượng và dòng tụ của Buck–Boost với Boost.",
-   "a": "Khi khóa đóng, cả hai mạch đều dùng tụ cấp tải nên tụ mất điện tích xấp xỉ I[o]DT, với I[o] là độ lớn dòng tải. Khi khóa ngắt, Boost vẫn có nguồn nối tiếp cuộn cảm cấp ngõ ra. Buck–Boost ngắt nguồn khỏi đường truyền lúc này, chỉ L cấp tải và nạp bù tụ. Vì vậy dòng lấy từ nguồn của Buck–Boost có dạng xung."
-  },
-  {
-   "id": 61,
-   "s": "1.8",
-   "q": "Vì sao dòng qua L và điện áp đặt lên linh kiện có thể lớn dù tải chỉ cần điện áp thấp?",
-   "a": "Ở CCM, nguồn cấp dòng trong DT và diode chuyển dòng ra trong (1 − D)T nên I[vào] = DI[L], còn độ lớn I[o] = (1 − D)I[L]. Khi S ngắt, hai đầu S ở U và −|U[o]|. Khi S đóng, diode bị phân cực ngược giữa hai mức này. Vì vậy cả hai van phải chịu mức chặn xấp xỉ U + |U[o]|, cao hơn từng điện áp riêng."
-  },
-  {
-   "id": 62,
-   "s": "1.8",
-   "q": "Giải thích điều gì thay đổi khi Buck–Boost chuyển từ CCM sang DCM. Mốc D = 0,5 còn phân chia tăng áp và giảm áp không?",
-   "a": "Trong DCM, sau khi L nhả hết năng lượng, hai van cùng khóa và C cấp tải đến xung sau. Gọi δT là thời gian diode dẫn, cân bằng volt–giây cho |U[o]|/U = D/δ. Điều kiện bằng áp trở thành D = δ. Vì δ phụ thuộc tải, mốc D = 0,5 của CCM không còn là mốc chung cho DCM."
-  },
-  {
-   "id": 63,
-   "s": "1.8",
-   "q": "Với Buck–Boost đảo cực, vì sao thay đổi L hoặc f[s] lại làm thay đổi công suất truyền trong DCM khi giữ D cố định?",
-   "a": "Mỗi chu kỳ bắt đầu từ dòng 0, đỉnh dòng đạt I[đ] = UD/(Lf[s]). Toàn bộ năng lượng LI[đ]²/2 tích trong L được chuyển ra trước chu kỳ kế tiếp. Bỏ qua tổn hao, P[o] = U²D²/(2Lf[s]). Do đó tăng L hoặc f[s] làm giảm công suất ở cùng D, miễn là mạch vẫn trong DCM. Với tải R, độ lớn áp ra sẽ giảm theo."
-  },
-  {
-   "id": 64,
-   "s": "1.8",
-   "q": "Nguồn cảm biến cần −5 V từ pin dao động quanh 5 V. Nên chọn mạch nào và chọn chế độ dẫn ra sao?",
-   "a": "Buck–Boost đảo cực tạo được điện áp âm khi điện áp pin ở cả hai phía của 5 V. Tải nhỏ có thể dùng DCM với cuộn cảm nhỏ nếu dòng đỉnh và gợn vẫn cho phép. Khi dòng tải lớn hoặc yêu cầu giảm dòng đỉnh, CCM thường thuận lợi hơn. Nếu tải yêu cầu +5 V chung mass, cấu trúc đảo cực này không phù hợp."
-  },
-  {
-   "id": 65,
-   "s": "1.8",
-   "q": "So sánh chi phí thực tế của Buck, Boost và Buck–Boost đảo cực khi mỗi mạch đều có một khóa, một diode, một L và một C.",
-   "a": "Buck có dòng ra liên tục nên thường dễ lọc phía tải. Boost có dòng vào liên tục nhưng diode và tụ ra chịu dòng xung. Buck–Boost có dòng xung ở cả hai cổng và van chịu tổng hai mức áp, nên có thể tốn thêm chi phí lọc và định mức van. Muốn so giá phải đặt cùng công suất, độ gợn, nhiệt độ và dải điện áp yêu cầu."
-  },
-  {
-   "id": 66,
-   "s": "1.8",
-   "q": "So sánh tổn hao dẫn và tổn hao chuyển mạch trong ba bộ nguồn. Vì sao DCM không luôn có hiệu suất cao hơn CCM?",
-   "a": "Tổn hao dẫn trên MOSFET và dây quấn tăng theo bình phương dòng hiệu dụng, còn diode mất gần V[F]I[D,tb]. Ở cùng công suất, DCM thường có dòng đỉnh và dòng hiệu dụng lớn hơn, nhưng dòng diode đã về 0 trước lần bật kế tiếp nên giảm ảnh hưởng phục hồi ngược. Tổn hao chuyển mạch xấp xỉ f[s](E[bật] + E[tắt]). Hiệu suất phụ thuộc tổng các thành phần này."
-  },
-  {
-   "id": 67,
-   "s": "1.8",
-   "q": "Khi chọn khóa và cuộn cảm cho bộ nguồn, tại sao chỉ dựa vào điện áp danh định và dòng tải trung bình là chưa đủ?",
-   "a": "Điện áp khóa phải xét trạng thái chặn bất lợi nhất và xung quá áp do phần tử ký sinh. Dòng đỉnh quyết định nguy cơ bão hòa lõi và giới hạn tức thời của van, trong khi dòng hiệu dụng quyết định mức phát nóng trên điện trở. Với Boost và Buck–Boost, dòng L có thể lớn hơn dòng tải nhiều lần. Cần kiểm tra cả khi khởi động, tải cực đại và nhiệt độ cao."
-  },
-  {
-   "id": 68,
-   "s": "1.8",
-   "q": "Tại sao tăng tần số có thể làm bộ nguồn nhỏ hơn nhưng khó xử lý nhiễu hơn? Đề xuất hai biện pháp giảm nhiễu.",
-   "a": "Chu kỳ ngắn làm năng lượng cần tích mỗi chu kỳ giảm, cho phép giảm L và C ở cùng độ gợn. Tuy nhiên số lần chuyển mạch mỗi giây tăng. Cạnh dòng nhanh tạo quá áp trên điện cảm ký sinh, cạnh áp nhanh gây dòng qua điện dung ký sinh. Bố trí tụ sát vòng dòng chuyển mạch để giảm diện tích vòng, đồng thời điều chỉnh tốc độ kích khóa để hạn chế dao động và nhiễu."
-  },
-  {
-   "id": 69,
-   "s": "2.1",
-   "q": "Vì sao nghịch lưu bán cầu chỉ cần hai khóa nhưng lại cần điểm giữa O? Giải thích hai mức điện áp ngõ ra.",
-   "a": "Hai tụ mắc nối tiếp chia điện áp một chiều U thành hai phần gần bằng U/2. Tải nối giữa điểm chuyển mạch A và điểm giữa O. Chọn S[1] nối A với P tạo u[AO] = +U/2, chọn S[4] nối A với N tạo u[AO] = −U/2. Thay đổi thời gian tồn tại của hai mức này tạo điện áp xoay chiều có thành phần cơ bản mong muốn."
-  },
-  {
-   "id": 70,
-   "s": "2.1",
-   "q": "Với dòng dương từ A đến O, xác định đường dòng qua từng khóa và diode ở cả hai mức điện áp.",
-   "a": "Ở mức +U/2, dòng dương đi P → S[1] → A → tải → O, dòng âm đi O → tải → A → D[1] → P. Nhánh tụ trên khép mạch giữa O và P.\nỞ mức −U/2, dòng âm đi O → tải → A → S[4] → N, dòng dương đi N → D[4] → A → tải → O. Nhánh tụ dưới khép mạch giữa N và O. Diode dẫn khi dòng thực tế ngược chiều dẫn của transistor đang được kích."
-  },
-  {
-   "id": 71,
-   "s": "2.1",
-   "q": "Vì sao hai tụ có điện dung bằng nhau vẫn có thể bị lệch điện áp? Dấu hiệu trên dạng sóng là gì?",
-   "a": "Dòng tải trở về điểm O nên điện tích từng tụ phụ thuộc vào dòng qua điểm giữa. Nếu xung điều khiển hoặc tải mất đối xứng, lượng điện tích hai tụ nhận được có thể khác nhau. Khi đó hai mức áp dương và âm có độ lớn khác nhau, có thể gây thành phần một chiều. Tăng C giảm dao động nhanh nhưng không tự sửa được sai lệch tích lũy kéo dài."
-  },
-  {
-   "id": 72,
-   "s": "2.1",
-   "q": "So sánh nghịch lưu nguồn áp và nguồn dòng theo phần tử tích trữ năng lượng và trạng thái cần tránh.",
-   "a": "Nghịch lưu nguồn áp dùng tụ lớn mắc song song thanh cái để giữ điện áp gần không đổi, nên ngắn mạch thanh cái gây dòng rất lớn. Nghịch lưu nguồn dòng dùng điện cảm lớn nối tiếp để giữ dòng gần không đổi, nên hở đường dòng có thể gây quá áp. Vì vậy quy tắc chuyển mạch của hai loại phụ thuộc đại lượng mà nguồn duy trì."
-  },
-  {
-   "id": 73,
-   "s": "2.1",
-   "q": "Tại sao hai khóa cùng nhánh phải kích bổ sung nhưng thực tế vẫn có lúc cả hai cùng tắt?",
-   "a": "Nếu S[1] chưa tắt hẳn mà S[4] đã dẫn, dòng chạy thẳng từ P qua hai khóa đến N, không qua tải. Thời gian chết tạo một khoảng ngắn cả hai lệnh kích đều tắt để tránh dẫn chồng. Trong khoảng đó, nếu dòng tải còn khác 0, diode thích hợp tiếp tục dẫn. Thời gian chết quá dài làm sai diện tích xung và méo dòng."
-  },
-  {
-   "id": 74,
-   "s": "2.1",
-   "q": "Giải thích cách xác định khoảng kích từ giao điểm giữa sóng sin điều khiển và sóng tam giác.",
-   "a": "Mỗi giao điểm đánh dấu khả năng đổi trạng thái bộ so sánh. Trong đoạn sin cao hơn tam giác, chọn S[1]. Trong đoạn sin thấp hơn tam giác, chọn S[4]. Muốn biết van nào thực sự dẫn, phải xét thêm dấu dòng tải. Vì vậy từ giao điểm có thể dựng xung kích, còn khoảng diode dẫn phải suy từ dòng."
-  },
-  {
-   "id": 75,
-   "s": "2.1",
-   "q": "Vì sao điều kiện biên độ sin không vượt biên độ tam giác vẫn cho phép có lúc giá trị tức thời của sin lớn hơn tam giác?",
-   "a": "Điều kiện biên độ so sánh hai giá trị đỉnh, nhằm giữ sóng điều khiển trong dải quét của sóng mang. Bộ so sánh xét giá trị tại từng thời điểm. Khi tam giác đi qua vùng âm, một giá trị sin dương nhỏ vẫn lớn hơn tam giác. Chính hai lần đổi quan hệ lớn, nhỏ trong một chu kỳ sóng mang tạo độ rộng xung."
-  },
-  {
-   "id": 76,
-   "s": "2.1",
-   "q": "Từ tỉ lệ thời gian dẫn của khóa trên, hãy giải thích vì sao thành phần cơ bản của bán cầu biến thiên theo m[a].",
-   "a": "Gọi d là phần thời gian chọn khóa trên trong một chu kỳ sóng mang. Trung bình u[AO] bằng (2d − 1)U/2. Khi sóng sin biến thiên chậm và nằm trong dải sóng mang đối xứng, d ≈ (1 + m[a]sinωt)/2. Vì m[a] là tỉ số biên độ đỉnh sin trên đỉnh tam giác, biên độ cơ bản bằng m[a]U/2 và trị hiệu dụng bằng m[a]U/(2√2)."
-  },
-  {
-   "id": 77,
-   "s": "2.1",
-   "q": "Phân biệt m[a], m[f] và D. Tăng m[f] có làm tăng tần số điện áp cấp cho tải không?",
-   "a": "D hoặc d mô tả phần thời gian đóng trong một chu kỳ chuyển mạch. Trong SinPWM, d thay đổi theo sin, m[a] quyết định độ biến thiên của d còn m[f] = f[s]/f[1] cho biết tỉ số tần số sóng mang và tần số cơ bản. Nếu giữ f[1] và tăng f[s], số xung tăng nhưng chu kỳ sin cấp tải vẫn như cũ."
-  },
-  {
-   "id": 78,
-   "s": "2.1",
-   "q": "Khi nào nên dùng bán cầu thay cho cầu H trong bộ nghịch lưu một pha?",
-   "a": "Nếu nguồn đã có điểm giữa ổn định và tải cần biên độ vừa phải, bán cầu giảm số khóa và mạch kích, chẳng hạn một tầng công suất dùng nguồn đối xứng. Với cùng U và m[a], biên độ cơ bản chỉ bằng một nửa so với cầu H. Nếu phải tăng điện áp nguồn hoặc bổ sung mạch cân bằng hai tụ, lợi thế chi phí có thể giảm."
-  },
-  {
-   "id": 79,
-   "s": "2.2",
-   "q": "Trình bày bốn khoảng dẫn trong một chu kỳ điện áp vuông cấp tải RL. Phân biệt xung kích và dòng thực qua van.",
-   "a": "Quy ước dòng dương từ A đến B. Chọn mốc bắt đầu khi dòng vừa chuyển sang dương trong nửa chu kỳ +U. Hai cặp chéo nhận lệnh luân phiên, nhưng L giữ dòng theo chiều cũ ngay sau mỗi lần đảo áp. Vì thế có bốn khoảng dẫn như bảng dưới đây.",
-   "table": "bridge4"
-  },
-  {
-   "id": 80,
-   "s": "2.2",
-   "q": "Vì sao điện áp đổi dấu tại thời điểm chuyển mạch nhưng dòng đổi dấu muộn hơn? Tải thuần trở có còn đủ bốn khoảng trên không?",
-   "a": "Với tải RL, L di/dt = u[AB] − Ri. Điện áp hữu hạn chỉ làm thay đổi độ dốc dòng, nên dòng phải mất một khoảng thời gian để giảm về 0 rồi đảo chiều. Nếu tải thuần trở lý tưởng, i = u[AB]/R đổi dấu cùng điện áp, hai khoảng hồi tiếp qua diode biến mất và chỉ còn hai khoảng dẫn qua transistor."
-  },
-  {
-   "id": 81,
-   "s": "2.2",
-   "q": "Vì sao dòng qua S và D thường được vẽ toàn dương dù dòng tải có cả hai dấu?",
-   "a": "Mỗi transistor một chiều và diode có mũi tên dòng tham chiếu riêng theo chiều thuận của nó. Khi dòng tải âm, dòng đi qua cặp van có chiều dẫn phù hợp, nên trị số dòng thuận của từng van vẫn dương. Chẳng hạn khi u[AB] = +U và i < 0, i[D1] = i[D2] = −i > 0. Dấu âm xuất hiện khi quy về cùng chiều tham chiếu của tải."
-  },
-  {
-   "id": 82,
-   "s": "2.2",
-   "q": "Khi nào dòng nguồn âm? Vì sao diode trả năng lượng về thanh cái mà công suất trung bình của tải RL vẫn dương?",
-   "a": "Với cầu lý tưởng, Ui[s] = u[AB]i. Khi điện áp và dòng tải trái dấu, i[s] âm do L trả bớt năng lượng tích trữ. Sau một chu kỳ, năng lượng trong L trở lại giá trị ban đầu nên công suất trung bình của L bằng 0. Điện trở vẫn tiêu thụ RI[rms]², vì vậy tổng năng lượng nguồn cấp trong chu kỳ là dương."
-  },
-  {
-   "id": 83,
-   "s": "2.2",
-   "q": "Giải thích dạng dòng tải, điện áp trên R và điện áp trên L khi cầu H tạo sóng vuông.",
-   "a": "Ở mỗi mức áp cố định, dòng tiến theo hàm mũ về +U/R hoặc −U/R với hằng số thời gian L/R. Điện áp u[R] = Ri liên tục và cùng dạng dòng, còn u[L] = u[AB] − Ri nhảy mức khi đổi cặp khóa. Nếu L/R lớn so với nửa chu kỳ, mỗi đoạn hàm mũ gần thẳng và dòng trông gần tam giác."
-  },
-  {
-   "id": 84,
-   "s": "2.2",
-   "q": "Vì sao điện áp vuông đối xứng chỉ có hài lẻ? Giải thích cách tìm biên độ hài bậc n.",
-   "a": "Hai nửa chu kỳ thỏa u(t + T/2) = −u(t), nên thành phần một chiều và các hài chẵn triệt tiêu khi tính tích phân Fourier. Chọn gốc tại cạnh lên, nhân điện áp với sin(nωt) và lấy tích phân trên một chu kỳ cho biên độ đỉnh 4U/(nπ) với n lẻ. Biên độ giảm theo 1/n nên các hài thấp đáng chú ý nhất."
-  },
-  {
-   "id": 85,
-   "s": "2.2",
-   "q": "Vì sao biên độ đỉnh của hài cơ bản có thể lớn hơn U dù điện áp tức thời chỉ bằng ±U?",
-   "a": "Biên độ cơ bản bằng 4U/π, lớn hơn U, nhưng điện áp thực là tổng thành phần cơ bản và các hài lẻ. Gần đỉnh sin cơ bản, các hài khác bù trừ để tổng vẫn bằng U. Trị hiệu dụng cơ bản chỉ bằng 2√2U/π, nhỏ hơn trị hiệu dụng toàn sóng bằng U. Hai phép so sánh dùng hai đại lượng khác nhau."
-  },
-  {
-   "id": 86,
-   "s": "2.2",
-   "q": "Giải thích ý nghĩa của THD điện áp. Vì sao thay đổi tần số không làm giảm THD của sóng vuông lý tưởng?",
-   "a": "THD[u] bằng căn bậc hai tổng bình phương các điện áp hiệu dụng từ hài bậc 2 trở lên chia cho U[1]. Sóng vuông đối xứng không có thành phần DC nên THD[u] = √((U/U[1])² − 1) ≈ 48,3%. Khi đổi tần số mà giữ hình dạng sóng, mọi tỉ lệ biên độ hài so với cơ bản giữ nguyên nên THD[u] không đổi."
-  },
-  {
-   "id": 87,
-   "s": "2.2",
-   "q": "Cùng một điện áp vuông, vì sao tải RL thường có THD dòng thấp hơn tải R? Dòng cơ bản trễ pha bao nhiêu?",
-   "a": "Mỗi hài dòng có trị hiệu dụng I[n] = U[n]/√(R² + (nωL)²). Cảm kháng tăng theo n nên các hài cao bị suy giảm mạnh hơn cơ bản. Dòng cơ bản trễ điện áp cơ bản một góc φ[1] = arctan(ωL/R). Với tải chỉ có R, mọi hài cùng chia cho R, vì vậy THD dòng bằng THD điện áp."
-  },
-  {
-   "id": 88,
-   "s": "2.2",
-   "q": "Khi tính công suất tải RL, chỉ dùng U[1]I[1]cosφ[1] có luôn đủ không? Phân biệt cosφ[1] và hệ số công suất tổng.",
-   "a": "Tích U[1]I[1]cosφ[1] chỉ là công suất cơ bản. Các hài dòng cũng gây nhiệt trên R nên tổng công suất tác dụng bằng tổng U[n]I[n]cosφ[n] hoặc RI[rms]². Hệ số công suất tổng bằng P/(U[rms]I[rms]), còn cosφ[1] chỉ mô tả lệch pha cơ bản. Chúng có thể khác nhau khi dạng sóng méo."
-  },
-  {
-   "id": 89,
-   "s": "2.2",
-   "q": "Vì sao thay đổi tần số sóng vuông chưa đủ để điều chỉnh độc lập biên độ áp cơ bản? Nêu ứng dụng phù hợp.",
-   "a": "Với mỗi cặp chéo nhận lệnh đúng nửa chu kỳ, biên độ cơ bản cố định ở 4U/π. Đổi chu kỳ chỉ đổi tần số. Muốn đổi biên độ mà vẫn giữ sóng vuông đối xứng phải điều chỉnh U phía DC. Cách này thích hợp khi tải chấp nhận hài hoặc có mạch cộng hưởng chọn tần số, chẳng hạn tầng nghịch lưu cấp tải gia nhiệt cảm ứng."
-  },
-  {
-   "id": 90,
-   "s": "2.2",
-   "q": "Tại sao cùng là cầu H nhưng khi làm bộ băm lại tạo DC, còn khi nghịch lưu lại tạo AC?",
-   "a": "Cầu H chỉ cung cấp khả năng chọn các mức +U, 0 và −U. Khi làm bộ băm, tỉ lệ thời gian của từng mức được giữ để tạo giá trị trung bình theo một chiều mong muốn. Khi nghịch lưu, thứ tự và độ rộng các xung thay đổi tuần hoàn để thành phần hữu ích đổi dấu theo tần số đặt. Chức năng phụ thuộc quy luật kích và cổng tải."
-  },
-  {
-   "id": 91,
-   "s": "2.3",
-   "q": "Phân tích cách tạo điện áp lưỡng cực và các đường dẫn khi dòng tải còn dương.",
-   "a": "Khi sin điều khiển cao hơn tam giác, kích S[1], S[2] tạo +U. Dòng dương đi P → S[1] → tải → S[2] → N. Khi sin thấp hơn tam giác, kích S[3], S[4] tạo −U. Nếu dòng vẫn dương, dòng đi N → D[4] → tải → D[3] → P. Khi dòng âm, hai mức +U và −U lần lượt ứng với D[2], D[1] và S[3], S[4]."
-  },
-  {
-   "id": 92,
-   "s": "2.3",
-   "q": "Tại sao biên độ hài cơ bản của PWM lưỡng cực gấp đôi bán cầu dù không tăng điện áp nguồn?",
-   "a": "Hai điểm A và B được nối với hai thanh cái đối diện nên so với điểm giữa O, u[BO] = −u[AO]. Vì u[AB] = u[AO] − u[BO] = 2u[AO], thành phần cơ bản cũng tăng gấp đôi. Trong vùng tuyến tính, đỉnh cơ bản là m[a]U và trị hiệu dụng là m[a]U/√2. Mỗi khóa vẫn chỉ phải chặn xấp xỉ U trong mô hình lý tưởng."
-  },
-  {
-   "id": 93,
-   "s": "2.3",
-   "q": "Giảm m[a] có làm giảm trị hiệu dụng toàn sóng PWM lưỡng cực chưa lọc không?",
-   "a": "Điện áp lý tưởng luôn bằng +U hoặc −U nên bình phương tức thời luôn bằng U². Vì vậy trị hiệu dụng toàn sóng vẫn bằng U dù m[a] giảm. Thành phần cơ bản giảm vì tỉ lệ thời gian của hai mức thay đổi, phần còn lại nằm trong phổ hài. Do đó phải xác định rõ đề yêu cầu trị hiệu dụng toàn sóng hay riêng hài cơ bản."
-  },
-  {
-   "id": 94,
-   "s": "2.3",
-   "q": "Quá điều chế xảy ra khi nào? Vì sao muốn tăng điện áp ra bằng cách tăng m[a] lại gặp giới hạn?",
-   "a": "Khi m[a] > 1, đỉnh sin vượt biên độ sóng mang nên trong một số chu kỳ không còn giao điểm. Xung bị giữ ở một trạng thái, khiến biên độ cơ bản không còn tỉ lệ tuyến tính với m[a] và hài thấp tăng. Khi dạng sóng tiến gần sóng vuông, đỉnh cơ bản tiến tới 4U/π. Vì vậy không thể kéo dài công thức m[a]U tùy ý."
-  },
-  {
-   "id": 95,
-   "s": "2.3",
-   "q": "Với m[f] = 21 và f[1] = 50 Hz, giải thích vì sao cần xét các bậc 19, 21, 23. Các tần số tương ứng là bao nhiêu?",
-   "a": "Các nhóm hài SinPWM xuất hiện quanh bội tần số sóng mang. Bậc ứng viên có dạng h = jm[f] ± k. Với j lẻ, k chẵn kể cả 0, còn với j chẵn, k lẻ. Khi j = 1, lấy k = 0 và 2 cho h = 21 và 21 ± 2. Vì f[h] = hf[1], các bậc 19, 21, 23 tương ứng 950 Hz, 1.050 Hz và 1.150 Hz."
-  },
-  {
-   "id": 96,
-   "s": "2.3",
-   "q": "Quy tắc chẵn lẻ của j, k có bảo đảm mọi hài dự đoán đều xuất hiện rõ trên phổ không?",
-   "a": "Quy tắc này xác định các vị trí có thể có hài của một nhánh. Biên độ còn phụ thuộc m[a] và hệ số Fourier. Một thành phần có thể rất nhỏ, bằng 0 hoặc bị triệt khi lấy hiệu hai điện áp nhánh. Vì vậy nếu bảng ở m[a] nhỏ chỉ ghi m[f] ± 2, không thể kết luận m[f] ± 4 luôn bị cấm."
-  },
-  {
-   "id": 97,
-   "s": "2.3",
-   "q": "Vì sao với m[f] nhỏ thường chọn PWM đồng bộ và m[f] lẻ cho bán cầu hoặc cầu lưỡng cực?",
-   "a": "Khi f[s] là bội nguyên của f[1], mẫu xung lặp lại sau mỗi chu kỳ cơ bản. Với sóng mang đối xứng và m[f] lẻ, cả sin lẫn tam giác đổi dấu sau nửa chu kỳ, tạo đối xứng nửa sóng và khử hài chẵn. Khi có ít xung mỗi chu kỳ, mất đồng bộ dễ tạo thành phần tần số thấp mà tải cảm khó lọc."
-  },
-  {
-   "id": 98,
-   "s": "2.3",
-   "q": "Vì sao tăng tần số sóng mang giúp lọc dòng nhưng không thể tăng tùy ý?",
-   "a": "Khi f[1] cố định, tăng f[s] đưa các nhóm hài chuyển mạch lên cao. Cảm kháng tại các tần số này lớn hơn nên cùng điện áp hài sẽ tạo dòng hài nhỏ hơn. Tuy nhiên số lần bật, tắt và công suất kích cổng tăng, làm nóng linh kiện. Tần số phù hợp phụ thuộc độ gợn cho phép, kích thước bộ lọc và khả năng tản nhiệt."
-  },
-  {
-   "id": 99,
-   "s": "2.3",
-   "q": "Khi nào điều chỉnh m[a] thuận lợi hơn thay đổi điện áp thanh cái? Nêu một ứng dụng của PWM lưỡng cực.",
-   "a": "Chỉnh m[a] bằng bộ điều khiển giúp thay đổi biên độ cơ bản mà không phải thay phần cứng nguồn DC. Cầu lưỡng cực có thể dùng trong bộ khuếch đại công suất cầu H có lọc đầu ra vì một phép so sánh tạo được lệnh cho cả hai cặp chéo. Khi m[a] đã đạt giới hạn tuyến tính, muốn tăng áp mà vẫn giữ chất lượng sóng phải xét nâng điện áp thanh cái."
-  },
-  {
-   "id": 100,
-   "s": "2.4",
-   "q": "Dựng u[AB] từ bốn xung kích trong PWM đơn cực. Vì sao có hai trạng thái cho điện áp bằng 0?",
-   "a": "So sánh sin với tam giác để chọn S[1] hoặc S[4], đồng thời so sánh tín hiệu sin đảo dấu với cùng tam giác để chọn S[3] hoặc S[2]. Lấy điện áp nút A trừ điện áp nút B. Khi hai đầu tải cùng nối P hoặc cùng nối N, hiệu điện thế bằng 0 dù mạch vẫn có đường cho dòng tải.",
-   "table": "uni"
-  },
-  {
-   "id": 101,
-   "s": "2.4",
-   "q": "Phân tích đường dòng ở cả hai trạng thái 0 khi dòng dương và âm. Vì sao trạng thái 0 không phải là ngắt tải?",
-   "a": "Khi cùng chọn hai khóa trên, dòng dương đi P → S[1] → A → tải → B → D[3] → P, dòng âm đi P → S[3] → B → tải → A → D[1] → P.\nKhi cùng chọn hai khóa dưới, dòng dương đi N → D[4] → A → tải → B → S[2] → N, dòng âm đi N → D[2] → B → tải → A → S[4] → N. Tải RL được nối thành vòng kín nên dòng tiếp tục chạy và giảm dần."
-  },
-  {
-   "id": 102,
-   "s": "2.4",
-   "q": "Trong một chu kỳ tam giác, trình tự mức điện áp thay đổi thế nào khi sin điều khiển dương và khi sin âm?",
-   "a": "Xét tam giác đi từ đáy lên đỉnh rồi trở lại đáy. Khi sin dương, mức tham chiếu của A cao hơn B nên B đổi trạng thái trước ở sườn lên. Trình tự u[AB] là 0, +U, 0, +U, 0. Khi sin âm, A đổi trước nên trình tự là 0, −U, 0, −U, 0. Khi hai ngưỡng trùng nhau, hai nhánh chuyển cùng lúc nên xung điện áp dây biến mất."
-  },
-  {
-   "id": 103,
-   "s": "2.4",
-   "q": "Tại sao nói tần số xung hiệu dụng tăng gấp đôi mà không phải mỗi khóa đóng cắt nhanh gấp đôi?",
-   "a": "Trong một chu kỳ sóng mang, hai nhánh đổi trạng thái ở các thời điểm khác nhau, thường tạo hai xung điện áp dây cùng cực tính. Vì vậy nhóm gợn chính của điện áp vi sai dịch đến gần 2f[s]. Từng khóa vẫn nhận lệnh theo sóng mang f[s]. Lợi ích là giảm gợn dòng hoặc giảm yêu cầu bộ lọc ở cùng tần số đóng cắt của van."
-  },
-  {
-   "id": 104,
-   "s": "2.4",
-   "q": "Vì sao thường chọn m[f] chẵn trong cách phân tích PWM đơn cực? Nếu m[f] lẻ có thể kết luận nhóm quanh f[s] chắc chắn còn lại không?",
-   "a": "Khi m[f] chẵn, sóng mang lặp lại sau nửa chu kỳ cơ bản nên hai điện áp nhánh là bản dịch nhau nửa chu kỳ. Các hài chẵn trùng pha và triệt khi lấy hiệu, kể cả nhóm quanh bội lẻ của m[f] có k chẵn.\nKhi m[f] lẻ, không thể dùng nguyên lập luận dịch nửa chu kỳ đó. Với hai tham chiếu đối dấu và cùng sóng mang lý tưởng, các thành phần chung ứng với k chẵn vẫn triệt trong hiệu hai nhánh. Không thể suy ra mọi hài quanh f[s] đều còn chỉ từ tính lẻ của m[f]."
-  },
-  {
-   "id": 105,
-   "s": "2.4",
-   "q": "Với m[f] = 38, f[1] = 50 Hz, vì sao hai hài 75 và 77 nằm đối xứng quanh 3.800 Hz nhưng không cùng tần số?",
-   "a": "Nhóm đầu đáng kể ở điện áp dây nằm quanh 2m[f] = 76. Hai dải biên ứng với 2m[f] − 1 và 2m[f] + 1, cách tâm một lần f[1]. Vì thế f[75] = 75 × 50 = 3.750 Hz và f[77] = 77 × 50 = 3.850 Hz. Hai hài có thể cùng biên độ nhưng vẫn là hai tần số phân biệt."
-  },
-  {
-   "id": 106,
-   "s": "2.4",
-   "q": "So sánh đơn cực và lưỡng cực về hài cơ bản, bước nhảy điện áp, chi phí và tổn hao.",
-   "a": "Ở cùng m[a], U trong vùng tuyến tính, cả hai có U[1,rms] = m[a]U/√2 và cùng dùng bốn khóa. Lưỡng cực chuyển trực tiếp giữa ±U, còn đơn cực qua mức 0 nên bước nhảy giảm từ 2U còn U. Đơn cực thường giảm dòng gợn và chi phí lọc, nhưng cần điều khiển riêng hai nhánh. Tổn hao van còn tùy dòng tại từng cạnh xung và số lần chuyển mạch."
-  },
-  {
-   "id": 107,
-   "s": "2.4",
-   "q": "Tại sao nghịch lưu điện mặt trời một pha thường quan tâm cả điện áp vi sai lẫn điện áp chế độ chung?",
-   "a": "Dòng cấp lưới chủ yếu do u[AB] sau lọc quyết định. Tuy nhiên điện áp chế độ chung so với N bằng (u[AN] + u[BN])/2. Khi dùng hai trạng thái 0 của đơn cực, giá trị này có thể chuyển giữa 0 và U, tạo dòng qua điện dung ký sinh của dàn pin. Với lưỡng cực lý tưởng, tổng hai điện áp cực bằng U nên điện áp chung ổn định hơn."
-  },
-  {
-   "id": 108,
-   "s": "2.5",
-   "q": "Giải thích tên gọi nghịch lưu sáu bước dẫn 180°. Hãy lập bảng trạng thái cho tải sao cân bằng, trung tính n cô lập.",
-   "a": "Ba nhánh A, B, C có cặp khóa trên và dưới lần lượt là S[1]/S[4], S[3]/S[6], S[5]/S[2]. Mỗi khóa nhận lệnh trong 180° điện, các lệnh khóa trên lệch nhau 120°. Cứ 60° một nhánh đổi trạng thái nên có sáu bước. Trong bảng, bit 1 chọn khóa trên, bit 0 chọn khóa dưới. Các điện áp pha được chia cho U.",
-   "table": "six"
-  },
-  {
-   "id": 109,
-   "s": "2.5",
-   "q": "Từ trạng thái 101, suy ra đường dòng và điện áp pha khi ba điện trở bằng nhau.",
-   "a": "A và C nối P, B nối N. Dòng từ P chia qua S[1] và S[5], đi qua hai điện trở pha A, C, gặp nhau tại n rồi qua điện trở pha B và S[6] về N. Hai điện trở song song tương đương R/2 nối tiếp R nên điện áp trên mỗi pha A, C bằng U/3. Pha B có chiều áp ngược lại nên u[Bn] = −2U/3."
-  },
-  {
-   "id": 110,
-   "s": "2.5",
-   "q": "Hãy chỉ đường dòng trong năm khoảng còn lại nếu tải sao cân bằng thuần trở. Dựa vào đâu để tránh học thuộc từng đường?",
-   "a": "Dòng đi từ các pha có bit 1 qua n về các pha có bit 0. Với 100, dòng từ A chia về B và C. Với 110, dòng từ A và B về C. Với 010, dòng từ B chia về A và C. Với 011, dòng từ B và C về A. Với 001, dòng từ C chia về A và B. Ghép từng pha với khóa trên hoặc dưới của nhánh tương ứng sẽ được đường kín P đến N."
-  },
-  {
-   "id": 111,
-   "s": "2.5",
-   "q": "Nếu thay R bằng RL, có thể kết luận ba transistor được kích đều mang dòng trong suốt mỗi bước không?",
-   "a": "Dòng pha trễ điện áp nên có thể chưa đổi chiều khi lệnh kích đổi. Quy ước dòng dương từ cầu ra tải. Nhánh chọn mức cao có transistor trên dẫn khi dòng dương và diode trên dẫn khi dòng âm. Nhánh chọn mức thấp có transistor dưới dẫn khi dòng âm và diode dưới dẫn khi dòng dương. Vì vậy phải xét dấu dòng từng pha trong mỗi bước."
-  },
-  {
-   "id": 112,
-   "s": "2.5",
-   "q": "Tại sao một khóa được kích 180° nhưng điện áp dây có khoảng bằng 0? Dựng u[AB] theo sáu bước.",
-   "a": "Điện áp cực u[AN] và u[BN] đều nhận 0 hoặc U. Điện áp dây bằng u[AN] − u[BN] nên khi hai nhánh cùng mức, u[AB] = 0. Với thứ tự 101, 100, 110, 010, 011, 001, ta thu được +U, +U, 0, −U, −U, 0. Mỗi đoạn dài 60°, do đó mức dương và âm đều kéo dài 120°."
-  },
-  {
-   "id": 113,
-   "s": "2.5",
-   "q": "Tại sao điện áp pha tải sao không bằng điện áp cực nhánh? Giải thích sự dịch chuyển của trung tính.",
-   "a": "N là cực âm nguồn, còn n là điểm sao tự do. Với ba tổng trở bằng nhau và tổng dòng pha bằng 0, u[nN] = (u[AN] + u[BN] + u[CN])/3. Vì vậy u[An] = u[AN] − u[nN]. Khi một nhánh trên được chọn, n ở U/3. Khi hai nhánh trên được chọn, n ở 2U/3. Các mức áp pha vì thế là ±U/3 và ±2U/3."
-  },
-  {
-   "id": 114,
-   "s": "2.5",
-   "q": "Nếu tải mất cân bằng hoặc trung tính được nối ra ngoài, công thức lấy trung bình ba điện áp cực còn dùng được không?",
-   "a": "Công thức trung bình cộng dựa vào ba tổng trở bằng nhau và không có dòng dây trung tính. Với ba điện trở khác nhau, điện thế n phụ thuộc độ dẫn của từng nhánh, pha có điện trở nhỏ kéo n gần điện thế của nó hơn. Nếu n nối với một điểm có điện thế cố định thì chính điểm đó quyết định u[nN]. Phép trừ hai điện áp cực để tính áp dây vẫn đúng."
-  },
-  {
-   "id": 115,
-   "s": "2.5",
-   "q": "Phân biệt trị hiệu dụng toàn sóng và trị hiệu dụng cơ bản của áp pha tải sao trong chế độ sáu bước.",
-   "a": "Trong sáu bước, áp pha có hai khoảng độ lớn 2U/3 và bốn khoảng độ lớn U/3. Lấy trung bình bình phương theo thời gian rồi khai căn cho U[pha,rms] = √2U/3. Thành phần cơ bản của một cực có đỉnh 2U/π và hệ cân bằng không có thành phần cơ bản trong điện áp dịch trung tính. Vì vậy U[pha,1] = √2U/π, nhỏ hơn trị hiệu dụng toàn sóng."
-  },
-  {
-   "id": 116,
-   "s": "2.5",
-   "q": "Vì sao hài bậc 3, 9, 15 biến mất trong điện áp dây? Các hài thấp nào còn đáng chú ý?",
-   "a": "Hai điện áp cực sáu bước lệch nhau 120° cơ bản nên các thành phần bậc h lệch 120° × h. Nếu h chia hết cho 3, góc lệch là bội của 360°, hai thành phần trùng pha nên triệt khi lấy hiệu. Kết hợp đối xứng loại hài chẵn, các bậc còn lại có dạng 6k ± 1, trước hết là 5, 7, 11 và 13."
-  },
-  {
-   "id": 117,
-   "s": "2.5",
-   "q": "Khi nào nghịch lưu sáu bước có lợi trong truyền động? Tại sao động cơ có thể rung và nóng hơn khi dùng cách này?",
-   "a": "Sáu bước có ít lần chuyển mạch nên giảm tổn hao đóng cắt, đồng thời tận dụng tốt điện áp thanh cái. Cách này có lợi khi cần tăng điện áp cơ bản ở vùng tốc độ cao. Đổi lại, các hài thấp như bậc 5 và 7 gây thêm dòng, tổn hao đồng, tổn hao sắt và dao động mômen. Truyền động cần độ êm cao thường ưu tiên PWM."
-  },
-  {
-   "id": 118,
-   "s": "2.6",
-   "q": "Vì sao khi đổi tải từ sao sang tam giác, điện áp mỗi phần tử tải thay đổi dù xung kích giữ nguyên?",
-   "a": "Ở tải sao, mỗi phần tử nối từ một cực pha tới n nên điện áp phụ thuộc điện thế trung tính. Ở tải tam giác, từng phần tử nối trực tiếp giữa hai cực A–B, B–C hoặc C–A, nên nhận đúng điện áp dây. Cầu lý tưởng vẫn tạo cùng ba điện áp cực. Chính cách nối dây xác định hiệu điện thế đặt lên từng phần tử."
-  },
-  {
-   "id": 119,
-   "s": "2.6",
-   "q": "Từ sáu trạng thái của cầu, hãy lập giản đồ u[AB], u[BC], u[CA] cho tải tam giác và giải thích cách kiểm tra.",
-   "a": "Lấy bit của cực đầu trừ bit của cực cuối rồi nhân với U. Chẳng hạn 101 cho u[AB] = U, u[BC] = −U và u[CA] = 0. Tại mọi thời điểm, ba hiệu điện thế cộng theo một vòng kín phải bằng 0. Đây là cách kiểm tra nhanh cả dấu lẫn thứ tự các pha.",
-   "table": "tri"
-  },
-  {
-   "id": 120,
-   "s": "2.6",
-   "q": "Với tải tam giác thuần trở, các dòng điện đi qua nhánh nào trong từng bước? Điều gì thay đổi nếu mỗi nhánh có L?",
-   "a": "Ở 101, A và C cấp dòng về B. Ở 100, A cấp cho B và C. Ở 110, A và B cấp cho C. Ba trạng thái 010, 011, 001 lần lượt đảo chiều các đường vừa nêu. Dòng đi trực tiếp qua hai cạnh tam giác có chênh áp, cạnh còn lại không có dòng nếu thuần trở. Với RL, cạnh có điện áp bằng 0 vẫn có thể mang dòng do năng lượng trong L."
-  },
-  {
-   "id": 121,
-   "s": "2.6",
-   "q": "Vì sao dòng dây không bằng dòng nhánh tam giác? Có thể nhân tức thời dòng nhánh với √3 để vẽ dòng dây không?",
-   "a": "Chọn dòng các cạnh theo A → B, B → C và C → A. Định luật nút cho i[A] = i[AB] − i[CA]. Với thành phần cơ bản cân bằng, hai dòng nhánh lệch 120° nên độ lớn dòng dây bằng √3 lần dòng nhánh và có lệch pha. Với sóng không sin phải trừ hai dạng sóng theo thời gian, không thể chỉ nhân từng mẫu với √3."
-  },
-  {
-   "id": 122,
-   "s": "2.6",
-   "q": "Suy ra trị hiệu dụng toàn sóng và cơ bản trên một nhánh tam giác. Tại sao hai kết quả khác nhau?",
-   "a": "Điện áp dây có độ lớn U trong bốn bước và bằng 0 trong hai bước nên U[dây,rms] = U√(2/3). Với thành phần cơ bản cân bằng, lấy hiệu hai vectơ điện áp cực lệch 120° cho U[dây,1] = √6U/π. Kết quả thứ nhất gồm cả hài, còn kết quả thứ hai chỉ giữ hình sin cơ bản. Cả hai đều là điện áp trên một nhánh tam giác."
-  },
-  {
-   "id": 123,
-   "s": "2.6",
-   "q": "Cùng điện áp dây và cùng ba điện trở R, công suất khi nối tam giác khác nối sao thế nào? Có thể đổi tùy ý để tăng công suất động cơ không?",
-   "a": "Với cùng cầu sáu bước lý tưởng, trị hiệu dụng áp mỗi điện trở nối tam giác gấp √3 lần khi nối sao. Vì công suất mỗi nhánh bằng U[rms]²/R, tổng công suất tăng ba lần. Với động cơ, phải xét điện áp định mức cuộn dây, từ thông và dòng cho phép của cả động cơ lẫn nghịch lưu. Nối sai có thể làm bão hòa lõi và quá dòng."
-  },
-  {
-   "id": 124,
-   "s": "2.7",
-   "q": "Giải thích cách tạo ba chuỗi xung SinPWM cân bằng. Làm sao xác định được van dẫn trong từng khoảng?",
-   "a": "Dùng ba sóng sin cùng biên độ, cùng tần số và lệch nhau 120° so sánh với cùng một sóng tam giác. Ở từng pha, khi sin cao hơn tam giác thì chọn khóa trên, ngược lại chọn khóa dưới. Sắp các giao điểm theo thời gian để có từng bộ ba bit. Bit 1 chọn nhánh trên, bit 0 chọn nhánh dưới. Khi bit bằng 1, dòng pha dương đi qua transistor trên và dòng âm qua diode trên. Khi bit bằng 0, dòng pha dương đi qua diode dưới và dòng âm qua transistor dưới."
-  },
-  {
-   "id": 125,
-   "s": "2.7",
-   "q": "Vì sao cầu ba pha có tám trạng thái đóng cắt nhưng chỉ sáu trạng thái tạo điện áp dây khác 0?",
-   "a": "Mỗi nhánh có hai lựa chọn nên ba nhánh tạo tám tổ hợp. Với 111 hoặc 000, cả ba cực cùng nối P hoặc N nên mọi điện áp dây bằng 0. Dòng cảm vẫn có thể khép qua các transistor và diode cùng phía. Sáu tổ hợp khác nối ít nhất một pha với thanh cái đối diện nên tạo điện áp dây khác 0."
-  },
-  {
-   "id": 126,
-   "s": "2.7",
-   "q": "Ở trạng thái 000, nếu i[A] > 0, i[B] < 0 và i[C] < 0 thì dòng chạy theo đường nào? So sánh với trạng thái 111.",
-   "a": "Với tải sao có trung tính n, ở 000 dòng đi N → D[4] → pha A → n, sau đó chia qua pha B, C rồi qua S[6], S[2] về N. Ở 111, dòng đi P → S[1] → pha A → n, chia qua pha B, C rồi qua D[3], D[5] về P. Hai vòng đều duy trì dòng tải nhưng có đường dẫn và điện thế so với cực âm nguồn khác nhau."
-  },
-  {
-   "id": 127,
-   "s": "2.7",
-   "q": "Tại sao hệ số điện áp dây cơ bản của SinPWM ba pha là khoảng 0,612m[a]U? Công thức này áp dụng cho sao hay tam giác?",
-   "a": "Mỗi nhánh có điện áp cơ bản hiệu dụng m[a]U/(2√2) trong vùng tuyến tính. Hai vectơ lệch 120° nên hiệu có độ lớn gấp √3 lần, suy ra U[dây,1] = √3m[a]U/(2√2) ≈ 0,612m[a]U. Đây là điện áp dây của cầu. Mỗi nhánh tam giác nhận trực tiếp giá trị này, còn mỗi pha sao cân bằng nhận giá trị nhỏ hơn √3 lần."
-  },
-  {
-   "id": 128,
-   "s": "2.7",
-   "q": "Vì sao thường chọn m[f] lẻ và là bội của 3? Có phải mọi hài lân cận tần số sóng mang đều biến mất không?",
-   "a": "Chọn m[f] lẻ giúp duy trì đối xứng nửa chu kỳ. Khi m[f] chia hết cho 3, dịch một phần ba chu kỳ cơ bản tương đương dịch một số nguyên chu kỳ sóng mang. Các điện áp cực lệch nhau đúng 120°, nên hài bội ba trùng pha và triệt trong điện áp dây. Các dải biên như m[f] ± 2 vẫn có thể còn vì bậc của chúng không chia hết cho 3."
-  },
-  {
-   "id": 129,
-   "s": "2.7",
-   "q": "So sánh khả năng tận dụng nguồn DC của SinPWM tuyến tính và sáu bước. Quá điều chế có ý nghĩa gì trong biến tần?",
-   "a": "Tại m[a] = 1, SinPWM tuyến tính cho điện áp dây cơ bản hiệu dụng xấp xỉ 0,612U. Sáu bước cho √6U/π ≈ 0,780U. Quá điều chế cho phép chuyển dần giữa hai giới hạn này khi cần thêm điện áp, nhưng đổi lại là quan hệ điều khiển phi tuyến và hài bậc thấp tăng lên. Điều đó có thể làm dòng méo và mômen dao động."
-  },
-  {
-   "id": 130,
-   "s": "2.7",
-   "q": "Vì sao đổi tần số sin tham chiếu có thể điều chỉnh tốc độ động cơ AC? Muốn đảo chiều quay phải làm gì?",
-   "a": "Tần số cơ bản quyết định tốc độ từ trường quay. Với p đôi cực, tốc độ đồng bộ bằng 60f[1]/p vòng/phút. Động cơ không đồng bộ còn có độ trượt nên tốc độ rôto khác tốc độ này. Đổi thứ tự hai trong ba tín hiệu tham chiếu làm đảo thứ tự pha, từ đó đảo chiều từ trường quay. Tăng riêng f[s] không có tác dụng tương tự."
-  },
-  {
-   "id": 131,
-   "s": "2.7",
-   "q": "Trong điều khiển động cơ theo U/f, tại sao giảm tần số mà giữ nguyên điện áp có thể gây tăng dòng?",
-   "a": "Bỏ qua sụt áp điện trở, từ thông xấp xỉ tỉ lệ với điện áp cơ bản chia cho tần số. Hạ f[1] mà vẫn giữ điện áp có thể làm từ thông tăng đến bão hòa, khiến dòng từ hóa tăng mạnh. Vì vậy dưới tốc độ cơ bản thường giảm điện áp theo tần số. Ở tốc độ rất thấp cần xét thêm sụt áp điện trở dây quấn."
-  },
-  {
-   "id": 132,
-   "s": "2.7",
-   "q": "So sánh nghịch lưu một pha và ba pha về ứng dụng, phần cứng và công suất tức thời phía DC.",
-   "a": "Cầu một pha dùng bốn khóa, phù hợp bộ lưu điện gia đình. Với điện áp và dòng sin một pha, công suất tức thời có thành phần dao động ở 2f[1], tụ DC phải đệm năng lượng này. Cầu ba pha dùng sáu khóa và nhiều kênh kích hơn, phù hợp động cơ công nghiệp. Với ba pha sin cân bằng, các thành phần công suất dao động cơ bản triệt nhau, giúp giảm gợn công suất tần số thấp."
-  },
-  {
-   "id": 133,
-   "s": "2.7",
-   "q": "Trong hệ PV nối lưới hai tầng, Boost và nghịch lưu đảm nhận nhiệm vụ nào? Vì sao chỉ tạo đúng điện áp 50 Hz vẫn chưa đủ?",
-   "a": "Boost điều chỉnh điểm làm việc của dàn pin, còn nghịch lưu điều khiển dòng đưa lên lưới và thường góp phần giữ ổn định thanh cái DC. Do lưới đã ấn định điện áp, dòng phụ thuộc hiệu điện áp giữa nghịch lưu và lưới qua bộ lọc. Vì vậy bộ điều khiển cần bám tần số, góc pha và biên độ lưới để đặt dòng theo công suất tác dụng và phản kháng yêu cầu."
-  },
-  {
-   "id": 134,
-   "s": "2.7",
-   "q": "So sánh bộ lọc L, LC và LCL ở đầu ra nghịch lưu. Vì sao lọc càng mạnh chưa chắc càng tốt?",
-   "a": "L nối tiếp hạn chế gợn dòng, nhưng tăng L làm tăng sụt áp và làm chậm đáp ứng. LC có tụ song song giúp làm phẳng điện áp cấp tải độc lập. LCL suy giảm mạnh dòng hài cao tần phía lưới với tổng điện cảm có thể nhỏ hơn, đổi lại có cộng hưởng. Cần phối hợp tần số cộng hưởng, biện pháp giảm chấn và vòng điều khiển để tránh khuếch đại dao động."
-  },
-  {
-   "id": 135,
-   "s": "2.7",
-   "q": "Khi so sánh hiệu suất hai nghịch lưu, cần đo những gì? Vì sao cùng công suất cơ bản mà nhiệt độ bộ công suất có thể khác?",
-   "a": "Cần đo công suất DC trung bình vào và tổng công suất tác dụng AC ra trên cùng khoảng xác lập. Tỉ số hai công suất là hiệu suất khi nghịch lưu cấp tải. Hài dòng làm tăng dòng hiệu dụng và tổn hao dẫn. Tần số cao làm tăng số lần chuyển mạch, còn sụt áp diode, tổn hao bộ lọc và điều kiện tản nhiệt cũng ảnh hưởng nhiệt độ."
-  },
-  {
-   "id": 136,
-   "s": "2.7",
-   "q": "Dạng sóng đo được bị méo quanh điểm dòng qua 0 và có đỉnh nhọn ở cạnh xung. Giải thích nguyên nhân và cách kiểm tra.",
-   "a": "Thời gian chết và sụt áp của van làm sai lệch điện áp theo chiều dòng, dễ thấy nhất gần lúc dòng đổi dấu. Điện cảm ký sinh và phục hồi ngược diode có thể tạo đỉnh tại cạnh xung. Cần đối chiếu xung kích, dòng pha và điện áp dây. Với hai điểm đo nổi, dùng đầu dò vi sai hoặc cách ly đúng định mức, giữ nối đất bảo vệ máy hiện sóng và không kẹp mass nối đất vào nút chuyển mạch."
-  }
- ],
- "tables": {
-  "motor": {
-   "widths": [
-    27,
-    28,
-    20,
-    25
-   ],
-   "rows": [
-    [
-     "Thời gian",
-     "Phần tử dẫn",
-     "u[t]",
-     "Dòng tải"
-    ],
-    [
-     "0 đến DT",
-     "S",
-     "U",
-     "Tăng"
-    ],
-    [
-     "DT đến t[2]",
-     "D[0]",
-     "0",
-     "Giảm về 0"
-    ],
-    [
-     "t[2] đến T",
-     "Không có",
-     "E",
-     "Bằng 0"
-    ]
-   ]
-  },
-  "bid": {
-   "widths": [
-    31,
-    24,
-    23,
-    22
-   ],
-   "rows": [
-    [
-     "Chiều công suất",
-     "Chế độ",
-     "L tích năng lượng",
-     "L nhả năng lượng"
-    ],
-    [
-     "Thanh cái → pin",
-     "Giảm áp",
-     "S[1]",
-     "D[4]"
-    ],
-    [
-     "Pin → thanh cái",
-     "Tăng áp",
-     "S[4]",
-     "D[1]"
-    ]
-   ]
-  },
-  "bridge4": {
-   "widths": [
-    15,
-    19,
-    17,
-    49
-   ],
-   "rows": [
-    [
-     "Khoảng",
-     "Kích",
-     "Dấu u, i",
-     "Đường dòng thực tế"
-    ],
-    [
-     "I",
-     "S[1], S[2]",
-     "+, +",
-     "P → S[1] → A → tải → B → S[2] → N"
-    ],
-    [
-     "II",
-     "S[3], S[4]",
-     "−, +",
-     "N → D[4] → A → tải → B → D[3] → P"
-    ],
-    [
-     "III",
-     "S[3], S[4]",
-     "−, −",
-     "P → S[3] → B → tải → A → S[4] → N"
-    ],
-    [
-     "IV",
-     "S[1], S[2]",
-     "+, −",
-     "N → D[2] → B → tải → A → D[1] → P"
-    ]
-   ]
-  },
-  "uni": {
-   "widths": [
-    11,
-    11,
-    11,
-    11,
-    20,
-    20,
-    16
-   ],
-   "rows": [
-    [
-     "S[1]",
-     "S[2]",
-     "S[3]",
-     "S[4]",
-     "u[AN]",
-     "u[BN]",
-     "u[AB]"
-    ],
-    [
-     "1",
-     "1",
-     "0",
-     "0",
-     "U",
-     "0",
-     "+U"
-    ],
-    [
-     "1",
-     "0",
-     "1",
-     "0",
-     "U",
-     "U",
-     "0"
-    ],
-    [
-     "0",
-     "1",
-     "0",
-     "1",
-     "0",
-     "0",
-     "0"
-    ],
-    [
-     "0",
-     "0",
-     "1",
-     "1",
-     "0",
-     "U",
-     "−U"
-    ]
-   ]
-  },
-  "six": {
-   "widths": [
-    18,
-    13,
-    27,
-    14,
-    14,
-    14
-   ],
-   "rows": [
-    [
-     "Góc điện",
-     "ABC",
-     "Khóa được kích",
-     "u[An]/U",
-     "u[Bn]/U",
-     "u[Cn]/U"
-    ],
-    [
-     "0°–60°",
-     "101",
-     "S[1], S[5], S[6]",
-     "1/3",
-     "−2/3",
-     "1/3"
-    ],
-    [
-     "60°–120°",
-     "100",
-     "S[1], S[2], S[6]",
-     "2/3",
-     "−1/3",
-     "−1/3"
-    ],
-    [
-     "120°–180°",
-     "110",
-     "S[1], S[2], S[3]",
-     "1/3",
-     "1/3",
-     "−2/3"
-    ],
-    [
-     "180°–240°",
-     "010",
-     "S[2], S[3], S[4]",
-     "−1/3",
-     "2/3",
-     "−1/3"
-    ],
-    [
-     "240°–300°",
-     "011",
-     "S[3], S[4], S[5]",
-     "−2/3",
-     "1/3",
-     "1/3"
-    ],
-    [
-     "300°–360°",
-     "001",
-     "S[4], S[5], S[6]",
-     "−1/3",
-     "−1/3",
-     "2/3"
-    ]
-   ]
-  },
-  "tri": {
-   "widths": [
-    20,
-    16,
-    16,
-    16,
-    16,
-    16
-   ],
-   "rows": [
-    [
-     "Góc điện",
-     "ABC",
-     "u[AB]",
-     "u[BC]",
-     "u[CA]",
-     "Cạnh 0 V"
-    ],
-    [
-     "0°–60°",
-     "101",
-     "+U",
-     "−U",
-     "0",
-     "CA"
-    ],
-    [
-     "60°–120°",
-     "100",
-     "+U",
-     "0",
-     "−U",
-     "BC"
-    ],
-    [
-     "120°–180°",
-     "110",
-     "0",
-     "+U",
-     "−U",
-     "AB"
-    ],
-    [
-     "180°–240°",
-     "010",
-     "−U",
-     "+U",
-     "0",
-     "CA"
-    ],
-    [
-     "240°–300°",
-     "011",
-     "−U",
-     "0",
-     "+U",
-     "BC"
-    ],
-    [
-     "300°–360°",
-     "001",
-     "0",
-     "−U",
-     "+U",
-     "AB"
-    ]
-   ]
-  }
- }
+    "sections":  [
+                     {
+                         "id":  "1.1",
+                         "title":  "Bộ giảm áp cấp cho động cơ một chiều",
+                         "short":  "Giảm áp động cơ",
+                         "fig":  "motor",
+                         "part":  0,
+                         "first":  1,
+                         "last":  8
+                     },
+                     {
+                         "id":  "1.2",
+                         "title":  "Bộ tăng áp hãm tái sinh",
+                         "short":  "Tăng áp tái sinh",
+                         "fig":  "regen",
+                         "part":  0,
+                         "first":  9,
+                         "last":  14
+                     },
+                     {
+                         "id":  "1.3",
+                         "title":  "Bộ biến đổi kép đảo dòng",
+                         "short":  "Kép đảo dòng",
+                         "fig":  "reversible",
+                         "part":  0,
+                         "first":  15,
+                         "last":  20
+                     },
+                     {
+                         "id":  "1.4",
+                         "title":  "Bộ biến đổi kép đảo áp",
+                         "short":  "Kép đảo áp",
+                         "fig":  "voltage",
+                         "part":  0,
+                         "first":  21,
+                         "last":  25
+                     },
+                     {
+                         "id":  "1.5",
+                         "title":  "Cầu H một chiều làm việc ở bốn góc phần tư",
+                         "short":  "Cầu H bốn góc",
+                         "fig":  "bridge",
+                         "part":  0,
+                         "first":  26,
+                         "last":  30
+                     },
+                     {
+                         "id":  "1.6",
+                         "title":  "Bộ nguồn giảm áp Buck",
+                         "short":  "Buck",
+                         "fig":  "buck",
+                         "part":  0,
+                         "first":  31,
+                         "last":  46
+                     },
+                     {
+                         "id":  "1.7",
+                         "title":  "Bộ nguồn tăng áp Boost",
+                         "short":  "Boost",
+                         "fig":  "boost",
+                         "part":  0,
+                         "first":  47,
+                         "last":  57
+                     },
+                     {
+                         "id":  "1.8",
+                         "title":  "Bộ nguồn tăng giảm áp đảo cực Buck–Boost",
+                         "short":  "Buck–Boost đảo cực",
+                         "fig":  "inv",
+                         "part":  0,
+                         "first":  58,
+                         "last":  68
+                     },
+                     {
+                         "id":  "2.1",
+                         "title":  "Nghịch lưu áp một pha bán cầu",
+                         "short":  "Bán cầu một pha",
+                         "fig":  "half",
+                         "part":  1,
+                         "first":  69,
+                         "last":  78
+                     },
+                     {
+                         "id":  "2.2",
+                         "title":  "Cầu H một pha điều khiển sóng vuông",
+                         "short":  "Cầu H sóng vuông",
+                         "fig":  "bridge",
+                         "part":  1,
+                         "first":  79,
+                         "last":  90
+                     },
+                     {
+                         "id":  "2.3",
+                         "title":  "Cầu H điều chế SinPWM lưỡng cực",
+                         "short":  "PWM lưỡng cực",
+                         "fig":  "bridge",
+                         "part":  1,
+                         "first":  91,
+                         "last":  99
+                     },
+                     {
+                         "id":  "2.4",
+                         "title":  "Cầu H điều chế SinPWM đơn cực",
+                         "short":  "PWM đơn cực",
+                         "fig":  "bridge",
+                         "part":  1,
+                         "first":  100,
+                         "last":  107
+                     },
+                     {
+                         "id":  "2.5",
+                         "title":  "Nghịch lưu ba pha sáu bước, tải sao",
+                         "short":  "Sáu bước nối sao",
+                         "fig":  "three",
+                         "part":  1,
+                         "first":  108,
+                         "last":  117
+                     },
+                     {
+                         "id":  "2.6",
+                         "title":  "Nghịch lưu ba pha sáu bước, tải tam giác",
+                         "short":  "Sáu bước tam giác",
+                         "fig":  "delta",
+                         "part":  1,
+                         "first":  118,
+                         "last":  123
+                     },
+                     {
+                         "id":  "2.7",
+                         "title":  "Nghịch lưu áp ba pha điều chế SinPWM",
+                         "short":  "SinPWM ba pha",
+                         "fig":  "three",
+                         "part":  1,
+                         "first":  124,
+                         "last":  136
+                     }
+                 ],
+    "items":  [
+                  {
+                      "id":  1,
+                      "s":  "1.1",
+                      "q":  "Phân tích hoạt động của bộ giảm áp tải R–L–E trong một chu kỳ dòng liên tục. Vì sao dòng vẫn chạy khi ngắt S?",
+                      "a":  "Trong chế độ dòng phần ứng liên tục (CCM), dòng điện chạy qua tải \\(R\\text{–}L\\text{–}E\\) luôn dương (\\(i_t(t) \u003e 0\\)) trong suốt chu kỳ đóng cắt \\(T\\), và bộ băm giảm áp làm việc luân phiên qua hai khoảng trạng thái của khóa bán dẫn \\(S\\).\n\nTrong khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), khóa \\(S\\) nối trực tiếp tải với nguồn áp một chiều \\(U\\). Dòng điện chạy theo vòng kín \\(P \\rightarrow S \\rightarrow R \\rightarrow L \\rightarrow E \\rightarrow N\\). Lúc này điện áp đặt lên hai đầu tải là \\(u_t = U\\), nên diode tự do \\(D_0\\) bị phân cực ngược với điện áp \\(u_{D0} = -U \u003c 0\\) và ở trạng thái khóa. Phương trình cân bằng điện áp mạch vòng là:\n\\[\nu_L = L\\frac{di_t}{dt} = U - E - R i_t\n\\]\nNếu \\(U \u003e E + R i_t\\) thì \\(u_L \u003e 0\\), dòng \\(i_t\\) tăng dần theo quy luật hàm mũ, đồng thời cuộn cảm \\(L\\) tích trữ năng lượng từ trường và nguồn \\(U\\) trực tiếp cấp công suất cho tải.\n\nTrong khoảng khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), dòng điện qua cuộn cảm \\(L\\) không thể giảm đột ngột về \\(0\\) do tính quán tính của từ trường (năng lượng từ trường \\(\\frac{1}{2}L i_t^2\\) không thể biến mất tức thời). Cuộn cảm tự sinh ra sức điện động tự cảm đảo cực tính để duy trì chiều dòng điện cũ, kéo điện thế đầu trên của tải tụt nhẹ xuống dưới cực âm \\(N\\) khiến diode tự do \\(D_0\\) tự động phân cực thuận và dẫn. Dòng tải lúc này khép vòng khép kín qua diode theo đường \\(N \\rightarrow D_0 \\rightarrow R \\rightarrow L \\rightarrow E \\rightarrow N\\).\n\nKhi \\(D_0\\) dẫn (bỏ qua sụt áp thuận), điện áp hai đầu tải bị kẹp về \\(u_t = 0\\), nên điện áp trên cuộn cảm mang giá trị âm:\n\\[\nu_L = L\\frac{di_t}{dt} = -E - R i_t \u003c 0\n\\]\nDo đó dòng \\(i_t\\) giảm dần theo hàm mũ khi cuộn cảm giải phóng năng lượng từ trường đã tích trữ trước đó để tiếp tục nuôi sức điện động \\(E\\) và bù tổn hao trên điện trở \\(R\\).\n\nTóm lại, dòng tải vẫn tiếp tục chạy sau khi ngắt khóa \\(S\\) là nhờ năng lượng từ trường tích trữ trong cuộn cảm \\(L\\) kết hợp với đường dẫn khép vòng mà diode tự do \\(D_0\\) tạo ra; thiếu đường xả này, dòng không có lối đi sẽ gây xung quá áp lớn phá hỏng khóa."
+                  },
+                  {
+                      "id":  2,
+                      "s":  "1.1",
+                      "q":  "Tỉ số đóng D quyết định điện áp trung bình và tốc độ động cơ như thế nào?",
+                      "a":  "Tỉ số đóng \\(D = \\frac{t_{\\text{on}}}{T}\\) (còn ký hiệu là \\(\\gamma\\) trong nhiều giáo trình, với \\(0 \\le D \\le 1\\)) biểu thị tỉ phần thời gian trong mỗi chu kỳ đóng cắt \\(T\\) mà khóa bán dẫn \\(S\\) được kích dẫn để nối tải với nguồn \\(U\\).\n\nTrong chế độ dòng phần ứng liên tục (CCM), điện áp tức thời đặt lên tải \\(u_t(t)\\) có dạng xung chữ nhật lý tưởng gồm hai mức: bằng \\(U\\) trong khoảng \\(DT\\) khi \\(S\\) dẫn, và bằng \\(0\\) trong khoảng \\((1 - D)T\\) khi \\(D_0\\) dẫn. Giá trị trung bình của điện áp tải trong một chu kỳ được xác định bằng diện tích xung chia cho chu kỳ:\n\\[\nU_t = \\frac{1}{T}\\int_0^T u_t(t)\\,dt = \\frac{1}{T}\\left(\\int_0^{DT} U\\,dt + \\int_{DT}^{T} 0\\,dt\\right) = DU\n\\]\nDo ở trạng thái xác lập tuần hoàn điện áp trung bình trên cuộn cảm bằng \\(0\\) (\\(\\langle u_L \\rangle = 0\\)), phương trình cân bằng điện áp trung bình của mạch phần ứng động cơ DC kích từ độc lập có dạng:\n\\[\nU_t = DU = E + R I_t = K\\Phi\\omega + R I_t\n\\]\n\nTừ phương trình đặc tính cơ–điện trên, rút ra tốc độ góc xác lập \\(\\omega\\) của động cơ khi giữ từ thông kích từ \\(\\Phi\\) không đổi:\n\\[\n\\omega = \\frac{DU - R I_t}{K\\Phi} = \\frac{DU}{K\\Phi} - \\frac{R}{(K\\Phi)^2} M\n\\]\ntrong đó \\(M = K\\Phi I_t\\) là mômen điện từ cân bằng với mômen cản của tải.\n\nBiểu thức cho thấy \\(D\\) quyết định trực tiếp tốc độ không tải lý tưởng \\(\\omega_0 = \\frac{DU}{K\\Phi}\\) (dịch chuyển song song họ đặc tính cơ theo chiều dọc) mà không làm thay đổi độ cứng của đặc tính cơ. Khi mômen tải và từ thông không đổi (tức \\(I_t\\) gần như giữ nguyên), tăng \\(D\\) làm \\(U_t\\) tăng tuyến tính và kéo tốc độ xác lập \\(\\omega\\) tăng lên; ngược lại, giảm \\(D\\) làm động cơ giảm tốc.\n\nNhư vậy, bộ băm giảm áp hoạt động như một bộ biến áp một chiều điều chỉnh liên tục theo \\(D\\): thay đổi \\(D\\) trong khoảng từ \\(0\\) đến \\(1\\) cho phép điều chỉnh trơn điện áp trung bình từ \\(0\\) đến \\(U\\), từ đó điều khiển mượt tốc độ động cơ DC dưới tốc độ định mức."
+                  },
+                  {
+                      "id":  3,
+                      "s":  "1.1",
+                      "q":  "Vì sao có thể coi sức điện động E không đổi trong một chu kỳ đóng cắt, dù dòng phần ứng vẫn nhấp nhô?",
+                      "a":  "Trong phân tích bộ băm một chiều cấp cho động cơ DC tải \\(R\\text{–}L\\text{–}E\\), giả thiết sức điện động phần ứng \\(E\\) không đổi trong suốt một chu kỳ đóng cắt \\(T\\) được đặt ra dựa trên sự chênh lệch rất lớn giữa hằng số thời gian cơ học và hằng số thời gian điện từ cũng như chu kỳ băm xung.\n\nVề nguyên lý máy điện, sức điện động cảm ứng của động cơ DC kích từ độc lập tỉ lệ thuận với từ thông kích từ \\(\\Phi\\) và tốc độ góc rôto \\(\\omega\\):\n\\[\nE = K\\Phi\\omega\n\\]\nKhi từ thông \\(\\Phi\\) được duy trì cố định, mọi biến thiên của \\(E\\) hoàn toàn bám theo biến thiên của tốc độ quay \\(\\omega\\).\n\nTrong khi đó, phương trình chuyển động cơ học \\(J\\frac{d\\omega}{dt} = M - M_c\\) có hằng số thời gian cơ học \\(\\tau_{\\text{cơ}}\\) lớn (thường cỡ vài chục mili-giây đến vài giây) do mômen quán tính \\(J\\) của rôto và cơ cấu truyền động đóng vai trò như một bộ lọc thông thấp cơ học rất mạnh. Ở tần số đóng cắt của bộ băm (từ vài trăm Hz đến hàng chục kHz), chu kỳ \\(T\\) nhỏ hơn hằng số thời gian cơ học rất nhiều (\\(T \\ll \\tau_{\\text{cơ}}\\)), nên tốc độ \\(\\omega\\) không kịp thay đổi đáng kể trong một chu kỳ \\(T\\), kéo theo \\(E \\approx \\text{hằng số}\\).\n\nNgược lại, mạch điện phần ứng có hằng số thời gian điện từ \\(\\tau_e = \\frac{L}{R}\\) nhỏ hơn nhiều và điện áp đặt lên cuộn cảm \\(u_L = u_t - E - R i_t\\) nhảy bậc ngay lập tức giữa hai mức dương và âm mỗi khi khóa \\(S\\) đóng hoặc ngắt. Do đạo hàm dòng điện \\(\\frac{di_t}{dt} = \\frac{u_L}{L}\\) đổi dấu liên tục hai lần trong mỗi chu kỳ, dòng phần ứng \\(i_t(t)\\) vẫn dao động nhấp nhô quanh giá trị trung bình \\(I_t\\), và mômen điện từ tức thời \\(M(t) = K\\Phi i_t(t)\\) cũng có gợn đồng dạng với dòng điện.\n\nTóm lại, quán tính cơ học làm tốc độ và sức điện động \\(E\\) gần như phẳng trong một chu kỳ chuyển mạch, trong khi điện áp xung tác động trực tiếp lên phần tử cảm kháng \\(L\\) khiến dòng điện và mômen tức thời vẫn giữ độ nhấp nhô."
+                  },
+                  {
+                      "id":  4,
+                      "s":  "1.1",
+                      "q":  "Khi dòng phần ứng gián đoạn, điện áp tải trong khoảng thứ ba bằng bao nhiêu? Vì sao công thức U[t] = DU mất chính xác?",
+                      "a":  "Khi dòng phần ứng rơi vào chế độ gián đoạn (DCM), một chu kỳ đóng cắt \\(T\\) không còn chỉ có hai khoảng mà chia thành ba khoảng rõ rệt: khoảng \\(S\\) dẫn (\\(0 \u003c t \\le DT\\)), khoảng diode \\(D_0\\) dẫn xả năng lượng cuộn cảm (\\(DT \u003c t \\le t_2\\)), và khoảng thứ ba (\\(t_2 \u003c t \\le T\\)) khi dòng phần ứng đã giảm về \\(0\\) trước khi chu kỳ mới bắt đầu.\n\nTrong khoảng thứ ba \\(t_2 \u003c t \\le T\\), cả khóa \\(S\\) và diode \\(D_0\\) đều khóa (diode ngăn không cho dòng đảo chiều âm nên tự khóa ngay tại \\(t_2\\)). Khi mạch phần ứng bị hở hoàn toàn, ta đồng thời có \\(i_t(t) = 0\\) và \\(\\frac{di_t}{dt} = 0\\). Do đó không còn sụt áp trên điện trở phần ứng (\\(R i_t = 0\\)) lẫn điện áp cảm ứng trên điện cảm (\\(L\\frac{di_t}{dt} = 0\\)). Áp dụng định luật Kirchhoff điện áp cho nhánh tải \\(R\\text{–}L\\text{–}E\\):\n\\[\nu_t(t) = R i_t(t) + L\\frac{di_t}{dt} + E = 0 + 0 + E = E\n\\]\nNhư vậy, điện áp đo trên hai đầu tải trong khoảng thứ ba không bằng \\(0\\) mà đúng bằng sức điện động \\(E\\) do động cơ vẫn đang quay theo quán tính sinh ra.\n\nLấy giá trị trung bình của điện áp tải \\(u_t(t)\\) trên cả ba khoảng trong một chu kỳ \\(T\\):\n\\[\nU_t = \\frac{1}{T}\\left(\\int_0^{DT} U\\,dt + \\int_{DT}^{t_2} 0\\,dt + \\int_{t_2}^{T} E\\,dt\\right) = DU + E\\left(1 - \\frac{t_2}{T}\\right)\n\\]\n\nTừ biểu thức trên thấy ngay vì sao công thức \\(U_t = DU\\) mất tính chính xác trong chế độ DCM: vì trong khoảng trống \\((T - t_2)\\) điện áp hai đầu tải bằng \\(E \u003e 0\\) chứ không bằng \\(0\\), làm xuất hiện số hạng cộng thêm \\(E\\left(1 - \\frac{t_2}{T}\\right) \u003e 0\\). Do đó, với cùng tỉ số đóng \\(D\\), điện áp trung bình tải trong DCM luôn cao hơn giá trị \\(DU\\) của chế độ CCM.\n\nHơn nữa, thời điểm tắt dòng \\(t_2\\) lại phụ thuộc phi tuyến vào tải, \\(E\\), \\(R\\), \\(L\\) và \\(T\\), nên trong chế độ DCM điện áp trung bình \\(U_t\\) không còn là hàm tuyến tính thuần túy theo \\(D\\), làm đặc tính cơ của động cơ bị cong lên rõ rệt ở vùng tải nhẹ (dễ gây tăng vọt tốc độ khi giảm tải nếu không có hồi tiếp)."
+                  },
+                  {
+                      "id":  5,
+                      "s":  "1.1",
+                      "q":  "Vì sao giảm tải cơ dễ làm dòng phần ứng gián đoạn? Điều này ảnh hưởng thế nào đến truyền động tốc độ thấp?",
+                      "a":  "Trong bộ giảm áp một khóa cấp cho động cơ DC kích từ độc lập, mômen điện từ trung bình tỉ lệ thuận với dòng phần ứng trung bình theo quan hệ \\(M = K\\Phi I_t\\). Khi tải cơ (mômen cản \\(M_c\\)) giảm xuống, dòng phần ứng trung bình \\(I_t\\) cần thiết để duy trì cân bằng mômen cũng giảm tương ứng.\n\nTuy nhiên, biên độ gợn sóng dòng điện \\(\\Delta i_t\\) phụ thuộc chủ yếu vào điện áp nguồn \\(U\\), tỉ số đóng \\(D\\), điện cảm phần ứng \\(L\\) và chu kỳ đóng cắt \\(T\\), hầu như không giảm theo tải cơ. Khi giá trị trung bình \\(I_t\\) hạ xuống nhỏ hơn khoảng một nửa độ gợn dòng (\\(I_{t,\\min} = I_t - \\frac{\\Delta i_t}{2} \\le 0\\)), đáy của đường dòng \\(i_t(t)\\) chạm trục \\(0\\) tại thời điểm \\(t_2 \u003c T\\) trong khoảng \\(S\\) ngắt. Vì diode tự do \\(D_0\\) chỉ cho dòng đi theo một chiều dương, nó lập tức khóa lại, ngăn dòng đảo chiều âm và đưa mạch vào chế độ dòng gián đoạn (DCM).\n\nChế độ DCM tác động bất lợi rõ rệt đến truyền động động cơ ở tốc độ thấp. Trước hết, vì \\(M(t) = K\\Phi i_t(t)\\), dòng điện bị đứt quãng thành từng xung tách rời kéo theo mômen điện từ cũng phát sinh theo từng xung rời rạc; ở tốc độ thấp, tác dụng lọc của quán tính cơ yếu đi nên động cơ dễ bị giật cục, rung lắc và phát tiếng ồn cơ học. Thứ hai, do trong DCM ta có \\(U_t = DU + E\\left(1 - \\frac{t_2}{T}\\right) \u003e DU\\), đặc tính cơ trở nên phi tuyến và mềm hơn nhiều: chỉ cần tải cơ giảm nhẹ là tốc độ không tải dâng vọt mạnh, gây khó khăn cho việc ổn định tốc độ chậm.\n\nĐể thu hẹp vùng dòng gián đoạn (hoặc giữ mạch ở CCM), giải pháp kỹ thuật hiệu quả là mắc thêm cuộn kháng lọc nối tiếp với phần ứng để tăng tổng điện cảm \\(L\\), hoặc tăng tần số băm \\(f_s\\) để giảm \\(\\Delta i_t\\), hoặc chuyển sang dùng cấu trúc bộ đảo dòng hai khóa kích bổ sung để dòng không bị diode cắt cứng tại \\(0\\).\n\nGọi \\(t_2\\) là thời điểm dòng phần ứng giảm về \\(0\\) trong chế độ DCM, các trạng thái dẫn van và mức điện áp tải tương ứng của bộ giảm áp được tổng hợp trong bảng dưới đây.",
+                      "table":  "motor"
+                  },
+                  {
+                      "id":  6,
+                      "s":  "1.1",
+                      "q":  "Tại sao động cơ có thể nhận dòng gần liên tục trong khi dòng lấy từ nguồn lại có dạng xung? Bộ lọc vào có tác dụng gì?",
+                      "a":  "Sự khác biệt rõ rệt giữa dạng sóng dòng qua động cơ (gần liên tục) và dạng sóng dòng rút từ nguồn \\(U\\) (dạng xung rời rạc) xuất phát trực tiếp từ vị trí đặt khóa bán dẫn \\(S\\) và cơ chế dẫn dòng tự do của diode \\(D_0\\).\n\nKhi khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), nguồn \\(U\\) nối thẳng tới tải qua \\(S\\), nên dòng nguồn tức thời đúng bằng dòng phần ứng: \\(i_d(t) = i_S(t) = i_t(t)\\). Nhưng ngay khi khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), kết nối giữa nguồn và tải bị cắt đứt hoàn toàn, khiến dòng lấy từ nguồn lập tức rơi về \\(i_d(t) = 0\\). Trong khi đó, nhờ cuộn cảm \\(L\\) của phần ứng duy trì dòng khép kín qua diode tự do \\(D_0\\), động cơ vẫn tiếp tục nhận được dòng điện dương liên tục. Vì vậy ở chế độ CCM, dòng tải là đường liên tục nhấp nhô quanh \\(I_t\\), còn dòng ngõ vào chỉ là chuỗi xung hình thang rộng \\(DT\\) có trị trung bình \\(I_d = D I_t\\).\n\nDòng ngõ vào dạng xung với cạnh lên và cạnh xuống rất dốc chứa nhiều thành phần hài bậc cao. Khi dòng xung này đi qua nội trở và điện cảm ký sinh trên dây dẫn nguồn cấp (từ ắc quy, bộ chỉnh lưu hoặc thanh cái DC), nó gây ra sụt áp xung và làm điện áp ngay tại ngõ vào bộ băm dao động mạnh, đồng thời phát xạ nhiễu điện từ (EMI) ảnh hưởng tới các thiết bị dùng chung nguồn.\n\nĐể khắc phục, người ta đặt bộ lọc thông thấp \\(L\\text{–}C\\) ở ngõ vào ngay sát bộ băm. Trong đó, tụ lọc ngõ vào đặt càng gần khóa \\(S\\) và diode \\(D_0\\) càng tốt để trực tiếp cung cấp và hấp thụ phần thành phần xoay chiều (dòng xung cao tần) của \\(i_d(t)\\), giữ điện áp đặt lên bộ băm phẳng ổn định. Cuộn cảm đầu vào (mắc nối tiếp với nguồn cấp chính) có tổng trở lớn ở tần số chuyển mạch nên chặn dòng cao tần quay ngược về nguồn, giúp dòng lấy từ nguồn tổng gần với trị trung bình một chiều \\(I_d\\).\n\nTóm lại, cuộn cảm tải và diode tự do làm phẳng dòng ở phía động cơ nhưng lại biến dòng phía nguồn thành xung; bộ lọc \\(L\\text{–}C\\) đầu vào giúp cô lập phần dòng xung đó tại chỗ để bảo vệ chất lượng điện áp nguồn cấp."
+                  },
+                  {
+                      "id":  7,
+                      "s":  "1.1",
+                      "q":  "Nếu bỏ diode tự do hoặc mắc ngược cực diode thì hậu quả khác nhau thế nào?",
+                      "a":  "Diode tự do \\(D_0\\) là linh kiện bảo vệ và duy trì mạch vòng bắt buộc trong bộ giảm áp tải cảm. Việc thiếu vắng diode này hay lắp ngược cực tính đều dẫn tới sự cố nghiêm trọng, nhưng theo hai cơ chế vật lý hoàn toàn khác nhau.\n\nTrường hợp thứ nhất là bỏ (hoặc hở mạch) diode tự do \\(D_0\\). Khi khóa \\(S\\) đang mang dòng phần ứng \\(i_t \u003e 0\\) và chuyển sang trạng thái ngắt, năng lượng từ trường \\(\\frac{1}{2}L i_t^2\\) trong cuộn cảm \\(L\\) không còn đường giải phóng hợp lệ. Dòng điện buộc phải ép giảm cực nhanh (\\(\\frac{di_t}{dt}\\) âm rất lớn) qua các điện dung ký sinh rất nhỏ, tạo ra sức điện động tự cảm cảm ứng cực lớn:\n\\[\nu_L = L\\frac{di_t}{dt} \\ll 0 \\implies u_S = U - E - R i_t - L\\frac{di_t}{dt} \\gg U\n\\]\nXung quá áp tức thời có thể gấp nhiều lần điện áp nguồn \\(U\\), nhanh chóng vượt quá điện áp đánh thủng và phá hủy khóa bán dẫn \\(S\\) (hoặc gây hồ quang tại tiếp điểm).\n\nTrường hợp thứ hai là mắc ngược cực diode \\(D_0\\) (anode nối phía đầu dương tải sau \\(S\\), cathode nối cực âm \\(N\\)). Ngay khi khóa \\(S\\) đóng, nguồn \\(U\\) lập tức phân cực thuận trực tiếp cho diode \\(D_0\\) theo vòng \\(P \\rightarrow S \\rightarrow D_0 \\rightarrow N\\) mà không hề có trở kháng tải hạn dòng. Điều này gây ra sự cố ngắn mạch trực tiếp nguồn \\(U\\) xuyên qua hai linh kiện bán dẫn \\(S\\) và \\(D_0\\); dòng ngắn mạch tăng vọt phá hủy ngay cả khóa \\(S\\), diode \\(D_0\\) hoặc làm nhảy cầu chì bảo vệ.\n\nĐể bộ giảm áp hoạt động an toàn và đúng nguyên lý, diode \\(D_0\\) bắt buộc phải mắc song song ngược với tải: cathode nối vào nút chung giữa khóa \\(S\\) và đầu dương tải, anode nối vào cực âm \\(N\\) của nguồn. Khi đó, \\(D_0\\) khóa chắc chắn khi \\(S\\) đóng và tự động mở dẫn dòng tự do từ \\(N\\) lên đầu dương tải ngay khi \\(S\\) ngắt."
+                  },
+                  {
+                      "id":  8,
+                      "s":  "1.1",
+                      "q":  "Khi nào chỉ cần bộ giảm áp một khóa để điều tốc? Nêu giới hạn khi cần dừng nhanh.",
+                      "a":  "Bộ băm giảm áp một khóa (\\(S\\) và \\(D_0\\)) có cấu trúc đơn giản nhất, chi phí thấp nhất nên rất thích hợp cho các hệ truyền động động cơ DC công suất nhỏ và trung bình chỉ yêu cầu chạy một chiều và không đòi hỏi dừng gấp hay hãm điện.\n\nCác ứng dụng điển hình bao gồm quạt gió một chiều, bơm ly tâm, băng tải chạy một chiều hoặc máy trộn đơn giản — những tải mà mômen cản (ma sát, lực cản khí động/thủy lực) tự thân đủ lớn để giúp cơ cấu giảm tốc tự nhiên theo quán tính mỗi khi ta hạ tỉ số đóng \\(D\\) hoặc cắt nguồn.\n\nVề đặc tính làm việc trên mặt phẳng điện áp – dòng điện (trục ngang \\(U_t\\), trục đứng \\(I_t\\)), do khóa \\(S\\) và diode \\(D_0\\) đều chỉ dẫn dòng theo một chiều dương vào cực dương động cơ (\\(I_t \\ge 0\\)), còn điện áp tải chỉ nằm giữa \\(0\\) và \\(U\\) (\\(U_t \\ge 0\\)), nên toàn bộ điểm làm việc của mạch bị giới hạn cứng trong góc phần tư I (chế độ động cơ quay thuận, công suất \\(P_t = U_t I_t \\ge 0\\), năng lượng chỉ truyền một chiều từ nguồn sang tải).\n\nHạn chế lớn nhất bộc lộ rõ khi cần dừng nhanh hoặc hãm tải có quán tính lớn: nếu giảm đột ngột \\(D\\) sao cho \\(DU \u003c E\\), dòng tải chỉ có thể giảm dần về \\(0\\) rồi bị khóa \\(S\\) và \\(D_0\\) chặn lại, không thể đảo sang giá trị âm (\\(I_t \u003c 0\\)). Không tạo được dòng phần ứng âm đồng nghĩa với việc không thể sinh ra mômen hãm điện từ ngược chiều quay để thực hiện hãm tái sinh trả động năng về nguồn.\n\nDo đó, nếu hệ thống đòi hỏi giảm tốc nhanh, hãm giữ tốc độ khi xuống dốc hoặc thu hồi năng lượng hãm, ta bắt buộc phải bổ sung mạch hãm điện trở, phanh cơ khí, hoặc nâng cấp lên cấu trúc bộ đảo dòng hai khóa (2 góc phần tư I–IV) hay cầu H bốn khóa (4 góc phần tư)."
+                  },
+                  {
+                      "id":  9,
+                      "s":  "1.2",
+                      "q":  "Trong chế độ hãm tái sinh, năng lượng từ đâu đến và dòng đi theo đường nào khi đóng, ngắt S?",
+                      "a":  "Trong bộ băm tăng áp một khóa dùng cho chế độ hãm tái sinh (động cơ DC đang quay thuận với \\(E \u003e 0\\)), nguồn cung cấp năng lượng thực chất chính là động năng (hoặc thế năng khi hạ tải) của hệ cơ đang quay. Động cơ lúc này chuyển sang làm việc ở chế độ máy phát điện một chiều, biến cơ năng thành điện năng qua sức điện động \\(E\\) để đẩy dòng ngược về phía nguồn DC \\(U\\).\n\nXét cấu trúc bộ băm hãm tái sinh trong đó khóa \\(S\\) mắc song song với cụm tải \\(R\\text{–}L\\text{–}E\\) (giữa nút giữa và cực âm \\(N\\)), còn diode \\(D_0\\) nối từ nút giữa lên cực dương \\(P\\) của nguồn \\(U\\). Mạch hoạt động luân phiên theo hai khoảng trong chu kỳ \\(T\\):\n\nKhi khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), khóa \\(S\\) nối tắt hai đầu phần ứng động cơ. Dưới tác dụng của sức điện động máy phát \\(E\\), dòng phát \\(i_g\\) khép vòng ngắn mạch cục bộ theo đường \\(E(+) \\rightarrow L \\rightarrow R \\rightarrow S \\rightarrow E(-)\\). Lúc này điện áp đặt lên hai đầu động cơ \\(u_t \\approx 0\\), nên anode của \\(D_0\\) ở điện thế \\(N\\) còn cathode ở điện thế \\(P\\), khiến diode \\(D_0\\) bị phân cực ngược và khóa. Phương trình điện áp là \\(L\\frac{di_g}{dt} = E - R i_g\\); miễn là \\(E \u003e R i_g\\), dòng phát \\(i_g\\) tăng dần và cuộn cảm \\(L\\) tích trữ năng lượng từ trường lấy từ cơ năng động cơ.\n\nKhi khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), do tính quán tính của dòng điện qua cuộn cảm \\(L\\), sức điện động tự cảm đảo cực tính để cùng chiều hỗ trợ \\(E\\), đẩy điện thế nút giữa vượt trên mức điện thế \\(P\\) của nguồn \\(U\\) khiến diode \\(D_0\\) phân cực thuận và mở dẫn. Dòng phát lúc này đi theo đường \\(E(+) \\rightarrow L \\rightarrow R \\rightarrow D_0 \\rightarrow P \\rightarrow U \\rightarrow N \\rightarrow E(-)\\), đi thẳng vào cực dương \\(P\\) của nguồn một chiều \\(U\\).\n\nỞ khoảng \\(S\\) ngắt, điện áp kẹp trên đầu động cơ là \\(u_t = U\\), còn điện áp cuộn cảm là \\(u_L = E - R i_g - U \u003c 0\\) (vì \\(E \u003c U\\)) nên dòng phát \\(i_g\\) giảm dần. Năng lượng từ trường tích trong \\(L\\) cùng với phần cơ năng tiếp tục chuyển hóa từ máy phát \\(E\\) đồng thời được bơm ngược về nạp cho nguồn \\(U\\) (ắc quy hoặc thanh cái DC), tạo ra mômen hãm điện từ cản chuyển động quay của động cơ."
+                  },
+                  {
+                      "id":  10,
+                      "s":  "1.2",
+                      "q":  "Vì sao động cơ có E nhỏ hơn U vẫn đẩy được dòng về nguồn? D có ý nghĩa gì trong quá trình này?",
+                      "a":  "Nếu nối trực tiếp một máy phát có sức điện động \\(E \u003c U\\) vào nguồn điện áp \\(U\\) thông qua diode, diode sẽ luôn bị phân cực ngược và hoàn toàn không thể có dòng chảy ngược về nguồn. Bộ băm tăng áp khắc phục trở ngại này nhờ sử dụng cuộn cảm phần ứng \\(L\\) như một phần tử trung gian tích trữ và nâng mức điện áp theo chu kỳ.\n\nCụ thể, trong khoảng \\(DT\\) khi khóa \\(S\\) đóng, máy phát \\(E\\) phóng dòng qua \\(S\\) để nạp năng lượng từ trường vào cuộn cảm \\(L\\). Ngay khi khóa \\(S\\) ngắt trong khoảng \\((1 - D)T\\), dòng qua \\(L\\) giảm nhanh làm xuất hiện sức điện động tự cảm \\(-L\\frac{di_g}{dt} \u003e 0\\) mắc nối tiếp cùng chiều với \\(E\\). Tổng điện áp \\(E - L\\frac{di_g}{dt} - R i_g\\) vượt lên bằng điện áp nguồn \\(U\\), đủ sức mở thuận diode \\(D_0\\) và ép dòng phát chảy vào cực dương \\(P\\) của nguồn dù \\(E \u003c U\\).\n\nỞ trạng thái xác lập với dòng phát \\(i_g\\) liên tục (CCM), giá trị trung bình của điện áp trên cuộn cảm \\(L\\) trong một chu kỳ phải bằng \\(0\\). Khi \\(S\\) đóng (\\(DT\\)) ta có \\(u_L = E - R i_g\\); khi \\(S\\) ngắt (\\((1 - D)T\\)) ta có \\(u_L = E - R i_g - U\\). Áp dụng điều kiện cân bằng volt–giây trên \\(L\\):\n\\[\n(E - R I_g)DT + (E - R I_g - U)(1 - D)T = 0 \\implies E - R I_g = (1 - D)U\n\\]\nNếu bỏ qua sụt áp điện trở \\(R I_g\\), ta nhận được quan hệ tăng áp quen thuộc của bộ Boost:\n\\[\nU = \\frac{E}{1 - D} \\iff E = (1 - D)U\n\\]\n\nTừ phương trình trên thấy rõ ý nghĩa điều khiển của tỉ số đóng \\(D\\): vì \\(U_t = (1 - D)U\\), dòng hãm trung bình được điều chỉnh theo biểu thức:\n\\[\nI_g = \\frac{E - (1 - D)U}{R}\n\\]\nKhi động cơ giảm tốc làm \\(E\\) nhỏ dần, chỉ cần tăng \\(D\\) để hạ giá trị điện áp trung bình tương đương \\((1 - D)U\\) xuống thấp hơn \\(E\\), nhờ đó vẫn duy trì được dòng phát \\(I_g \u003e 0\\) và mômen hãm tái sinh mong muốn theo đúng cơ chế nâng áp định kỳ."
+                  },
+                  {
+                      "id":  11,
+                      "s":  "1.2",
+                      "q":  "Trên đồ thị có trục ngang U[t] và trục đứng I[t], hãm tái sinh khi quay thuận thuộc góc nào? Vì sao hình mạch có thể vẽ dòng dương?",
+                      "a":  "Trong giáo trình Cơ sở Điện tử Công suất, mặt phẳng làm việc của bộ biến đổi DC–DC cấp cho động cơ được vẽ theo quy ước trục hoành là điện áp trung bình tải \\(U_t\\) và trục tung là dòng điện trung bình tải \\(I_t\\), với chiều dương chuẩn của \\(I_t\\) đi vào cực dương của động cơ (tương ứng chiều động cơ tiêu thụ điện).\n\nKhi động cơ đang quay theo chiều thuận (tốc độ \\(\\omega \u003e 0\\), sức điện động \\(E \u003e 0\\)), điện áp trung bình trên hai đầu động cơ vẫn giữ cực tính dương (\\(U_t \u003e 0\\)). Trong chế độ hãm tái sinh, động cơ đóng vai trò máy phát đẩy dòng đi ngược ra khỏi cực dương của mình để trả năng lượng về nguồn, nên dòng tải theo chiều chuẩn mang dấu âm (\\(I_t \u003c 0\\)).\n\nTrên hệ trục tọa độ có \\(U_t\\) nằm ngang và \\(I_t\\) thẳng đứng, cặp dấu \\(U_t \u003e 0\\) (nửa bên phải) và \\(I_t \u003c 0\\) (nửa phía dưới) đặt điểm làm việc vào góc phần tư IV. Khi đó công suất điện trung bình tại cổng động cơ mang dấu âm:\n\\[\nP_t = U_t I_t \u003c 0\n\\]\nDấu âm của công suất khẳng định chiều truyền năng lượng thực tế đang đi từ động cơ (tải) trở ngược về nguồn một chiều \\(U\\).\n\nTrong nhiều sơ đồ riêng của mạch hãm tái sinh (chỉ xét riêng chế độ phát), người vẽ thường đặt mũi tên dòng điện hướng ra khỏi cực dương động cơ và ký hiệu là dòng phát \\(I_g\\) (hoặc \\(i_g\\)) cho thuận tiện khi lập phương trình dương. Khi đổi chiều mũi tên tham chiếu như vậy, giá trị số của dòng đo được là \\(I_g = -I_t \u003e 0\\), nên cả công suất phát \\(P_g = U_t I_g \u003e 0\\) cũng viết thành số dương.\n\nTuy nhiên, cần phân biệt rõ rằng việc đổi chiều mũi tên ký hiệu chỉ thay đổi dấu đại số trong tính toán, tuyệt đối không làm thay đổi bản chất vật lý: dòng điện thực tế vẫn chảy từ cực dương động cơ ra ngoài về cực dương nguồn \\(U\\), và điểm làm việc trên hệ trục chuẩn \\((U_t, I_t)\\) luôn thuộc góc phần tư IV."
+                  },
+                  {
+                      "id":  12,
+                      "s":  "1.2",
+                      "q":  "Điều gì xảy ra khi dòng phát về 0 trước lần đóng S kế tiếp? So sánh hãm ở CCM và DCM.",
+                      "a":  "Trong chế độ hãm tái sinh bằng bộ băm tăng áp một khóa, nếu dòng phát \\(i_g\\) giảm về \\(0\\) tại thời điểm \\(t_2 \u003c T\\) trước khi khóa \\(S\\) kịp đóng cho chu kỳ kế tiếp, mạch rơi vào chế độ dòng gián đoạn (DCM).\n\nNgay tại thời điểm \\(i_g = 0\\), diode \\(D_0\\) tự động chuyển sang trạng thái khóa để chặn không cho nguồn \\(U\\) (có điện thế lớn hơn \\(E\\)) phóng dòng ngược trở lại động cơ. Trong khoảng trống từ \\(t_2\\) đến \\(T\\), cả khóa \\(S\\) lẫn diode \\(D_0\\) đều khóa nên phần ứng máy phát bị hở mạch hoàn toàn. Do \\(i_g = 0\\) và \\(\\frac{di_g}{dt} = 0\\) (giả sử \\(0 \u003c E \u003c U\\)), điện áp hai đầu tải bằng đúng sức điện động máy phát:\n\\[\nu_t(t) = E \\qquad (t_2 \u003c t \\le T)\n\\]\nTrong khoảng này dòng hãm bằng \\(0\\), nên mômen hãm điện từ \\(M_h = K\\Phi i_g\\) cũng hoàn toàn biến mất.\n\nKhi so sánh hiệu quả hãm giữa chế độ CCM và DCM, có hai khác biệt cơ bản rất rõ rệt. Ở chế độ CCM, dòng phát được duy trì liên tục suốt chu kỳ, điện áp trung bình tải giữ nguyên quy luật tuyến tính đơn giản \\(U_t = (1 - D)U\\), dòng hãm trung bình \\(I_g = \\frac{E - (1 - D)U}{R}\\) dễ điều khiển chính xác và tạo ra mômen hãm đều, êm ái.\n\nNgược lại, ở chế độ DCM, vì tồn tại khoảng \\(u_t = E\\) nên điện áp trung bình tải bị nâng lên:\n\\[\nU_t = U\\frac{t_2 - DT}{T} + E\\left(1 - \\frac{t_2}{T}\\right)\n\\]\nlàm quan hệ giữa tỉ số đóng \\(D\\) và dòng hãm \\(I_g\\) trở nên phi tuyến và phụ thuộc mạnh vào tốc độ động cơ cũng như thông số \\(L, R, f_s\\). Đồng thời, mômen hãm xuất hiện theo từng xung rời rạc làm giảm khả năng hãm trung bình và dễ gây dao động cơ học, nhất là khi tốc độ đã giảm thấp."
+                  },
+                  {
+                      "id":  13,
+                      "s":  "1.2",
+                      "q":  "Tại sao không thể duy trì hãm tái sinh đến lúc xe đứng yên chỉ bằng cách tăng D?",
+                      "a":  "Hãm tái sinh chỉ có thể duy trì trong một dải tốc độ nhất định và không thể dùng riêng nó (bằng cách tăng dần tỉ số đóng \\(D\\) tiến tới \\(1\\)) để đưa xe hoặc cơ cấu truyền động về trạng thái đứng yên hoàn toàn.\n\nNguyên nhân căn bản xuất phát từ chính nguồn năng lượng của quá trình hãm tái sinh. Công suất điện tối đa mà máy phát có thể tạo ra để bơm về nguồn phụ thuộc trực tiếp vào sức điện động \\(E = K\\Phi\\omega\\) và tốc độ quay \\(\\omega\\):\n\\[\nP_{\\text{phát}} = E I_g - R I_g^2 = K\\Phi\\omega I_g - R I_g^2\n\\]\nKhi xe chậm dần, tốc độ \\(\\omega\\) giảm làm \\(E\\) giảm tuyến tính về \\(0\\). Để duy trì dòng hãm \\(I_g\\) theo phương trình \\(E - R I_g = (1 - D)U\\), bộ điều khiển buộc phải tăng \\(D\\) tiến sát về \\(1\\).\n\nTuy nhiên, khi \\(D\\) tiến quá gần \\(1\\), một nghịch lý nghiêm trọng xảy ra: khoảng thời gian đóng \\(S\\) (\\(DT\\)) để tích năng lượng kéo dài ra, làm tổn hao nhiệt trên điện trở phần ứng \\(R I_g^2\\) và khóa \\(S\\) tăng mạnh, trong khi khoảng thời gian mở diode \\((1 - D)T\\) để xả năng lượng về nguồn \\(U\\) lại bị bóp nghẹt dần về \\(0\\). Khi \\(E\\) nhỏ hơn sụt áp tối thiểu \\(R I_g + V_S\\) trên vòng ngắn mạch, toàn bộ cơ năng ít ỏi chỉ còn đủ tiêu tán thành nhiệt trên điện trở phần ứng \\(R\\) (thực chất đã biến thành hãm động năng cục bộ) chứ không còn công suất dư trả về nguồn.\n\nTại giới hạn xe dừng hẳn (\\(\\omega = 0\\)), sức điện động \\(E = 0\\), nên không còn bất kỳ sức điện động nào để tạo dòng phát cho dù \\(D = 1\\). Ngay cả khi khóa \\(S\\) đóng liên tục, dòng hãm vẫn bằng \\(0\\) nên không sinh ra mômen giữ xe đứng yên (ví dụ khi xe đậu trên dốc).\n\nVì vậy, trong thực tế truyền động xe điện hay thang máy, hãm tái sinh luôn phải kết hợp với phanh cơ khí (để dừng hẳn ở tốc độ rất thấp và giữ đứng yên) hoặc hãm ngược (nếu dùng bộ biến đổi cầu H bốn góc phần tư)."
+                  },
+                  {
+                      "id":  14,
+                      "s":  "1.2",
+                      "q":  "So sánh hãm tái sinh với hãm bằng điện trở khi hạ tải trên cơ cấu nâng.",
+                      "a":  "Khi hạ tải trên cơ cấu nâng (như cầu trục, thang máy), trọng lực kéo vật đi xuống biến thế năng thành cơ năng làm quay động cơ ở chế độ máy phát. Để khống chế tốc độ hạ an toàn, năng lượng điện phát sinh từ động cơ bắt buộc phải có nơi hấp thụ; hai phương pháp phổ biến là hãm tái sinh và hãm bằng điện trở (bộ băm hãm).\n\nVới hãm tái sinh, năng lượng điện từ động cơ được đẩy ngược trở lại thanh cái một chiều để nạp cho bộ pin/ắc quy hoặc hoàn trả về lưới điện xoay chiều thông qua bộ chỉnh lưu có khả năng nghịch lưu (Active Front End). Ưu điểm lớn nhất của giải pháp này là tiết kiệm điện năng rõ rệt và giảm phát nhiệt trong tủ điện, rất có lợi cho cơ cấu nâng hoạt động liên tục. Tuy nhiên, nó đòi hỏi nguồn cấp phía trước phải có khả năng tiếp nhận công suất ngược, hệ thống phải kiểm soát chặt dòng sạc và mức điện áp tối đa của pin để tránh quá nạp.\n\nNgược lại, nếu phía nguồn cấp chỉ là bộ chỉnh lưu cầu diode không điều khiển (chỉ cho dòng một chiều từ lưới vào thanh cái DC) hoặc khi pin đã sạc đầy, năng lượng hãm đổ về sẽ không có lối thoát về lưới mà tích tụ toàn bộ trên tụ lọc thanh cái DC. Điện áp tụ DC \\(U\\) sẽ tăng vọt rất nhanh và dễ gây quá áp phá hỏng tụ cũng như khóa công suất.\n\nTrong tình huống đó, người ta sử dụng mạch băm hãm gồm một khóa bán dẫn mắc nối tiếp với điện trở xả công suất \\(R_h\\) đặt song song với thanh cái DC. Khi điện áp tụ DC vượt ngưỡng đặt, khóa băm hãm đóng mở điều chế để dẫn dòng qua \\(R_h\\), tiêu tán năng lượng dư thành nhiệt năng và giữ ổn định điện áp thanh cái.\n\nSo sánh tổng thể, hãm bằng điện trở có cấu trúc đơn giản, tin cậy cao và chi phí đầu tư bộ nguồn thấp, nhưng lãng phí năng lượng thành nhiệt, đồng thời đòi hỏi tính toán đúng trị số điện trở, công suất nhiệt và hệ thống làm mát phù hợp với chu kỳ hạ tải nặng nhất. Trong nhiều hệ thống hiện đại, hai phương pháp được kết hợp để vừa thu hồi năng lượng tối đa, vừa dùng điện trở hãm làm lớp bảo vệ an toàn khi nguồn đầy hoặc mất lưới."
+                  },
+                  {
+                      "id":  15,
+                      "s":  "1.3",
+                      "q":  "Phân tích phần tử thực sự dẫn ở hai trạng thái kích của bộ đảo dòng khi dòng tải dương và khi dòng tải âm.",
+                      "a":  "Bộ đảo dòng (bộ băm hai góc phần tư I–IV) gồm một nhánh công suất với hai khóa điều khiển \\(S_1, S_4\\) mắc nối tiếp và hai diode song song ngược \\(D_1, D_4\\); tải \\(R\\text{–}L\\text{–}E\\) nối giữa điểm giữa \\(A\\) của nhánh và cực âm \\(N\\) của nguồn \\(U\\), với chiều dòng tải dương \\(i_t \u003e 0\\) quy ước đi từ \\(A\\) qua tải về \\(N\\). Hai khóa \\(S_1\\) và \\(S_4\\) được kích bổ sung (đối nghịch nhau), nhưng phần tử thực sự dẫn dòng luôn do cả lệnh kích lẫn dấu thực tế của dòng tải \\(i_t\\) quyết định.\n\nTrạng thái 1 là khi \\(S_1\\) nhận xung kích và \\(S_4\\) tắt (\\(0 \u003c t \\le DT\\)): nhánh trên đóng vai trò nối điểm \\(A\\) lên cực dương \\(P\\), giữ điện áp tải \\(u_t = +U\\) bất kể chiều dòng. Nếu dòng tải đang dương (\\(i_t \u003e 0\\)), dòng chảy đúng chiều thuận của transistor trên theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow N\\); nguồn \\(U\\) cấp năng lượng cho tải (chế độ động cơ kéo thuận). Nếu dòng tải đang âm (\\(i_t \u003c 0\\), tức chảy từ tải ngược về \\(A\\)), transistor \\(S_1\\) không dẫn ngược được nên dòng đi qua diode trên theo vòng \\(N \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P\\); năng lượng từ tải trả ngược về nguồn \\(U\\) (chế độ hãm tái sinh).\n\nTrạng thái 2 là khi \\(S_4\\) nhận xung kích và \\(S_1\\) tắt (\\(DT \u003c t \\le T\\)): nhánh dưới nối điểm \\(A\\) xuống cực âm \\(N\\), kẹp điện áp tải ở mức \\(u_t = 0\\). Nếu dòng tải đang dương (\\(i_t \u003e 0\\)), transistor \\(S_4\\) không thể dẫn dòng từ \\(N\\) lên \\(A\\) nên dòng cuộn cảm tiếp tục khép vòng tự do qua diode dưới theo đường \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow N\\) (chế độ xả năng lượng \\(L\\) khi kéo thuận). Nếu dòng tải đang âm (\\(i_t \u003c 0\\)), dòng chảy từ \\(A\\) xuống \\(N\\) đúng chiều thuận của transistor dưới theo vòng \\(N \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N\\) (chế độ tích năng lượng từ \\(E\\) vào \\(L\\) khi hãm tái sinh).\n\nNhư vậy, có thể tổng kết nguyên tắc rất gọn: trạng thái xung kích (\\(S_1\\) hay \\(S_4\\)) quyết định điện thế nút \\(A\\) (tức quyết định mức áp \\(u_t = U\\) hay \\(u_t = 0\\)), còn chiều thực tế của dòng tải \\(i_t\\) quyết định van nào trong cặp nhánh đó (transistor hay diode song song ngược) đang thực sự mang dòng.\n\nNhờ có đủ đường dẫn cho cả dòng dương và dòng âm ở cả hai mức điện áp \\(U\\) và \\(0\\), bộ đảo dòng cho phép dòng tải thay đổi liên tục và đảo chiều mượt mà giữa góc phần tư I và góc phần tư IV."
+                  },
+                  {
+                      "id":  16,
+                      "s":  "1.3",
+                      "q":  "Cả bộ giảm áp và bộ đảo dòng đều có U[t] = DU. Vì sao phải dùng thêm một khóa công suất?",
+                      "a":  "Ở chế độ dòng liên tục, cả bộ giảm áp một khóa lẫn bộ đảo dòng hai khóa kích bổ sung đều đặt lên tải dạng sóng điện áp xung hai mức \\(U\\) trong khoảng \\(DT\\) và \\(0\\) trong khoảng \\((1 - D)T\\), nên cả hai đều cho cùng công thức điện áp trung bình:\n\\[\nU_t = DU\n\\]\nTuy nhiên, công thức này chỉ mô tả giá trị trung bình của điện áp đặt lên hai đầu tải, chứ không phản ánh khả năng dẫn dòng theo cả hai chiều của mạch công suất.\n\nỞ bộ giảm áp một khóa (chỉ có \\(S_1\\) và \\(D_4\\)), mạch chỉ có đúng hai con đường dẫn dòng dương từ nút \\(A\\) ra tải. Nếu điện áp trung bình \\(DU\\) được hạ thấp xuống dưới sức điện động \\(E\\) của động cơ, dòng không thể đảo dấu âm vì không có khóa dưới \\(S_4\\) để tích năng lượng từ \\(E\\) và cũng không có diode trên \\(D_1\\) để đẩy dòng ngược vào cực dương \\(P\\) của nguồn \\(U\\). Mạch buộc phải rơi vào chế độ gián đoạn với \\(i_t = 0\\), công thức \\(U_t = DU\\) bị phá vỡ và động cơ hoàn toàn mất khả năng hãm tái sinh.\n\nViệc bổ sung thêm khóa công suất thứ hai \\(S_4\\) (kèm diode song song ngược \\(D_1\\) với \\(S_1\\)) thực chất là ghép hợp nhất một bộ giảm áp (\\(S_1, D_4\\)) và một bộ tăng áp hãm tái sinh (\\(S_4, D_1\\)) trên cùng một nhánh công suất. Nhờ cặp \\(S_4, D_1\\), mạch có thêm đường dẫn khép vòng cho dòng âm \\(i_t \u003c 0\\) ở cả hai mức điện áp \\(0\\) và \\(U\\).\n\nKết quả là bộ đảo dòng không chỉ giữ vững công thức \\(U_t = DU\\) trên toàn dải từ tải nặng đến không tải và hãm (không bao giờ rơi vào DCM ở điều khiển bổ sung lý tưởng), mà còn cho phép động cơ chuyển đổi liền mạch từ chế độ kéo thuận (góc phần tư I) sang chế độ hãm tái sinh (góc phần tư IV) chỉ bằng cách thay đổi \\(D\\), hoàn toàn không cần đảo nối dây phần ứng hay dùng công tắc tơ cơ khí."
+                  },
+                  {
+                      "id":  17,
+                      "s":  "1.3",
+                      "q":  "Giữ tốc độ gần như không đổi, phải thay đổi D thế nào để chuyển từ kéo sang hãm?",
+                      "a":  "Trong bộ đảo dòng hai khóa kích bổ sung, gọi \\(D\\) là tỉ số đóng của khóa trên \\(S_1\\) (tức khóa dưới \\(S_4\\) nhận lệnh trong khoảng \\((1 - D)T\\)). Do dòng điện luôn có đường dẫn ở cả hai chiều dương và âm, điện áp trung bình trên tải luôn giữ đúng bằng \\(U_t = DU\\) trên toàn dải làm việc.\n\nTừ phương trình cân bằng điện áp trung bình của mạch phần ứng động cơ DC ở trạng thái xác lập (với sức điện động \\(E = K\\Phi\\omega\\)):\n\\[\nU_t = DU = E + R I_t \\implies I_t = \\frac{DU - E}{R}\n\\]\n\nKhi tốc độ động cơ gần như không đổi trong khoảnh khắc chuyển chế độ (do quán tính cơ lớn nên \\(E \\approx \\text{hằng số}\\)), dấu của dòng trung bình \\(I_t\\) — và do đó chiều của mômen điện từ \\(M = K\\Phi I_t\\) — hoàn toàn do hiệu số \\((DU - E)\\) quyết định. Cụ thể, nếu chọn \\(D \u003e \\frac{E}{U}\\) thì \\(DU \u003e E\\), dòng trung bình dương (\\(I_t \u003e 0\\)), động cơ sinh mômen kéo thuận và nhận công suất từ nguồn (góc phần tư I).\n\nĐể chuyển động cơ từ chế độ kéo sang chế độ hãm tái sinh, ta chỉ cần giảm tỉ số đóng \\(D\\) xuống nhỏ hơn ngưỡng cân bằng \\(\\frac{E}{U}\\) sao cho \\(DU \u003c E\\). Khi đó hiệu điện thế \\((DU - E)\\) trở nên âm, làm cho điện áp trung bình đặt lên tải nhỏ hơn sức điện động \\(E\\) và kéo dòng phần ứng tiến dần về giá trị âm (\\(I_t \u003c 0\\)), sinh ra mômen hãm ngược chiều quay và trả công suất về nguồn (góc phần tư IV).\n\nLưu ý rằng vì cuộn cảm phần ứng \\(L\\) chống lại sự thay đổi đột ngột của dòng điện, dòng \\(i_t(t)\\) không nhảy ngay từ dương sang âm mà giảm liên tục, đi qua mốc \\(0\\) (chuyển dẫn trơn từ cặp \\(S_1, D_4\\) sang cặp \\(S_4, D_1\\)) rồi mới mang dấu âm. Trong thực tế cần giảm \\(D\\) có kiểm soát (hoặc dùng vòng điều khiển dòng điện) để tránh dòng hãm âm vượt quá giới hạn cho phép của khóa bán dẫn và nguồn DC."
+                  },
+                  {
+                      "id":  18,
+                      "s":  "1.3",
+                      "q":  "Dòng tải đi qua 0 trong chu kỳ có đồng nghĩa với DCM không?",
+                      "a":  "Việc dạng sóng dòng tải \\(i_t(t)\\) cắt ngang trục \\(0\\) trong mỗi chu kỳ ở bộ đảo dòng hai khóa kích bổ sung hoàn toàn không đồng nghĩa với chế độ dòng gián đoạn (DCM). Đây là một điểm lý thuyết rất dễ gây nhầm lẫn nếu chỉ nhớ máy móc điều kiện của mạch một khóa.\n\nTheo định nghĩa chuẩn, chế độ dòng gián đoạn (DCM) đòi hỏi phải tồn tại một khoảng thời gian hữu hạn (khác \\(0\\)) trong chu kỳ mà dòng điện bị giữ cứng ở giá trị \\(i_t(t) = 0\\) do không có phần tử nào dẫn điện. Tình trạng này xảy ra trong bộ giảm áp một khóa vì khi dòng chạm \\(0\\), diode tự do khóa lại và không có khóa nào cho phép dòng tiếp tục giảm sang miền âm.\n\nNgược lại, trong bộ đảo dòng hai khóa điều khiển bổ sung lý tưởng (\\(S_1\\) và \\(S_4\\) luân phiên nhận lệnh kích), tại bất kỳ thời điểm nào nhánh công suất cũng luôn sẵn sàng một transistor và một diode mắc song song ngược cho cả hai chiều dòng. Giả sử khi \\(S_4\\) đang được kích (\\(u_t = 0\\)), dòng đang dương đi qua \\(D_4\\) và giảm tuyến tính về \\(0\\); ngay khoảnh khắc dòng cắt qua điểm \\(0\\), không hề có sự gián đoạn nào mà dòng lập tức đảo chiều âm và chảy tiếp qua transistor \\(S_4\\) với đúng độ dốc \\(\\frac{di_t}{dt} = \\frac{-E - R i_t}{L}\\). Tương tự, khi \\(S_1\\) đang được kích (\\(u_t = U\\)), dòng âm đang đi qua \\(D_1\\) khi tăng chạm \\(0\\) sẽ lập tức chuyển dẫn sang \\(S_1\\) để tiếp tục tăng lên miền dương.\n\nNhư vậy, dòng tải chỉ đi qua điểm \\(0\\) tại những thời điểm tức thời chứ không nằm ngang bằng \\(0\\) suốt một đoạn thời gian nào cả. Vì thế điện áp tải \\(u_t(t)\\) vẫn chỉ gồm đúng hai mức \\(U\\) và \\(0\\), công thức \\(U_t = DU\\) vẫn hoàn toàn chính xác, và mạch vẫn làm việc trong chế độ dòng liên tục hai chiều (bi-directional CCM).\n\nHiện tượng này xảy ra rất phổ biến ở bộ đảo dòng khi động cơ chạy không tải hoặc tải rất nhẹ (khi \\(DU \\approx E\\), dòng trung bình \\(I_t \\approx 0\\) nên đường tam giác \\(i_t(t)\\) dao động đối xứng lên xuống quanh trục \\(0\\))."
+                  },
+                  {
+                      "id":  19,
+                      "s":  "1.3",
+                      "q":  "Nếu dòng trung bình bằng 0, có thể kết luận linh kiện không nóng và nguồn không cấp công suất không?",
+                      "a":  "Không thể kết luận linh kiện không phát nóng và nguồn không phải cấp công suất khi dòng tải trung bình \\(I_t = 0\\). Sự nhầm lẫn này đến từ việc đánh đồng giá trị trung bình (thành phần DC) với giá trị hiệu dụng (RMS) của một tín hiệu nhấp nhô.\n\nỞ bộ đảo dòng làm việc gần điểm cân bằng \\(DU = E\\), dòng tải tức thời \\(i_t(t)\\) không đứng yên bằng \\(0\\) mà dao động qua lại liên tục quanh \\(0\\) theo dạng sóng gần tam giác (nửa trên dương, nửa dưới âm) với biên độ đỉnh \\(\\pm \\frac{\\Delta i_t}{2}\\). Do đó, dù giá trị trung bình \\(I_t = \\frac{1}{T}\\int_0^T i_t(t)\\,dt = 0\\), giá trị hiệu dụng của dòng điện vẫn chắc chắn lớn hơn \\(0\\):\n\\[\nI_{t,\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T i_t^2(t)\\,dt} \\approx \\frac{\\Delta i_t}{2\\sqrt{3}} \u003e 0\n\\]\n\nChính dòng hiệu dụng khác \\(0\\) này là nguyên nhân sinh ra tổn hao nhiệt thực sự trong mạch. Điện trở phần ứng \\(R\\) tiêu tán công suất nhiệt bằng \\(P_R = R I_{t,\\text{rms}}^2 \u003e 0\\). Các khóa bán dẫn \\(S_1, S_4\\) và diode \\(D_1, D_4\\) luân phiên mang dòng đỉnh dương và âm nên đều phát sinh tổn hao dẫn (tỉ lệ với \\(R_{\\text{DS(on)}} I_{\\text{rms}}^2\\) hoặc \\(V_F I_{\\text{tb}}\\)) và tổn hao chuyển mạch tại mỗi lần đóng ngắt (tỉ lệ với tần số \\(f_s\\)), cộng thêm tổn hao lõi sắt từ trong cuộn cảm và động cơ.\n\nXét cân bằng công suất ở trạng thái xác lập khi sức điện động \\(E\\) không đổi: công suất cơ điện trung bình chuyển hóa qua \\(E\\) đúng bằng \\(P_{\\text{cơ}} = E I_t = 0\\) (năng lượng dao động qua lại giữa nguồn \\(U\\) và từ trường cuộn cảm \\(L\\)). Tuy nhiên, theo định luật bảo toàn năng lượng, toàn bộ tổn hao nhiệt trên điện trở và các van bán dẫn không tự sinh ra mà bắt buộc phải do nguồn \\(U\\) cung cấp bù liên tục (\\(P_{\\text{nguồn}} = \\sum \\Delta P \u003e 0\\)), tức thực tế sẽ có một dòng DC rất nhỏ chạy vào từ nguồn và \\(DU\\) hơi nhỉnh hơn \\(E\\).\n\nVì vậy, trong thiết kế thực tế không được phép chọn tiết diện dây hay tản nhiệt chỉ theo dòng trung bình \\(I_t\\), mà luôn phải tính theo dòng hiệu dụng \\(I_{\\text{rms}}\\) và tổng tổn hao ở cả chế độ không tải."
+                  },
+                  {
+                      "id":  20,
+                      "s":  "1.3",
+                      "q":  "Giải thích cách dùng một nhánh hai khóa nối pin điện áp thấp với thanh cái DC điện áp cao.",
+                      "a":  "Một nhánh cầu hai khóa (gồm khóa trên \\(S_1\\)/diode \\(D_1\\) và khóa dưới \\(S_4\\)/diode \\(D_4\\) mắc nối tiếp giữa hai thanh cái \\(P, N\\) của thanh cái DC điện áp cao \\(U_{\\text{bus}}\\)) kết hợp với một cuộn cảm \\(L\\) mắc giữa điểm giữa \\(A\\) và bộ pin điện áp thấp \\(U_{\\text{pin}}\\) (kèm tụ lọc hai phía) tạo thành bộ biến đổi Buck–Boost hai chiều cực kỳ gọn nhẹ.\n\nKhi ở chế độ sạc pin (truyền năng lượng từ thanh cái DC cao áp \\(U_{\\text{bus}}\\) xuống pin thấp áp \\(U_{\\text{pin}}\\)), mạch vận hành như một bộ giảm áp (Buck). Khóa trên \\(S_1\\) được điều chế PWM với tỉ số đóng \\(D\\) (còn \\(S_4\\) tắt hoặc đóng đồng bộ thay cho \\(D_4\\)). Khi \\(S_1\\) đóng, dòng đi từ thanh cái \\(P \\rightarrow S_1 \\rightarrow L \\rightarrow \\text{pin}\\) làm tăng dòng nạp; khi \\(S_1\\) ngắt, dòng qua cuộn cảm tiếp tục khép vòng tự do qua \\(D_4\\) đi vào pin. Điện áp xác lập thỏa mãn quan hệ giảm áp \\(U_{\\text{pin}} = D U_{\\text{bus}}\\).\n\nKhi ở chế độ xả pin cấp điện ngược lên thanh cái (truyền năng lượng từ pin thấp áp \\(U_{\\text{pin}}\\) lên thanh cái cao áp \\(U_{\\text{bus}}\\)), cùng mạch đó tự động hoạt động như một bộ tăng áp (Boost). Khóa dưới \\(S_4\\) được điều chế PWM với tỉ số đóng \\(D_{\\text{boost}} = 1 - D\\) (còn \\(S_1\\) tắt hoặc đóng đồng bộ thay cho \\(D_1\\)). Khi \\(S_4\\) đóng, pin phóng dòng theo vòng \\(\\text{pin} \\rightarrow L \\rightarrow S_4 \\rightarrow N\\) để tích năng lượng vào cuộn cảm \\(L\\); khi \\(S_4\\) ngắt, cuộn cảm cộng điện áp cùng pin đẩy dòng qua diode trên \\(D_1\\) bơm lên thanh cái \\(U_{\\text{bus}}\\) theo quan hệ:\n\\[\nU_{\\text{bus}} = \\frac{U_{\\text{pin}}}{1 - D_{\\text{boost}}} = \\frac{U_{\\text{pin}}}{D}\n\\]\n\nNếu điều khiển hai khóa \\(S_1, S_4\\) kích bổ sung liên tục (chỉnh lưu đồng bộ) với tỉ số đóng \\(D\\) của khóa trên, điểm cân bằng điện áp nằm tại \\(D_0 = \\frac{U_{\\text{pin}}}{U_{\\text{bus}}}\\): đặt \\(D \u003e D_0\\) mạch tự chuyển sang sạc pin, đặt \\(D \u003c D_0\\) mạch tự chuyển sang xả pin lên thanh cái mà không cần đổi cấu trúc mạch.\n\nƯu điểm nổi bật của cấu trúc này là giảm một nửa số linh kiện công suất và cuộn cảm so với việc dùng hai bộ sạc – xả riêng biệt; đổi lại, hệ thống phải có vòng điều khiển dòng hai chiều chính xác cùng bảo vệ quá dòng, quá áp để đảm bảo an toàn pin và tránh ngắn mạch nhánh. Các chế độ làm việc của mạch nối pin – thanh cái được tổng hợp trong bảng dưới đây.",
+                      "table":  "bid"
+                  },
+                  {
+                      "id":  21,
+                      "s":  "1.4",
+                      "q":  "Với dòng tải từ A sang B, giải thích cách bộ đảo áp tạo +U và −U khi S[1], S[2] được kích đồng thời.",
+                      "a":  "Bộ đảo áp (bộ băm hai góc phần tư I–II) sử dụng hai khóa điều khiển \\(S_1, S_2\\) nằm trên một đường chéo và hai diode \\(D_3, D_4\\) nằm trên đường chéo còn lại của cầu một pha; tải \\(R\\text{–}L\\text{–}E\\) được mắc giữa hai điểm \\(A\\) và \\(B\\), với quy ước chiều dòng tải dương \\(i_t \u003e 0\\) đi từ \\(A\\) sang \\(B\\) và điện áp tải là \\(u_{AB} = V_A - V_B\\). Do đặc điểm bố trí van, mạch chỉ dẫn dòng tải theo một chiều dương (\\(i_t \\ge 0\\)) nhưng đổi được dấu điện áp \\(u_{AB}\\) giữa \\(+U\\) và \\(-U\\).\n\nKhi cả hai khóa \\(S_1\\) và \\(S_2\\) được kích đóng đồng thời (\\(0 \u003c t \\le DT\\)), điểm \\(A\\) nối với thanh cái dương \\(P\\) qua \\(S_1\\), còn điểm \\(B\\) nối với thanh cái âm \\(N\\) qua \\(S_2\\). Dòng điện từ nguồn đi qua tải theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\). Lúc này hai diode \\(D_3, D_4\\) đều bị phân cực ngược bởi điện áp \\(U\\) nên khóa, điện áp đặt lên hai đầu tải là:\n\\[\nu_{AB} = V_P - V_N = +U\n\\]\nTrong khoảng này nguồn \\(U\\) trực tiếp cấp năng lượng cho tải và cuộn cảm \\(L\\) tích trữ năng lượng từ trường.\n\nKhi cả hai khóa \\(S_1\\) và \\(S_2\\) cùng ngắt (\\(DT \u003c t \\le T\\)), do tính quán tính từ trường, cuộn cảm \\(L\\) không cho dòng \\(i_t\\) đang đi từ \\(A\\) sang \\(B\\) giảm tức thời về \\(0\\). Sức điện động tự cảm đảo cực tính kéo điện thế đầu \\(A\\) xuống bằng \\(N\\) và đẩy điện thế đầu \\(B\\) lên bằng \\(P\\), làm cả hai diode \\(D_4\\) và \\(D_3\\) tự động phân cực thuận và mở dẫn. Dòng tải lúc này đi theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\), chảy ngược vào cực dương \\(P\\) của nguồn \\(U\\).\n\nỞ khoảng hai diode dẫn, vì điểm \\(A\\) bị kẹp xuống \\(N\\) qua \\(D_4\\) còn điểm \\(B\\) bị kẹp lên \\(P\\) qua \\(D_3\\), điện áp hai đầu tải lập tức đảo dấu thành:\n\\[\nu_{AB} = V_N - V_P = -U\n\\]\nKhi đó công suất tức thời \\(p_t = u_{AB} i_t = -U i_t \u003c 0\\): cuộn cảm (hoặc sức điện động âm của tải) trả năng lượng ngược trở về nguồn DC \\(U\\), đồng thời làm dòng \\(i_t\\) giảm nhanh mạnh hơn nhiều so với trường hợp kẹp ở mức \\(0\\)."
+                  },
+                  {
+                      "id":  22,
+                      "s":  "1.4",
+                      "q":  "Giữ S[2] dẫn và điều chế S[1] thì điện áp thay đổi ra sao? Nếu giữ S[2] tắt thì sao?",
+                      "a":  "Bộ đảo áp hai khóa (\\(S_1, S_2\\)) và hai diode (\\(D_3, D_4\\)) ngoài cách kích đồng thời cả hai khóa còn cho phép điều khiển bất đối xứng — giữ cố định trạng thái của một khóa (\\(S_2\\)) và chỉ băm xung PWM cho khóa còn lại (\\(S_1\\)) — nhằm tạo thêm mức điện áp \\(0\\) (vòng tự do không trao đổi năng lượng với nguồn).\n\nTrường hợp 1 là giữ \\(S_2\\) luôn dẫn và điều chế \\(S_1\\) với tỉ số đóng \\(D\\) (dòng tải liên tục \\(i_t \u003e 0\\) từ \\(A\\) sang \\(B\\)). Trong khoảng \\(0 \u003c t \\le DT\\) khi \\(S_1\\) đóng, cả \\(S_1\\) và \\(S_2\\) cùng dẫn nên dòng đi \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\), điện áp tải \\(u_{AB} = +U\\). Trong khoảng \\(DT \u003c t \\le T\\) khi \\(S_1\\) ngắt nhưng \\(S_2\\) vẫn đóng, dòng cuộn cảm khép vòng tự do qua phía dưới theo đường \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\), nối cả \\(A\\) và \\(B\\) cùng về cực âm \\(N\\) nên \\(u_{AB} = 0\\). Điện áp trung bình trên tải lúc này luôn không âm (làm việc ở góc phần tư I):\n\\[\nU_t = \\frac{1}{T}\\big(U \\cdot DT + 0 \\cdot (1 - D)T\\big) = DU\n\\]\n\nTrường hợp 2 là giữ \\(S_2\\) luôn tắt và điều chế \\(S_1\\) với tỉ số đóng \\(D\\) (giả thiết dòng tải liên tục \\(i_t \u003e 0\\) vẫn được duy trì nhờ tải cảm lớn hoặc nguồn sức điện động âm phía tải). Trong khoảng \\(0 \u003c t \\le DT\\) khi \\(S_1\\) đóng, dòng tải không xuống \\(N\\) qua \\(S_2\\) được nên khép vòng tự do qua phía trên theo đường \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\), nối cả \\(A\\) và \\(B\\) cùng lên cực dương \\(P\\) nên \\(u_{AB} = 0\\). Trong khoảng \\(DT \u003c t \\le T\\) khi \\(S_1\\) ngắt (cả hai khóa đều tắt), hai diode \\(D_4\\) và \\(D_3\\) dẫn trả dòng về nguồn theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\), nên \\(u_{AB} = -U\\). Điện áp trung bình trên tải luôn không dương (làm việc ở góc phần tư II):\n\\[\nU_t = \\frac{1}{T}\\big(0 \\cdot DT + (-U)(1 - D)T\\big) = -(1 - D)U\n\\]\n\nSo với cách kích đồng thời (bước nhảy điện áp \\(2U\\) giữa \\(+U\\) và \\(-U\\)), phương pháp giữ cố định \\(S_2\\) rút bước nhảy điện áp xuống một nửa (chỉ còn \\(U\\)), giúp giảm đáng kể độ gợn dòng tải và giảm một nửa số lần chuyển mạch của khóa \\(S_2\\), rất hiệu quả khi tách riêng vùng làm việc góc phần tư I và góc phần tư II."
+                  },
+                  {
+                      "id":  23,
+                      "s":  "1.4",
+                      "q":  "Tại sao cùng một D mà cách kích đồng thời hai khóa lại cho điện áp khác cách giữ một khóa dẫn?",
+                      "a":  "Nguyên nhân khiến cùng một tỉ số đóng \\(D\\) nhưng cách kích đồng thời hai khóa và cách giữ cố định một khóa lại tạo ra điện áp trung bình tải khác nhau nằm ở mức điện áp trong khoảng thời gian \\((1 - D)T\\) khi khóa điều chế ngắt.\n\nVới phương pháp kích đồng thời \\(S_1\\) và \\(S_2\\) (băm lưỡng cực), điện áp tải trong chế độ dòng liên tục luôn nhảy trực tiếp giữa hai mức đối xứng \\(+U\\) (trong khoảng \\(DT\\)) và \\(-U\\) (trong khoảng \\((1 - D)T\\)). Diện tích xung âm ở khoảng thứ hai bù trừ trực tiếp vào diện tích xung dương của khoảng thứ nhất:\n\\[\nU_{t,\\text{đồng thời}} = \\frac{U \\cdot DT + (-U)(1 - D)T}{T} = (2D - 1)U\n\\]\nDo đó, với \\(D \u003e 0{,}5\\) ta có \\(U_t \u003e 0\\), với \\(D \u003c 0{,}5\\) ta có \\(U_t \u003c 0\\), còn tại đúng \\(D = 0{,}5\\) diện tích xung dương và xung âm triệt tiêu hoàn toàn nhau nên \\(U_t = 0\\).\n\nNgược lại, với phương pháp giữ \\(S_2\\) dẫn và chỉ điều chế \\(S_1\\) (băm đơn cực dương), khi \\(S_1\\) ngắt dòng tải không trả ngược về nguồn mà chạy vòng tự do qua \\(D_4\\) và \\(S_2\\), thay toàn bộ mức \\(-U\\) bằng mức \\(0\\). Vì không còn diện tích xung âm để trừ bớt, điện áp trung bình tải là:\n\\[\nU_{t,\\text{giữ }S_2} = \\frac{U \\cdot DT + 0 \\cdot (1 - D)T}{T} = DU\n\\]\nTại cùng giá trị \\(D = 0{,}5\\), cách này cho điện áp trung bình \\(U_t = \\frac{U}{2}\\) thay vì \\(0\\).\n\nNgoài khác biệt về công thức điện áp trung bình, sự khác nhau giữa mức \\(-U\\) và mức \\(0\\) còn ảnh hưởng trực tiếp tới biên độ gợn sóng dòng điện: cách kích đồng thời có bước nhảy điện áp gấp đôi (\\(2U\\) so với \\(U\\)) nên tạo độ gợn dòng lớn hơn nhiều (tại \\(D = 0{,}5\\) và cùng \\(L, f_s\\), gợn dòng lớn gấp đôi), nhưng bù lại có ưu điểm chuyển đổi liên tục từ \\(U_t \u003e 0\\) sang \\(U_t \u003c 0\\) mà không cần thay đổi logic chuyển chế độ."
+                  },
+                  {
+                      "id":  24,
+                      "s":  "1.4",
+                      "q":  "Dòng có thể giữ dương mãi khi điện áp trung bình âm và tải chỉ gồm R, L hay không? Liên hệ DCM.",
+                      "a":  "Không thể duy trì mãi dòng tải dương (\\(I_t \u003e 0\\)) khi điện áp trung bình tải mang dấu âm (\\(U_t \u003c 0\\)) nếu tải chỉ là mạch thụ động gồm điện trở \\(R\\) và cuộn cảm \\(L\\) không có nguồn năng lượng nội tại.\n\nTa có thể chứng minh ngay bằng phương trình cân bằng điện áp trung bình ở trạng thái xác lập tuần hoàn. Vì điện áp trung bình trên cuộn cảm lý tưởng trong một chu kỳ phải bằng \\(0\\) (\\(\\langle u_L \\rangle = 0\\)), điện áp trung bình đặt lên tải \\(R\\text{–}L\\) thụ động bắt buộc phải bằng:\n\\[\nU_t = R I_t\n\\]\nDo \\(R \u003e 0\\), \\(U_t\\) và \\(I_t\\) ở trạng thái xác lập luôn phải cùng dấu; nếu \\(I_t \u003e 0\\) thì \\(U_t\\) không thể âm. Xét theo bảo toàn năng lượng cũng thấy rõ điều vô lý: nếu \\(U_t \u003c 0\\) mà \\(I_t \u003e 0\\) thì tải phải liên tục trả công suất \\(P = -U_t I_t \u003e 0\\) về nguồn \\(U\\) đồng thời vẫn tự sinh nhiệt \\(R I_{\\text{rms}}^2\\) trên điện trở, điều hoàn toàn bất khả thi với một tải thuần thụ động không có nguồn năng lượng bên trong.\n\nTrong thực tế, nếu ban đầu cuộn cảm \\(L\\) đang có sẵn dòng dương lớn (tích năng lượng từ trường \\(\\frac{1}{2}L I_0^2\\)) rồi ta điều chỉnh tỉ số đóng \\(D \u003c 0{,}5\\) để tạo mức \\(-U\\) chiếm ưu thế, điện áp âm sẽ kéo dòng \\(i_t\\) giảm rất nhanh (quá trình khử từ nhanh) để hoàn trả phần năng lượng từ trường này về nguồn. Tuy nhiên, đây chỉ là quá trình quá độ ngắn hạn.\n\nNgay khi toàn bộ năng lượng trong \\(L\\) giải phóng hết, dòng \\(i_t\\) chạm về \\(0\\). Lúc này cả hai diode \\(D_3, D_4\\) lập tức tự khóa (không cho dòng đảo sang âm), khoảng điện áp \\(-U\\) kết thúc sớm và mạch rơi ngay vào chế độ dòng gián đoạn (DCM) với \\(i_t = 0, u_{AB} = 0\\). Trong DCM, diện tích xung âm bị thu hẹp đúng bằng mức cần thiết để tổng công suất trở về cân bằng \\(U_t = R I_t \\ge 0\\).\n\nDo đó, muốn bộ đảo áp vận hành xác lập lâu dài ở góc phần tư II (\\(U_t \u003c 0, I_t \u003e 0\\), trả công suất liên tục về nguồn), phía tải bắt buộc phải chứa một nguồn năng lượng tích cực có cực tính phù hợp — ví dụ động cơ DC đang quay ngược với sức điện động \\(E \u003c 0\\) hoạt động ở chế độ hãm tái sinh."
+                  },
+                  {
+                      "id":  25,
+                      "s":  "1.4",
+                      "q":  "Nêu ứng dụng của bộ đảo áp và so sánh với bộ đảo dòng theo hai trục U[t] ngang, I[t] đứng.",
+                      "a":  "Bộ đảo áp (gồm \\(S_1, S_2, D_3, D_4\\)) và bộ đảo dòng (gồm \\(S_1, S_4, D_1, D_4\\)) đều là các bộ băm hai góc phần tư dùng đúng hai khóa bán dẫn có điều khiển và hai diode, nhưng cách bố trí linh kiện quyết định hoàn toàn đại lượng nào được phép đổi dấu trên mặt phẳng làm việc \\((U_t\\text{ ngang}, I_t\\text{ đứng})\\).\n\nBộ đảo áp giữ cố định chiều dòng điện (\\(I_t \\ge 0\\)) nhưng cho phép đảo dấu điện áp (\\(U_t\\) nhận cả giá trị dương và âm), nên hoạt động trong góc phần tư I (\\(U_t \u003e 0, I_t \u003e 0\\)) và góc phần tư II (\\(U_t \u003c 0, I_t \u003e 0\\)). Ứng dụng kỹ thuật tiêu biểu nhất của bộ đảo áp là cấp nguồn cho cuộn dây kích từ máy điện lớn, nam châm điện công nghiệp hoặc các pha động cơ từ trở chuyển mạch (SRM): khi cần nạp từ thông nhanh thì đặt \\(+U\\), duy trì dòng kích từ thì điều chế mức áp dương, còn khi cần cắt dòng hoặc khử từ thật nhanh thì ngắt hai khóa để đặt điện áp ngược \\(-U\\) ép dòng giảm gấp và thu hồi năng lượng từ trường về nguồn. Ngoài ra, mạch cũng đáp ứng chế độ động cơ quay thuận (góc I) và hãm tái sinh khi quay ngược (góc II).\n\nNgược lại, bộ đảo dòng giữ cố định cực tính điện áp (\\(U_t \\ge 0\\)) nhưng cho phép đảo chiều dòng điện (\\(I_t\\) nhận cả giá trị dương và âm), nên hoạt động trong góc phần tư I (\\(U_t \u003e 0, I_t \u003e 0\\)) và góc phần tư IV (\\(U_t \u003e 0, I_t \u003c 0\\)). Ứng dụng điển hình là truyền động động cơ DC quay một chiều nhưng cần phanh tái sinh (xe điện chạy tiến, cầu trục, băng tải xuống dốc) và mạch nối hai chiều giữa pin thấp áp với thanh cái DC cao áp.\n\nTóm gọn cách phân biệt theo trục tọa độ \\((U_t\\text{ ngang}, I_t\\text{ đứng})\\): bộ đảo áp hoạt động ở nửa trên mặt phẳng (góc I và II, dòng một chiều, áp hai chiều), còn bộ đảo dòng hoạt động ở nửa phải mặt phẳng (góc I và IV, áp một chiều, dòng hai chiều). Việc chọn cấu trúc nào phụ thuộc hoàn toàn vào yêu cầu công nghệ cần đảo chiều điện áp hay đảo chiều mômen/dòng điện."
+                  },
+                  {
+                      "id":  26,
+                      "s":  "1.5",
+                      "q":  "Vì sao cầu H cho phép đổi dấu độc lập điện áp và dòng điện? Hãy xác định đường dòng ứng với từng cặp chéo.",
+                      "a":  "Bộ băm cầu H (cầu một pha đầy đủ) gồm hai nhánh công suất đối xứng — nhánh \\(A\\) có \\((S_1/D_1, S_4/D_4)\\) và nhánh \\(B\\) có \\((S_3/D_3, S_2/D_2)\\) — với tải mắc giữa hai điểm giữa \\(A\\) và \\(B\\). Chính nhờ mỗi nhánh đều có cả khóa điều khiển và diode mắc song song ngược cho phép dòng chạy theo cả hai chiều ở cả hai mức điện thế \\(P\\) và \\(N\\), cầu H tách rời được quyền kiểm soát cực tính điện áp tải khỏi chiều dòng điện thực tế, từ đó đổi dấu độc lập cả \\(u_{AB}\\) lẫn \\(i_t\\) trên cả bốn góc phần tư.\n\nQuy ước chiều dòng tải dương \\(i_t \u003e 0\\) đi từ \\(A\\) sang \\(B\\) và điện áp tải là \\(u_{AB} = V_A - V_B\\). Đường đi của dòng điện ứng với hai cặp khóa chéo đối nhau được xác định như sau:\n\nKhi chọn kích cặp chéo \\((S_1, S_2)\\) (đồng thời ngắt \\(S_3, S_4\\)), điểm \\(A\\) được nối lên thanh cái dương \\(P\\) và điểm \\(B\\) nối xuống thanh cái âm \\(N\\), áp đặt cứng điện áp tải \\(u_{AB} = +U\\). Nếu dòng tải dương (\\(i_t \u003e 0\\)), hai transistor dẫn theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\) (nguồn cấp công suất cho tải, góc phần tư I). Nếu dòng tải đang âm (\\(i_t \u003c 0\\), đi từ \\(B\\) sang \\(A\\)), hai transistor chặn dòng ngược nên dòng tự động chảy qua hai diode song song ngược theo vòng \\(N \\rightarrow D_2 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P\\) (tải trả năng lượng về nguồn, góc phần tư IV).\n\nKhi chọn kích cặp chéo \\((S_3, S_4)\\) (đồng thời ngắt \\(S_1, S_2\\)), điểm \\(B\\) nối lên \\(P\\) và điểm \\(A\\) nối xuống \\(N\\), đảo điện áp tải thành \\(u_{AB} = -U\\). Nếu dòng tải âm (\\(i_t \u003c 0\\)), dòng chảy thuận qua hai transistor theo vòng \\(P \\rightarrow S_3 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N\\) (nguồn cấp công suất cho tải ở chiều ngược, góc phần tư III). Nếu dòng tải đang dương (\\(i_t \u003e 0\\), đi từ \\(A\\) sang \\(B\\)), dòng chảy qua cặp diode song song ngược theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\) (tải trả năng lượng về nguồn, góc phần tư II).\n\nNhư vậy, cặp khóa chéo được kích quyết định cực tính điện áp đặt lên tải (\\(+U\\) hay \\(-U\\)), trong khi chiều dòng điện thực tế phụ thuộc vào trạng thái năng lượng bên trong tải (từ trường cuộn cảm \\(L\\) và sức điện động \\(E\\)); diode song song ngược luôn đảm bảo dòng tải có đường dẫn trả năng lượng về nguồn mỗi khi dấu của \\(u_{AB}\\) và \\(i_t\\) trái nhau."
+                  },
+                  {
+                      "id":  27,
+                      "s":  "1.5",
+                      "q":  "Giải thích ý nghĩa vật lý của bốn góc phần tư đối với truyền động có từ thông không đổi.",
+                      "a":  "Trên mặt phẳng làm việc của bộ biến đổi DC–DC với trục hoành là điện áp trung bình tải \\(U_t\\) và trục tung là dòng điện trung bình tải \\(I_t\\), công suất điện trung bình trao đổi ở cổng động cơ được xác định bởi tích:\n\\[\nP_t = U_t I_t\n\\]\nDấu của \\(P_t\\) chia mặt phẳng thành hai nhóm chế độ năng lượng rõ rệt: tại góc phần tư I và III, \\(U_t\\) và \\(I_t\\) cùng dấu nên \\(P_t \u003e 0\\) (động cơ nhận điện năng từ nguồn DC để sinh công cơ học — chế độ động cơ); tại góc phần tư II và IV, \\(U_t\\) và \\(I_t\\) trái dấu nên \\(P_t \u003c 0\\) (động cơ biến cơ năng thành điện năng trả về nguồn DC — chế độ máy phát / hãm tái sinh).\n\nXét truyền động động cơ DC kích từ độc lập có từ thông \\(\\Phi\\) không đổi, hai phương trình cơ bản gắn trực tiếp hai trục tọa độ điện với hai đại lượng cơ học:\n\\[\nM = K\\Phi I_t, \\qquad U_t = K\\Phi\\omega + R I_t \\approx K\\Phi\\omega\n\\]\nDo mômen điện từ \\(M\\) tỉ lệ thuận chính xác với dòng phần ứng \\(I_t\\), dấu của \\(I_t\\) phản ánh trực tiếp chiều mômen. Còn khi sụt áp phần ứng \\(R I_t\\) nhỏ so với \\(U_t\\), dấu của \\(U_t\\) phản ánh chiều tốc độ quay \\(\\omega\\) của động cơ.\n\nTừ đó ta suy ra đầy đủ ý nghĩa vật lý của cả bốn góc phần tư:\nGóc phần tư I (\\(U_t \u003e 0, I_t \u003e 0 \\implies \\omega \u003e 0, M \u003e 0, P_t \u003e 0\\)): động cơ quay thuận và mômen kéo cùng chiều quay thuận — chế độ kéo thuận (khởi động, tăng tốc, chạy ổn định theo chiều thuận).\nGóc phần tư IV (\\(U_t \u003e 0, I_t \u003c 0 \\implies \\omega \u003e 0, M \u003c 0, P_t \u003c 0\\)): động cơ vẫn quay thuận nhưng mômen đảo chiều ngược lại cản chuyển động — chế độ hãm tái sinh chiều thuận (giảm tốc khi đang chạy tiến hoặc hãm giữ xe xuống dốc).\nGóc phần tư III (\\(U_t \u003c 0, I_t \u003c 0 \\implies \\omega \u003c 0, M \u003c 0, P_t \u003e 0\\)): động cơ quay nghịch và mômen kéo cùng chiều quay nghịch — chế độ kéo ngược (lùi xe, hạ cưỡng bức).\nGóc phần tư II (\\(U_t \u003c 0, I_t \u003e 0 \\implies \\omega \u003c 0, M \u003e 0, P_t \u003c 0\\)): động cơ vẫn quay nghịch nhưng mômen đảo sang chiều dương cản lại — chế độ hãm tái sinh chiều nghịch (phanh khi đang chạy lùi hoặc hãm lúc hạ tải nặng).\n\nHiểu đúng bốn góc phần tư giúp kỹ sư xác định chính xác bài toán truyền động cần bao nhiêu góc phần tư, từ đó chọn đúng cấu trúc bộ biến đổi (1 khóa, 2 khóa hay cầu H 4 khóa) mà không gây thừa chi phí hay thiếu tính năng an toàn."
+                  },
+                  {
+                      "id":  28,
+                      "s":  "1.5",
+                      "q":  "So sánh điều khiển cầu H bằng hai cặp chéo luân phiên với điều khiển giữ cố định một nhánh.",
+                      "a":  "Cầu H bốn khóa có hai chiến lược điều khiển kinh điển để tạo điện áp DC có thể đảo dấu: điều khiển lưỡng cực (luân phiên hai cặp chéo) và điều khiển đơn cực (giữ cố định một nhánh và chỉ băm PWM ở nhánh còn lại).\n\nỞ phương pháp luân phiên hai cặp chéo (băm lưỡng cực), cặp \\((S_1, S_2)\\) được kích trong khoảng \\(DT\\) để tạo \\(u_{AB} = +U\\), còn cặp \\((S_3, S_4)\\) được kích trong khoảng \\((1 - D)T\\) để tạo \\(u_{AB} = -U\\). Điện áp trung bình tải biến thiên liên tục từ \\(-U\\) đến \\(+U\\) theo một công thức duy nhất:\n\\[\nU_t = (2D - 1)U\n\\]\nƯu điểm của cách này là luật điều khiển rất đơn giản, chuyển mượt qua điểm \\(0\\) (tại \\(D = 0{,}5\\)) mà không cần logic đổi vùng, đồng thời đảm bảo dòng luôn liên tục hai chiều. Tuy nhiên, điện áp tải luôn nhảy giữa \\(+U\\) và \\(-U\\) với biên độ bước nhảy lên tới \\(2U\\), tạo ra gợn sóng dòng điện rất lớn (lớn nhất tại \\(D = 0{,}5\\), ngay cả khi động cơ đang dừng \\(U_t = 0\\)) và cả bốn khóa đều phải chuyển mạch ở tần số \\(f_s\\), làm tăng tổn hao đóng cắt.\n\nỞ phương pháp giữ cố định một nhánh (băm đơn cực một nhánh), để tạo điện áp trung bình dương (\\(U_t \\ge 0\\)), ta giữ cố định khóa \\(S_1\\) luôn đóng (và \\(S_4\\) tắt), đồng thời điều chế bổ sung hai khóa của nhánh \\(B\\) là \\(S_2\\) (tỉ số đóng \\(D\\)) và \\(S_3\\) (tỉ số đóng \\(1 - D\\)). Khi \\(S_2\\) đóng ta có \\(u_{AB} = +U\\); khi \\(S_3\\) đóng điểm \\(A\\) và \\(B\\) cùng nối lên \\(P\\) (qua \\(S_1/D_1\\) và \\(S_3/D_3\\)) tạo trạng thái vòng tự do \\(u_{AB} = 0\\), nên \\(U_t = DU\\). Tương tự, để tạo điện áp trung bình âm (\\(U_t \\le 0\\)), ta giữ cố định \\(S_4\\) luôn đóng (và \\(S_1\\) tắt), điều chế bổ sung \\(S_3\\) và \\(S_2\\) để tạo hai mức \\(-U\\) và \\(0\\), cho \\(U_t = -DU\\).\n\nSo sánh trực tiếp cho thấy phương pháp giữ cố định một nhánh giảm một nửa bước nhảy điện áp (từ \\(2U\\) xuống \\(U\\)), qua đó giảm mạnh độ gợn dòng tải (giảm gấp 4 lần ở vùng \\(U_t \\approx 0\\)), giảm tổn hao chuyển mạch vì hai khóa nhánh cố định không phải đóng cắt cao tần, và giảm nhiễu EMI. Đổi lại, bộ điều khiển cần bổ sung logic chọn chế độ theo dấu điện áp mong muốn và có thể phân bố nhiệt không đều giữa hai nhánh nếu làm việc lâu ở một chiều (thường khắc phục bằng kỹ thuật đơn cực luân phiên cả hai nhánh hoặc PWM dịch pha)."
+                  },
+                  {
+                      "id":  29,
+                      "s":  "1.5",
+                      "q":  "Tại sao ra lệnh đảo áp đột ngột không làm động cơ đảo chiều quay ngay?",
+                      "a":  "Khi động cơ DC đang quay ổn định theo chiều thuận và bộ điều khiển đột ngột ra lệnh đảo cực tính điện áp đặt lên phần ứng từ \\(+U_t\\) sang \\(-U_t\\), động cơ tuyệt đối không thể đảo chiều quay tức thì mà phải trải qua hai quá trình quá độ nối tiếp nhau là quá độ điện từ và quá độ cơ học.\n\nNgay sau thời điểm đảo lệnh điện áp, do tính quán tính từ trường của cuộn cảm phần ứng \\(L\\), dòng điện \\(i_t\\) vẫn đang giữ chiều dương cũ trong một khoảng thời gian ngắn. Khi điện áp cầu đã đổi sang \\(-U\\) trong khi dòng vẫn dương, các diode song song ngược \\(D_4, D_3\\) lập tức mở dẫn, đưa năng lượng từ trường trong cuộn cảm trả ngược về thanh cái DC (góc phần tư II tạm thời) và ép dòng \\(i_t\\) giảm nhanh về \\(0\\).\n\nSau khi dòng \\(i_t\\) giảm qua mốc \\(0\\) và đảo sang dấu âm (chảy qua cặp transistor \\(S_3, S_4\\)), mômen điện từ \\(M = K\\Phi i_t\\) mới thực sự đảo chiều ngược lại chiều quay hiện tại. Tuy nhiên, do rôto và cơ cấu tải có mômen quán tính cơ học \\(J\\) lớn hơn rất nhiều so với quán tính điện từ, tốc độ quay \\(\\omega\\) không thể nhảy ngay sang âm mà chỉ giảm dần về \\(0\\) (quá trình hãm ngược), sau đó mới bắt đầu tăng tốc theo chiều ngược lại (góc phần tư III).\n\nMột nguy cơ đặc biệt nghiêm trọng khi đảo áp đột ngột là hiện tượng quá dòng cực lớn. Tại thời điểm vừa đảo áp, động cơ vẫn đang quay thuận với sức điện động \\(E \u003e 0\\), trong khi điện áp đặt đã chuyển thành \\(-U_t \u003c 0\\). Phương trình mạch vòng phần ứng khi đó trở thành:\n\\[\nL\\frac{di_t}{dt} + R i_t = -U_t - E\n\\]\nĐiện áp đặt và sức điện động của động cơ không còn trừ nhau như lúc chạy bình thường mà cộng dồn cùng chiều với nhau (tổng độ lớn lên tới \\(U_t + E\\), gần gấp đôi điện áp định mức!). Vì điện trở phần ứng \\(R\\) rất nhỏ, dòng đảo chiều âm có thể tăng vọt gấp nhiều lần dòng định mức, dễ gây quá dòng phá hủy khóa công suất và đánh lửa cổ góp động cơ.\n\nVì vậy, trong các bộ truyền động cầu H thực tế luôn phải có vòng điều khiển dòng điện (giới hạn biên độ dòng tối đa) hoặc bộ tạo dốc điện áp/tốc độ (ramp) để hạ tốc độ qua vùng hãm tái sinh an toàn rồi mới đảo chiều quay."
+                  },
+                  {
+                      "id":  30,
+                      "s":  "1.5",
+                      "q":  "Chọn bộ băm cho quạt, xe chỉ chạy tiến có phanh tái sinh và trục servo phải quay hai chiều. Căn cứ nào quyết định chi phí?",
+                      "a":  "Việc lựa chọn cấu trúc bộ băm công suất tối ưu cho từng ứng dụng truyền động phải bắt đầu từ việc xác định số góc phần tư làm việc cần thiết trên mặt phẳng \\((U_t, I_t)\\), tránh cả hai thái cực là thiết kế thiếu tính năng an toàn hoặc dư thừa gây đội chi phí.\n\nĐối với quạt gió một chiều, tải chỉ cần quay theo một chiều thuận và khi cần giảm tốc hay dừng chỉ việc giảm tỉ số đóng để lực cản gió hãm tự nhiên. Toàn bộ vùng làm việc nằm gọn trong góc phần tư I (\\(U_t \\ge 0, I_t \\ge 0\\)), nên chỉ cần dùng bộ giảm áp một khóa (\\(S\\) và \\(D_0\\)) là tối ưu nhất về độ đơn giản và giá thành.\n\nĐối với xe điện chỉ chạy tiến nhưng có yêu cầu phanh tái sinh, xe luôn giữ một chiều tốc độ thuận (\\(U_t \\ge 0\\)) nhưng cần cả dòng dương để kéo tăng tốc (góc phần tư I) lẫn dòng âm để hãm thu hồi động năng nạp ngược vào ắc quy (góc phần tư IV). Cấu trúc phù hợp nhất là bộ đảo dòng hai khóa (\\(S_1/D_1, S_4/D_4\\)) nối trên một nhánh công suất.\n\nĐối với trục servo phải định vị và quay hai chiều liên tục, động cơ cần hoạt động đầy đủ cả kéo thuận, hãm khi quay thuận, kéo nghịch và hãm khi quay nghịch — tức đủ bốn góc phần tư I, II, III, IV (đảo dấu độc lập cả \\(U_t\\) và \\(I_t\\)). Bài toán này bắt buộc phải sử dụng bộ băm cầu H bốn khóa công suất.\n\nXét về yếu tố quyết định chi phí khi so sánh ở cùng mức công suất và cùng công nghệ bán dẫn (MOSFET/IGBT): việc tăng từ 1 khóa lên 2 khóa rồi lên 4 khóa không chỉ làm tăng tiền mua linh kiện công suất mà còn nhân theo chi phí mạch kích cổng cách ly (gate driver, nguồn bootstrap hoặc nguồn nuôi độc lập cho các khóa phía trên), mạch tạo thời gian chết chống trùng dẫn, cảm biến dòng hai chiều, mạch bảo vệ quá dòng/quá áp, kích thước mạch in và hệ thống tản nhiệt. Do đó, cầu H mang lại tính linh hoạt cao nhất với đủ bốn chế độ vận hành nhưng cũng có tổng chi phí và độ phức tạp thiết kế lớn nhất."
+                  },
+                  {
+                      "id":  31,
+                      "s":  "1.6",
+                      "q":  "Phân tích hai khoảng dẫn của Buck có lọc LC ở CCM. Tại sao điện áp tải không nhảy giữa 0 và U như điện áp nút chuyển mạch?",
+                      "a":  "Bộ nguồn đóng ngắt giảm áp (Buck SMPS) gồm khóa bán dẫn \\(S\\), diode tự do \\(D_0\\) và mạch lọc thông thấp \\(L\\text{–}C\\) mắc phía trước tải \\(R\\). Trong chế độ dòng cuộn cảm liên tục (CCM), dòng \\(i_L(t)\\) luôn dương suốt chu kỳ \\(T\\) và mạch hoạt động luân phiên theo hai khoảng trạng thái của khóa \\(S\\).\n\nTrong khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), nút chuyển mạch trước cuộn cảm (ký hiệu \\(X\\)) được nối trực tiếp lên cực dương nguồn \\(P\\), nên \\(u_X = U\\) và diode \\(D_0\\) bị phân cực ngược, khóa hoàn toàn. Dòng điện chạy theo vòng \\(P \\rightarrow S \\rightarrow L \\rightarrow (\\text{tải} \\parallel C) \\rightarrow N\\). Điện áp đặt lên cuộn cảm là:\n\\[\nu_L = U - U_o \u003e 0\n\\]\nNhờ \\(u_L \u003e 0\\), dòng \\(i_L\\) tăng tuyến tính với độ dốc \\(\\frac{U - U_o}{L}\\), cuộn cảm tích trữ năng lượng từ trường đồng thời nguồn trực tiếp truyền năng lượng ra ngõ ra.\n\nTrong khoảng khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), cuộn cảm \\(L\\) duy trì chiều dòng điện cũ và tự động kích thuận diode \\(D_0\\), kéo điện thế nút \\(X\\) về cực âm \\(N\\) (\\(u_X = 0\\)). Dòng điện khép vòng tự do theo đường \\(N \\rightarrow D_0 \\rightarrow L \\rightarrow (\\text{tải} \\parallel C) \\rightarrow N\\). Lúc này điện áp trên cuộn cảm đảo dấu âm:\n\\[\nu_L = -U_o \u003c 0\n\\]\nDòng \\(i_L\\) giảm tuyến tính với độ dốc \\(-\\frac{U_o}{L}\\) khi cuộn cảm giải phóng năng lượng từ trường đã tích trữ để tiếp tục cấp dòng ra ngõ ra.\n\nSở dĩ điện áp trên tải không nhảy vuông giữa \\(0\\) và \\(U\\) như điện áp nút chuyển mạch \\(u_X\\) là nhờ tác dụng của bộ lọc thông thấp hai cực \\(L\\text{–}C\\). Xét theo miền tần số, mạch \\(L\\text{–}C\\) có tần số cắt \\(f_c = \\frac{1}{2\\pi\\sqrt{LC}} \\ll f_s\\), cho thành phần một chiều \\(U_o = DU\\) đi qua nguyên vẹn nhưng suy giảm rất mạnh các hài xoay chiều ở tần số đóng cắt \\(f_s\\) và bội của nó.\n\nXét theo miền thời gian, cuộn cảm \\(L\\) chặn biến thiên dòng đột ngột để biến xung áp \\(u_X\\) thành dòng tam giác liên tục \\(i_L\\), còn tụ lọc \\(C\\) đóng vai trò bể đệm điện tích hấp thụ phần chênh lệch \\((i_L - i_o)\\) lúc \\(i_L \u003e i_o\\) và phóng bù lúc \\(i_L \u003c i_o\\). Do đó điện áp đầu ra chỉ còn một độ gợn rất nhỏ quanh giá trị trung bình \\(U_o\\)."
+                  },
+                  {
+                      "id":  32,
+                      "s":  "1.6",
+                      "q":  "Chứng minh quan hệ U[o] = DU bằng ý nghĩa vật lý của cân bằng volt–giây.",
+                      "a":  "Nguyên lý cân bằng volt–giây trên cuộn cảm (inductor volt–second balance) là công cụ nền tảng nhất để suy ra tỉ số biến đổi điện áp ở trạng thái xác lập của mọi bộ nguồn đóng ngắt DC–DC.\n\nXét cuộn cảm lý tưởng có điện cảm \\(L\\) không đổi với phương trình cơ bản \\(u_L(t) = L\\frac{di_L(t)}{dt}\\). Lấy tích phân hai vế trên trọn một chu kỳ đóng cắt \\(T\\):\n\\[\n\\int_0^T u_L(t)\\,dt = L\\big[i_L(T) - i_L(0)\\big]\n\\]\nỞ trạng thái xác lập tuần hoàn, mọi đại lượng trong mạch phải lặp lại đúng giá trị sau mỗi chu kỳ, tức là dòng cuộn cảm cuối chu kỳ bằng đúng dòng đầu chu kỳ: \\(i_L(T) = i_L(0)\\). Điều này buộc tích phân điện áp trên cuộn cảm (tổng diện tích có dấu dưới đồ thị \\(u_L(t)\\), gọi là tích volt–giây, đồng nghĩa với độ biến thiên từ thông liên kết \\(\\Delta \\psi\\)) trong một chu kỳ phải bằng \\(0\\), hay giá trị trung bình của \\(u_L(t)\\) bằng \\(0\\):\n\\[\n\\langle u_L \\rangle = \\frac{1}{T}\\int_0^T u_L(t)\\,dt = 0\n\\]\n\nÁp dụng cho bộ Buck lý tưởng ở chế độ CCM với điện áp đầu ra gần như phẳng \\(u_o(t) \\approx U_o\\): trong khoảng \\(S\\) đóng (\\(DT\\)), \\(u_L = U - U_o\\); trong khoảng \\(S\\) ngắt (\\((1 - D)T\\)), \\(u_L = -U_o\\). Phương trình cân bằng volt–giây trở thành:\n\\[\n(U - U_o)DT + (-U_o)(1 - D)T = 0 \\iff (U - U_o)D = U_o(1 - D) \\implies U_o = DU\n\\]\n\nVề ý nghĩa vật lý, cân bằng volt–giây chính là sự cân bằng giữa độ tăng dòng \\(\\Delta i_{L,\\text{tăng}} = \\frac{(U - U_o)DT}{L}\\) trong pha nạp năng lượng và độ giảm dòng \\(\\Delta i_{L,\\text{giảm}} = \\frac{U_o(1 - D)T}{L}\\) trong pha xả năng lượng. Nếu diện tích dương lớn hơn diện tích âm, dòng cuộn cảm sẽ tăng dồn qua từng chu kỳ (tụ được nạp thêm làm \\(U_o\\) dâng lên) cho đến khi hai diện tích tự cân bằng lại đúng tại \\(U_o = DU\\); ngược lại, nếu diện tích âm lớn hơn thì dòng giảm dần khiến \\(U_o\\) hạ xuống về điểm cân bằng.\n\nNhư vậy, công thức \\(U_o = DU\\) là hệ quả tất yếu của điều kiện từ thông và dòng cuộn cảm không bị trôi trong trạng thái xác lập tuần hoàn của bộ Buck ở chế độ CCM."
+                  },
+                  {
+                      "id":  33,
+                      "s":  "1.6",
+                      "q":  "Vì sao dòng trung bình qua L bằng dòng tải nhưng dòng trung bình qua S lại nhỏ hơn?",
+                      "a":  "Trong bộ Buck lý tưởng ở chế độ CCM, mối quan hệ giữa dòng cuộn cảm trung bình \\(I_L\\), dòng tải trung bình \\(I_o\\) và dòng khóa trung bình \\(I_S\\) xuất phát trực tiếp từ định luật Kirchhoff dòng điện tại nút đầu ra và nguyên lý cân bằng điện lượng tụ điện.\n\nTại nút nối giữa cuộn cảm \\(L\\), tụ lọc \\(C\\) và tải \\(R\\), dòng điện tức thời thỏa mãn \\(i_C(t) = i_L(t) - i_o(t)\\). Với tụ điện lý tưởng \\(i_C = C\\frac{du_C}{dt}\\), lấy tích phân hai vế trên một chu kỳ \\(T\\) ở trạng thái xác lập tuần hoàn (khi điện áp tụ cuối chu kỳ trở về đúng giá trị đầu chu kỳ, \\(u_C(T) = u_C(0)\\)):\n\\[\n\\int_0^T i_C(t)\\,dt = C\\big[u_C(T) - u_C(0)\\big] = 0 \\implies \\langle i_C \\rangle = 0\n\\]\nNguyên lý cân bằng điện lượng (tổng điện tích nạp vào tụ bằng tổng điện tích tụ phóng ra) khẳng định tụ điện không dẫn dòng một chiều trung bình. Lấy giá trị trung bình phương trình nút ta được ngay:\n\\[\nI_L = I_o + \\langle i_C \\rangle = I_o\n\\]\n\nTuy nhiên, khóa \\(S\\) không mang dòng cuộn cảm trong suốt cả chu kỳ mà chỉ nối nối tiếp với cuộn cảm trong khoảng \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), còn trong khoảng \\(S\\) ngắt (\\(DT \u003c t \\le T\\)) thì \\(i_S(t) = 0\\). Vì dạng sóng \\(i_L(t)\\) trong khoảng \\(DT\\) là một đoạn thẳng tăng tuyến tính từ \\(I_{L,\\min}\\) đến \\(I_{L,\\max}\\) với trung điểm đúng bằng \\(I_L\\), dòng qua khóa \\(S\\) là một xung hình thang có diện tích bằng \\(I_L \\cdot DT\\).\n\nDo đó, giá trị trung bình của dòng qua khóa \\(S\\) (cũng chính là dòng trung bình rút từ nguồn \\(I_{\\text{vào}}\\)) luôn nhỏ hơn \\(I_L\\) theo đúng tỉ số đóng \\(D\\):\n\\[\nI_{\\text{vào}} = I_S = \\frac{1}{T}\\int_0^{DT} i_L(t)\\,dt = \\frac{I_{L,\\min} + I_{L,\\max}}{2}\\cdot D = D I_L = D I_o\n\\]\nPhần dòng trung bình còn lại \\((1 - D)I_o\\) do diode tự do \\(D_0\\) đảm nhận trong khoảng \\(S\\) ngắt. Điều này cũng hoàn toàn nhất quán với định luật bảo toàn công suất lý tưởng: vì \\(U_o = DU \u003c U\\) nên phía điện áp cao (nguồn và khóa \\(S\\)) có dòng trung bình \\(I_{\\text{vào}} = D I_o\\) nhỏ hơn dòng phía điện áp thấp (cuộn cảm và tải) đúng theo tỉ số giảm áp \\(D\\)."
+                  },
+                  {
+                      "id":  34,
+                      "s":  "1.6",
+                      "q":  "Tụ Buck có luôn nạp khi S đóng và xả khi S ngắt không? Xác định lúc điện áp tụ đạt cực trị.",
+                      "a":  "Một hiểu nhầm rất phổ biến khi học bộ nguồn Buck là cho rằng tụ đầu ra \\(C\\) nạp điện trọn khoảng khóa \\(S\\) đóng và xả điện trọn khoảng khóa \\(S\\) ngắt. Thực tế hoàn toàn không phải như vậy: quá trình nạp hay xả của tụ \\(C\\) chỉ phụ thuộc vào dấu của dòng tụ \\(i_C(t) = i_L(t) - i_o(t)\\), chứ không trùng khớp với thời điểm đóng ngắt của khóa \\(S\\).\n\nTrong chế độ CCM của bộ Buck, dòng tải \\(i_o(t) \\approx I_o = I_L\\) gần như phẳng, còn dòng cuộn cảm \\(i_L(t)\\) có dạng sóng tam giác dao động đối xứng quanh \\(I_L\\) từ \\(I_{L,\\min} = I_L - \\frac{\\Delta i_L}{2}\\) lên \\(I_{L,\\max} = I_L + \\frac{\\Delta i_L}{2}\\). Do đó, dòng tụ \\(i_C(t) = i_L(t) - I_o\\) là một sóng tam giác xoay chiều thuần túy dao động đối xứng quanh trục \\(0\\) giữa \\(-\\frac{\\Delta i_L}{2}\\) và \\(+\\frac{\\Delta i_L}{2}\\).\n\nXét diễn biến trong từng nửa khoảng của chu kỳ \\(T\\):\nKhi khóa \\(S\\) vừa đóng tại \\(t = 0\\), dòng \\(i_L\\) xuất phát từ đáy \\(I_{L,\\min} \u003c I_o\\), nên trong nửa đầu khoảng \\(S\\) đóng (\\(0 \u003c t \u003c \\frac{DT}{2}\\)) ta vẫn có \\(i_L \u003c I_o \\implies i_C \u003c 0\\): tụ \\(C\\) vẫn đang tiếp tục xả điện! Chỉ từ điểm giữa khoảng \\(S\\) đóng (\\(t = \\frac{DT}{2}\\)), khi \\(i_L\\) tăng vượt qua \\(I_o\\), tụ mới bắt đầu chuyển sang trạng thái nạp (\\(i_C \u003e 0\\)).\nTương tự, khi khóa \\(S\\) ngắt tại \\(t = DT\\), dòng \\(i_L\\) đang ở đỉnh \\(I_{L,\\max} \u003e I_o\\), nên trong nửa đầu khoảng \\(S\\) ngắt tụ vẫn tiếp tục được nạp cho đến điểm giữa khoảng ngắt (\\(t = DT + \\frac{(1-D)T}{2}\\)) mới chuyển sang xả.\n\nĐối với tụ lý tưởng (bỏ qua điện trở nội \\(\\text{ESR}\\)), vì \\(\\frac{du_C}{dt} = \\frac{i_C}{C}\\), điện áp tụ đạt cực trị tại đúng các thời điểm \\(i_C(t) = 0\\) (tức giao điểm của \\(i_L(t)\\) với đường ngang \\(I_o\\)):\n\\[\nu_C \\text{ đạt cực tiểu tại } t_1 = \\frac{DT}{2} \\text{ (khi } i_L \\text{ cắt } I_o \\text{ đi lên)}\n\\]\n\\[\nu_C \\text{ đạt cực đại tại } t_2 = DT + \\frac{(1 - D)T}{2} \\text{ (khi } i_L \\text{ cắt } I_o \\text{ đi xuống)}\n\\]\n\nNhư vậy, khoảng thời gian tụ nạp kéo dài đúng nửa chu kỳ \\(\\frac{T}{2}\\) (vắt ngang qua thời điểm \\(S\\) ngắt), và khoảng tụ xả cũng kéo dài đúng \\(\\frac{T}{2}\\) (vắt ngang qua thời điểm \\(S\\) đóng). Chính diện tích tam giác dương của \\(i_C(t)\\) trong nửa chu kỳ nạp này \\(\\Delta Q = \\frac{1}{2}\\cdot\\frac{T}{2}\\cdot\\frac{\\Delta i_L}{2} = \\frac{\\Delta i_L T}{8}\\) tạo nên công thức gợn áp tụ nổi tiếng \\(\\Delta U_{o,C} = \\frac{\\Delta i_L}{8 f_s C}\\) của bộ Buck."
+                  },
+                  {
+                      "id":  35,
+                      "s":  "1.6",
+                      "q":  "Giải thích ảnh hưởng của D, L và tần số đóng cắt đến gợn dòng. Vì sao D = 0,5 là trường hợp đáng chú ý?",
+                      "a":  "Độ gợn dòng cuộn cảm (đỉnh – đỉnh) \\(\\Delta i_L = I_{L,\\max} - I_{L,\\min}\\) là thông số cốt lõi khi thiết kế bộ nguồn Buck vì nó quyết định chế độ dẫn CCM/DCM, độ gợn điện áp đầu ra, kích thước lõi từ và dòng đỉnh qua khóa bán dẫn.\n\nTrong chế độ CCM, xét khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)) với điện áp không đổi \\(u_L = U - U_o = U(1 - D)\\) đặt lên cuộn cảm lý tưởng \\(L\\). Lượng tăng dòng điện trong khoảng \\(DT = \\frac{D}{f_s}\\) chính là độ gợn dòng đỉnh – đỉnh:\n\\[\n\\Delta i_L = \\frac{(U - U_o)DT}{L} = \\frac{U D(1 - D)}{L f_s} = \\frac{U_o (1 - D)}{L f_s}\n\\]\n\nTừ công thức trên thấy rõ ảnh hưởng của từng thông số:\nThứ nhất, với nguồn \\(U\\), điện cảm \\(L\\) và tần số đóng cắt \\(f_s\\) cố định, \\(\\Delta i_L\\) biến thiên theo hàm bậc hai \\(f(D) = D(1 - D)\\). Đạo hàm \\(f\u0027(D) = 1 - 2D = 0\\) cho thấy hàm đạt cực đại tại đúng \\(D = 0{,}5\\) (tức khi \\(U_o = 0{,}5U\\)), với giá trị gợn dòng lớn nhất là:\n\\[\n\\Delta i_{L,\\max} = \\frac{U}{4 L f_s}\n\\]\nĐó là lý do mốc \\(D = 0{,}5\\) đặc biệt quan trọng trong thiết kế: nếu một bộ Buck phải hoạt động trên dải tỉ số đóng rộng (chứa \\(0{,}5\\)), kỹ sư phải tính chọn \\(L\\) theo điểm bất lợi nhất \\(D = 0{,}5\\) để bảo đảm độ gợn dòng không bao giờ vượt giới hạn cho phép (còn nếu \\(U_o\\) cố định và \\(U\\) biến thiên thì \\(\\Delta i_L = \\frac{U_o(1 - D)}{L f_s}\\) lại lớn nhất tại \\(U_{\\max}\\), tức \\(D_{\\min}\\)).\n\nThứ hai, \\(\\Delta i_L\\) tỉ lệ nghịch với điện cảm \\(L\\) và tần số đóng cắt \\(f_s\\). Tăng \\(L\\) hoặc tăng \\(f_s\\) đều giúp giảm trực tiếp độ gợn dòng, thu hẹp vùng DCM và giảm yêu cầu cho tụ lọc \\(C\\). Tuy nhiên, sự đánh đổi kỹ thuật rất rõ: tăng \\(L\\) quá lớn làm cuộn cảm cồng kềnh, đắt tiền, tăng điện trở dây quấn \\(r_L\\) và đặc biệt làm giảm tốc độ biến thiên dòng \\(\\frac{di_L}{dt} = \\frac{u_L}{L}\\), khiến đáp ứng quá độ khi tải thay đổi đột ngột bị chậm đi; còn tăng \\(f_s\\) quá cao lại đẩy mạnh tổn hao chuyển mạch và nhiễu điện từ EMI.\n\nVì vậy, trong thực tế thiết kế SMPS người ta thường chọn \\(L\\) và \\(f_s\\) sao cho độ gợn dòng \\(\\Delta i_L\\) nằm trong khoảng \\(20\\%\\text{–}40\\%\\) dòng tải định mức \\(I_{o,\\text{đm}}\\) để cân bằng tối ưu giữa kích thước, hiệu suất và tốc độ đáp ứng."
+                  },
+                  {
+                      "id":  36,
+                      "s":  "1.6",
+                      "q":  "Nhận biết CCM, biên dẫn và DCM trên dạng sóng Buck dùng diode. Suy ra dòng tải tới hạn.",
+                      "a":  "Ở bộ nguồn Buck dùng diode tự do \\(D_0\\), chế độ dẫn dòng của cuộn cảm được phân làm ba trạng thái rõ rệt dựa vào việc dòng điện \\(i_L(t)\\) có giảm chạm về \\(0\\) trước khi kết thúc chu kỳ \\(T\\) hay không: chế độ dòng liên tục (CCM), chế độ biên dẫn (BCM) và chế độ dòng gián đoạn (DCM).\n\nTrên dạng sóng thực đo, ta nhận biết trực tiếp ba chế độ qua cả dòng cuộn cảm \\(i_L(t)\\) lẫn điện áp nút chuyển mạch \\(u_X(t)\\) và cuộn cảm \\(u_L(t)\\):\nTrong chế độ CCM, dạng sóng \\(i_L(t)\\) là sóng tam giác nằm hoàn toàn phía trên trục hoành với đáy \\(I_{L,\\min} = I_o - \\frac{\\Delta i_L}{2} \u003e 0\\); điện áp \\(u_X(t)\\) chỉ có đúng hai mức \\(U\\) và \\(0\\), còn xung dòng qua khóa \\(S\\) và diode \\(D_0\\) đều có dạng hình thang.\nTrong chế độ biên (BCM — ranh giới CCM/DCM), dòng \\(i_L(t)\\) có dạng tam giác có đáy vừa chạm đúng \\(0\\) tại đúng thời điểm cuối chu kỳ \\(t = T\\) (\\(I_{L,\\min} = 0\\)), sau đó tăng lên ngay lập tức khi \\(S\\) đóng chu kỳ mới.\nTrong chế độ DCM, dòng \\(i_L(t)\\) giảm về \\(0\\) sớm hơn cuối chu kỳ (tại \\(t_2 = (D + \\delta)T \u003c T\\)), diode \\(D_0\\) lập tức tự khóa chặn dòng ngược nên xuất hiện một đoạn nằm ngang \\(i_L(t) = 0\\) kéo dài suốt khoảng \\((1 - D - \\delta)T\\). Dấu hiệu đặc trưng trên dạng sóng điện áp là xuất hiện mức điện áp thứ ba: \\(u_L = 0\\) và nút chuyển mạch \\(u_X = U_o\\) (thường kèm dao động tắt dần do \\(L\\) cộng hưởng với tụ ký sinh khóa).\n\nTừ điều kiện biên dẫn \\(I_{L,\\min} = 0\\) (tức giá trị trung bình của sóng tam giác đúng bằng một nửa biên độ đỉnh \\(\\Delta i_L\\)) kết hợp với tính chất của bộ Buck \\(I_o = I_L\\), ta suy ra ngay dòng tải tới hạn (biên CCM/DCM):\n\\[\nI_{o,\\text{gh}} = I_{L,\\text{gh}} = \\frac{\\Delta i_L}{2} = \\frac{U D(1 - D)}{2 L f_s} = \\frac{U_o(1 - D)}{2 L f_s}\n\\]\n\nKhi dòng tải \\(I_o \u003e I_{o,\\text{gh}}\\), mạch chắc chắn làm việc trong CCM; khi \\(I_o = I_{o,\\text{gh}}\\), mạch ở chế độ biên BCM; và khi \\(I_o \u003c I_{o,\\text{gh}}\\), mạch rơi vào DCM. Lưu ý rằng chỉ riêng mạch Buck mới có \\(I_{o,\\text{gh}} = \\frac{\\Delta i_L}{2}\\) vì cuộn cảm nối trực tiếp ra tải (\\(I_o = I_L\\)), khác với Boost hay Buck–Boost phải nhân thêm thừa số \\((1 - D)\\)."
+                  },
+                  {
+                      "id":  37,
+                      "s":  "1.6",
+                      "q":  "Tại sao Buck chạy DCM có thể cho U[o] lớn hơn DU dù vẫn là mạch giảm áp?",
+                      "a":  "Trong chế độ dòng liên tục CCM, hệ số truyền đạt điện áp của bộ Buck lý tưởng chỉ phụ thuộc duy nhất vào tỉ số đóng \\(D\\) theo công thức \\(U_o = DU\\). Tuy nhiên, khi chuyển sang chế độ dòng gián đoạn DCM, với cùng một tỉ số đóng \\(D\\), điện áp đầu ra \\(U_o\\) lại lớn hơn \\(DU\\), dù vẫn luôn nhỏ hơn điện áp nguồn \\(U\\).\n\nNguyên nhân nằm ở sự xuất hiện của khoảng thời gian thứ ba khi dòng cuộn cảm bằng \\(0\\). Trong chế độ DCM, một chu kỳ \\(T\\) chia làm ba khoảng: khóa \\(S\\) dẫn trong \\(DT\\) với \\(u_L = U - U_o\\); diode \\(D_0\\) dẫn trong \\(\\delta T\\) (với \\(D + \\delta \u003c 1\\)) với \\(u_L = -U_o\\); và khoảng trống \\((1 - D - \\delta)T\\) mà cả \\(S\\) lẫn \\(D_0\\) đều khóa, \\(i_L = 0\\), nên điện áp cuộn cảm \\(u_L = 0\\) và tụ \\(C\\) tự cấp tải.\n\nÁp dụng nguyên lý cân bằng volt–giây trên cuộn cảm \\(L\\) cho cả chu kỳ (chỉ hai khoảng đầu có \\(u_L \\neq 0\\)):\n\\[\n(U - U_o)DT + (-U_o)\\delta T + 0\\cdot(1 - D - \\delta)T = 0 \\implies \\frac{U_o}{U} = \\frac{D}{D + \\delta}\n\\]\n\nSo sánh trực tiếp kết quả này với giá trị \\(D\\) của chế độ CCM cho thấy ngay hai tính chất quan trọng:\nThứ nhất, vì trong DCM diode tắt trước khi hết chu kỳ nên \\(D + \\delta \u003c 1\\), suy ra \\(\\frac{D}{D + \\delta} \u003e D\\), tức \\(U_o \u003e DU\\). Về mặt trực quan, trong khoảng trống \\((1 - D - \\delta)T\\) điện áp nút chuyển mạch không bị diode kéo về \\(0\\) mà giữ ở mức \\(U_o \u003e 0\\), nên trung bình điện áp nút chuyển mạch (chính là \\(U_o\\)) cao hơn \\(DU\\); nói cách khác, lượng năng lượng cố định nạp vào \\(L\\) trong khoảng \\(DT\\) được đổ sang một tải quá nhẹ sẽ đẩy điện áp tụ \\(C\\) dâng lên cao hơn mức \\(DU\\).\nThứ hai, miễn là vẫn có tải tiêu thụ thì \\(\\delta \u003e 0\\), nên \\(D + \\delta \u003e D \\implies \\frac{D}{D + \\delta} \u003c 1\\), tức luôn bảo đảm \\(U_o \u003c U\\) (mạch vẫn giữ đúng bản chất giảm áp, và chỉ tiến dần về \\(U_o \\to U\\) khi gần không tải \\(\\delta \\to 0\\)).\n\nDo tỉ phần thời gian dẫn diode \\(\\delta\\) phụ thuộc vào dòng tải \\(I_o\\) (tải càng nhẹ thì \\(\\delta\\) càng nhỏ), trong chế độ DCM điện áp đầu ra không còn do \\(D\\) quyết định độc lập nữa mà phụ thuộc vào tải theo dạng đóng \\(\\frac{U_o}{U} = \\frac{2}{1 + \\sqrt{1 + \\frac{4K}{D^2}}}\\) với \\(K = \\frac{2L f_s}{R}\\). Do đó, nếu bộ Buck vận hành vòng hở mà tải đột ngột giảm vào DCM, điện áp ra sẽ dâng vọt ngoài ý muốn."
+                  },
+                  {
+                      "id":  38,
+                      "s":  "1.6",
+                      "q":  "Tải thuần trở thay đổi thế nào sẽ đưa Buck từ CCM sang DCM? Liên hệ với nguồn nuôi vi xử lý.",
+                      "a":  "Với điện áp ngõ vào \\(U\\), điện áp ngõ ra \\(U_o\\) (hay tỉ số đóng \\(D\\)), điện cảm \\(L\\) và tần số đóng cắt \\(f_s\\) cố định, chế độ làm việc của bộ nguồn Buck dùng diode phụ thuộc trực tiếp vào điện trở tải thuần trở \\(R\\).\n\nKhi điện trở tải \\(R\\) tăng lên (tức tải nhẹ đi, công suất tiêu thụ \\(P_o = \\frac{U_o^2}{R}\\) giảm), dòng tải trung bình \\(I_o = \\frac{U_o}{R}\\) giảm xuống. Trong khi đó, độ gợn dòng \\(\\Delta i_L = \\frac{U_o(1 - D)}{L f_s}\\) lại hoàn toàn không phụ thuộc vào \\(R\\). Do đó, khi \\(R\\) tăng vượt qua một giá trị tới hạn \\(R_{\\text{gh}}\\), dòng \\(I_o\\) giảm xuống thấp hơn một nửa độ gợn \\(\\frac{\\Delta i_L}{2}\\), đẩy mạch từ chế độ CCM sang chế độ DCM.\n\nĐặt điều kiện biên \\(I_o = \\frac{U_o}{R} = I_{o,\\text{gh}} = \\frac{U_o(1 - D)}{2 L f_s}\\) rồi rút gọn \\(U_o\\) ở hai vế, ta thu được điều kiện điện cảm tối thiểu \\(L_{\\text{gh}}\\) hoặc điện trở tải tối đa \\(R_{\\text{gh}}\\) để duy trì chế độ CCM:\n\\[\nL \\ge L_{\\text{gh}} = \\frac{(1 - D)R}{2 f_s} \\iff R \\le R_{\\text{gh}} = \\frac{2 L f_s}{1 - D}\n\\]\nCông thức khẳng định: với \\(L, f_s, D\\) cố định, tăng \\(R\\) (giảm tải) vượt trên \\(R_{\\text{gh}}\\) sẽ đưa Buck sang DCM; ngược lại giảm \\(R\\) (tăng tải) giúp mạch đi sâu vào vùng CCM.\n\nLiên hệ thực tế với bộ nguồn Buck nuôi vi xử lý (VRM trên máy tính, điện thoại) — nơi dòng tải biến thiên cực rộng từ vài chục miliampe lúc chờ (sleep) đến hàng chục ampe lúc xử lý nặng (full load):\nKhi vi xử lý tải nặng, bộ nguồn luôn vận hành trong chế độ CCM (thường dùng chỉnh lưu đồng bộ bằng MOSFET thay cho diode) nhằm giảm dòng đỉnh, giảm dòng hiệu dụng qua MOSFET và cuộn cảm, qua đó tối ưu tổn hao dẫn và giữ gợn áp cực nhỏ.\nNgược lại, khi vi xử lý chuyển sang chế độ nghỉ (tải rất nhẹ, \\(R\\) rất lớn), nếu ép giữ mạch chạy CCM bằng chỉnh lưu đồng bộ thì dòng cuộn cảm sẽ đảo chiều âm (dòng tuần hoàn vô ích) đồng thời tổn hao đóng cắt cố định ở tần số cao làm hiệu suất sụt giảm nghiêm trọng. Vì vậy, các IC nguồn hiện đại tự động cắt MOSFET dưới khi dòng về \\(0\\) (giả lập diode — chế độ DCM) kết hợp chế độ bỏ xung (PFM / pulse-skipping) để giảm mạnh số lần chuyển mạch và tiết kiệm năng lượng khi chờ."
+                  },
+                  {
+                      "id":  39,
+                      "s":  "1.6",
+                      "q":  "Tại sao tăng điện dung chưa chắc giảm đáng kể độ gợn điện áp? Nêu cách chọn tụ có xét ESR.",
+                      "a":  "Trong bộ nguồn Buck thực tế, tổng độ gợn điện áp đầu ra đỉnh – đỉnh \\(\\Delta U_o\\) không chỉ do điện dung lý tưởng \\(C\\) quyết định mà là sự cộng hưởng của hai thành phần chính: thành phần do biến thiên điện tích trên điện dung lý tưởng \\(\\Delta U_{o,C}\\) và thành phần sụt áp trên điện trở nối tiếp tương đương \\(\\text{ESR}\\) (Equivalent Series Resistance) của tụ (thêm thành phần rất ngắn tại cạnh chuyển mạch do điện cảm ký sinh \\(\\text{ESL}\\)).\n\nỞ chế độ CCM với dòng cuộn cảm tam giác và dòng tải phẳng, thành phần gợn áp do bản thân điện dung \\(C\\) (như đã suy ra từ diện tích tam giác dòng tụ \\(\\Delta Q = \\frac{\\Delta i_L}{8 f_s}\\)) là:\n\\[\n\\Delta U_{o,C} = \\frac{\\Delta i_L}{8 f_s C} = \\frac{U_o(1 - D)}{8 L C f_s^2}\n\\]\nTrong khi đó, dòng xoay chiều chạy qua tụ có biên độ đỉnh – đỉnh đúng bằng \\(\\Delta i_L\\), đi qua điện trở nội \\(\\text{ESR}\\) của tụ sẽ tạo ra thành phần gợn áp đồng pha với dòng tụ \\(i_C(t)\\):\n\\[\n\\Delta U_{\\text{ESR}} = \\text{ESR} \\cdot \\Delta i_L\n\\]\nVì hai thành phần này lệch pha nhau \\(90^\\circ\\) (\\(\\Delta U_{o,C}\\) đạt đỉnh khi \\(i_C = 0\\), còn \\(\\Delta U_{\\text{ESR}}\\) đạt đỉnh khi \\(i_C\\) đạt cực đại), tổng gợn áp đỉnh – đỉnh thực tế thường nằm giữa \\(\\max(\\Delta U_{o,C}, \\Delta U_{\\text{ESR}})\\) và tổng đại số \\(\\Delta U_{o,C} + \\Delta U_{\\text{ESR}}\\) (với tụ hóa nhôm thông thường có \\(\\text{ESR}\\) lớn thì \\(\\Delta U_o \\approx \\Delta U_{\\text{ESR}}\\)).\n\nĐiều này giải thích vì sao việc chỉ tăng điện dung \\(C\\) (chẳng hạn đổi sang một tụ hóa dung lượng lớn hơn nhưng \\(\\text{ESR}\\) vẫn cao) nhiều khi hầu như không cải thiện được độ gợn áp: \\(\\Delta U_{o,C}\\) đã nhỏ sẵn so với \\(\\Delta U_{\\text{ESR}}\\), trong khi \\(\\Delta U_{\\text{ESR}} = \\text{ESR} \\cdot \\Delta i_L\\) lại hoàn toàn không phụ thuộc vào \\(C\\).\n\nDo đó, quy trình chọn tụ đầu ra đúng kỹ thuật cho mạch Buck phải xét đồng thời bốn tiêu chí: thứ nhất là \\(\\text{ESR}\\) đủ thấp để \\(\\text{ESR} \\cdot \\Delta i_L\\) nằm trong giới hạn gợn áp yêu cầu (thường dùng tụ gốm MLCC, tụ polymer rắn hoặc ghép song song nhiều tụ nhỏ để vừa tăng \\(C\\) vừa chia giảm \\(\\text{ESR}\\)); thứ hai là điện dung \\(C\\) đủ lớn để đáp ứng cả gợn áp lẫn độ sụt áp khi tải nhảy bậc; thứ ba là định mức dòng gợn hiệu dụng \\(I_{C,\\text{rms}} = \\frac{\\Delta i_L}{2\\sqrt{3}}\\) nhỏ hơn giới hạn chịu nhiệt của tụ; và thứ tư là điện áp định mức tụ cao hơn \\(U_o\\) với hệ số dự phòng an toàn (thường tối thiểu \\(1{,}5\\text{–}2\\) lần, đặc biệt chú ý hiện tượng giảm điện dung theo thiên áp DC ở tụ gốm)."
+                  },
+                  {
+                      "id":  40,
+                      "s":  "1.6",
+                      "q":  "Giải thích diễn biến điện áp ra ngay sau khi tải tăng đột ngột. Hồi tiếp khôi phục điện áp bằng cách nào?",
+                      "a":  "Khi bộ nguồn Buck đang làm việc ổn định ở điện áp \\(U_o\\) và dòng tải đột ngột nhảy bậc tăng thêm một lượng \\(\\Delta I_o\\) (tải động), điện áp đầu ra sẽ trải qua một giai đoạn sụt áp quá độ (undershoot) rồi mới được vòng điều khiển kéo trở lại giá trị đặt.\n\nNgay tại khoảnh khắc tải tăng đột ngột, dòng điện qua cuộn cảm \\(L\\) không thể tăng tức thời do quán tính từ trường (độ dốc tăng lớn nhất bị chặn cứng bởi \\(\\left.\\frac{di_L}{dt}\\right|_{\\max} = \\frac{U - U_o}{L}\\)). Vì vậy, toàn bộ phần dòng điện thiếu hụt \\(\\Delta I_o = i_o - i_L\\) bắt buộc phải do tụ lọc đầu ra \\(C\\) phóng ra gánh thay trong những micro-giây đầu tiên.\n\nDiễn biến sụt áp đầu ra gồm hai giai đoạn kế tiếp nhau: ngay lập tức tại thời điểm nhảy tải, dòng xả nhảy bậc \\(\\Delta I_o\\) đi qua điện trở nội \\(\\text{ESR}\\) của tụ gây ra một bước sụt tức thời \\(\\Delta U_1 = \\Delta I_o \\cdot \\text{ESR}\\); tiếp theo đó, trong lúc \\(i_L\\) đang leo dần lên mức tải mới, tụ tiếp tục mất điện tích khiến điện áp tụ tiếp tục hạ xuống với tốc độ tỉ lệ nghịch với điện dung \\(\\frac{du_C}{dt} = -\\frac{i_o - i_L}{C}\\). Điện áp đạt điểm sụt sâu nhất đúng lúc dòng cuộn cảm \\(i_L\\) đuổi kịp bằng dòng tải mới \\(I_{o,\\text{mới}}\\).\n\nKhi cảm biến hồi tiếp phát hiện sai lệch điện áp \\(e = U_{\\text{ref}} - U_o \u003e 0\\), bộ điều khiển vòng kín (PID/bộ bù tần số) lập tức tăng mạnh tỉ số đóng \\(D\\) (thậm chí chạm ngưỡng \\(D_{\\max}\\) trong khoảnh khắc đầu) để đặt tối đa điện áp dương \\((U - U_o)\\) lên cuộn cảm \\(L\\). Dòng \\(i_L\\) tăng nhanh vượt qua \\(I_{o,\\text{mới}}\\) để vừa cấp đủ cho tải mới vừa nạp bù phần điện tích tụ \\(C\\) vừa bị mất, đưa \\(U_o\\) hồi phục về đúng \\(U_{\\text{ref}}\\) rồi giảm \\(D\\) trở lại điểm xác lập (hơi cao hơn giá trị cũ một chút để bù thêm sụt áp trên \\(r_L, R_{\\text{DS(on)}}\\)).\n\nNhư vậy, độ sâu sụt áp và thời gian xác lập quá độ phụ thuộc tổng hợp vào bốn yếu tố: điện cảm \\(L\\) (càng nhỏ thì \\(i_L\\) tăng càng nhanh), tụ \\(C\\) và \\(\\text{ESR}\\) (điện dung lớn và \\(\\text{ESR}\\) thấp giúp hãm sụt áp), băng thông của vòng hồi tiếp (đáp ứng nhanh hay chậm), và giới hạn bão hòa tỉ số đóng \\(D_{\\max}\\) cũng như giới hạn dòng đỉnh bảo vệ của mạch."
+                  },
+                  {
+                      "id":  41,
+                      "s":  "1.6",
+                      "q":  "So sánh điều khiển vòng hở, vòng kín và giải thích vì sao tăng độ lợi quá mức có thể gây dao động.",
+                      "a":  "Trong bộ nguồn đóng ngắt Buck, việc chọn điều khiển vòng hở hay vòng kín quyết định trực tiếp độ chính xác điện áp ngõ ra, khả năng chống nhiễu nguồn/tải và tính ổn định động của hệ thống.\n\nĐiều khiển vòng hở ấn định trước tỉ số đóng \\(D\\) cố định (không đo điện áp đầu ra để điều chỉnh ngược lại). Ưu điểm của vòng hở là cấu trúc cực kỳ đơn giản, giá thành thấp và không bao giờ gặp bài toán mất ổn định do hồi tiếp. Tuy nhiên, nhược điểm chí mạng của nó là điện áp đầu ra \\(U_o = DU - \\Delta U_{\\text{tổn hao}}\\) trôi trực tiếp theo mọi biến động của điện áp nguồn \\(U\\), sụt áp ký sinh thay đổi theo dòng tải \\(I_o\\), nhiệt độ linh kiện, và đặc biệt dâng vọt mạnh nếu mạch rơi vào DCM khi giảm tải. Do đó vòng hở chỉ dùng được trong các ứng dụng không đòi hỏi ổn áp chính xác.\n\nĐiều khiển vòng kín sử dụng mạch hồi tiếp đo liên tục điện áp ngõ ra \\(U_o\\), so sánh với điện áp chuẩn \\(U_{\\text{ref}}\\) để tạo tín hiệu sai lệch \\(e = U_{\\text{ref}} - \\beta U_o\\), đưa qua bộ bù (bộ điều khiển PI/PID hoặc mạch bù loại II, III) rồi điều chỉnh tự động tỉ số đóng \\(D\\) của bộ tạo xung PWM nhằm triệt tiêu sai lệch. Nhờ vòng kín, \\(U_o\\) được giữ ổn định cực cao bất chấp nguồn \\(U\\) dao động hay tải nhảy bậc đột ngột.\n\nTuy nhiên, việc tăng độ lợi vòng kín quá mức lại có thể đẩy hệ thống vào trạng thái dao động mất ổn định (tự kích). Về mặt lý thuyết điều khiển, mạch lọc đầu ra \\(L\\text{–}C\\) của bộ Buck là một khâu quán tính bậc hai tạo ra độ trễ pha tiệm cận tới \\(-180^\\circ\\) ở tần số cao hơn tần số cộng hưởng \\(f_0 = \\frac{1}{2\\pi\\sqrt{LC}}\\), cộng thêm độ trễ pha do khâu lấy mẫu và cập nhật xung PWM.\n\nKhi biên độ vòng hở tổng \\(|T(j\\omega)|\\) vẫn còn lớn hơn hoặc bằng \\(1\\) (\\(0\\text{ dB}\\)) tại tần số mà tổng góc trễ pha đã đạt \\(-180^\\circ\\) (dự trữ pha \\(\\text{PM} \\le 0^\\circ\\)), hồi tiếp âm bị đảo pha biến thành hồi tiếp dương! Lúc đó lệnh hiệu chỉnh \\(D\\) luôn đến muộn đúng nửa chu kỳ dao động, càng cố sửa sai lại càng tiếp thêm năng lượng đẩy điện áp ra dao động biên độ lớn (hoặc không tắt dần). Vì vậy, thiết kế bộ nguồn vòng kín bắt buộc phải tổng hợp mạch bù hợp lý để đảm bảo đồng thời băng thông đủ nhanh và dự trữ pha an toàn (thường \\(\\text{PM} \\ge 45^\\circ\\text{–}60^\\circ\\), dự trữ biên \\(\\text{GM} \\ge 6\\text{–}10\\text{ dB}\\))."
+                  },
+                  {
+                      "id":  42,
+                      "s":  "1.6",
+                      "q":  "Lập mô hình từng khoảng của Buck và giải thích khi nào có thể thay bằng mô hình trung bình.",
+                      "a":  "Để phân tích chính xác hoạt động của bộ nguồn Buck theo phương pháp không gian trạng thái, ta chọn hai biến trạng thái vật lý gắn với hai phần tử tích trữ năng lượng là dòng cuộn cảm \\(i_L(t)\\) và điện áp tụ điện \\(u_C(t)\\), vì hai đại lượng này biến thiên liên tục qua mọi thời điểm đóng cắt.\n\nTrong chế độ CCM lý tưởng với tải thuần trở \\(R\\), mạch chuyển đổi giữa hai cấu trúc tuyến tính theo từng khoảng thời gian:\nỞ khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), diode \\(D_0\\) khóa, hệ phương trình trạng thái là:\n\\[\nL\\frac{di_L}{dt} = U - u_C, \\qquad C\\frac{du_C}{dt} = i_L - \\frac{u_C}{R}\n\\]\nỞ khoảng khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), diode \\(D_0\\) dẫn, hệ phương trình trạng thái là:\n\\[\nL\\frac{di_L}{dt} = -u_C, \\qquad C\\frac{du_C}{dt} = i_L - \\frac{u_C}{R}\n\\]\n\nMô hình chuyển mạch từng khoảng mô tả chính xác mọi chi tiết tức thời, nhưng vì cấu trúc thay đổi liên tục ở tần số cao \\(f_s\\) nên rất khó áp dụng trực tiếp các công cụ tuyến tính (như hàm truyền, biểu đồ Bode) để thiết kế bộ điều khiển vòng kín. Để khắc phục, người ta xây dựng mô hình trung bình không gian trạng thái (state-space averaging) bằng cách lấy trung bình có trọng số hai hệ phương trình trên theo tỉ số đóng \\(d(t)\\) và \\(1 - d(t)\\) trên một chu kỳ \\(T\\):\n\\[\nL\\frac{d\\langle i_L \\rangle}{dt} = d(t)U - \\langle u_C \\rangle, \\qquad C\\frac{d\\langle u_C \\rangle}{dt} = \\langle i_L \\rangle - \\frac{\\langle u_C \\rangle}{R}\n\\]\n\nMô hình trung bình hoàn toàn hợp lệ để thay thế mô hình từng khoảng khi xét các biến thiên chậm hơn nhiều so với tần số chuyển mạch (thường các tần số điều khiển và nhiễu tải dưới \\(\\frac{f_s}{5}\\) đến \\(\\frac{f_s}{10}\\)) và độ gợn tương đối nhỏ ở chế độ CCM; từ đây ta dễ dàng tìm điểm làm việc DC (đặt đạo hàm bằng \\(0\\)) và tuyến tính hóa quanh điểm làm việc để suy ra hàm truyền \\(G_{vd}(s) = \\frac{\\tilde{u}_o(s)}{\\tilde{d}(s)}\\) phục vụ thiết kế bộ bù.\n\nNgược lại, mô hình trung bình đã lọc bỏ hoàn toàn thông tin chuyển mạch tần số cao \\(f_s\\), nên khi cần tính độ gợn dòng \\(\\Delta i_L\\), độ gợn áp \\(\\Delta U_o\\), dòng đỉnh bão hòa cuộn cảm, ứng suất điện áp/dòng điện tại cạnh xung hoặc tổn hao đóng cắt, bắt buộc phải quay trở lại phân tích mô hình từng trạng thái chuyển mạch."
+                  },
+                  {
+                      "id":  43,
+                      "s":  "1.6",
+                      "q":  "Vì sao ở cùng D, điện áp ra thực tế thường thấp hơn DU? Khi nào chỉnh lưu đồng bộ có lợi?",
+                      "a":  "Trong bộ Buck thực tế ở chế độ CCM, điện áp đầu ra đo được tại cùng tỉ số đóng \\(D\\) luôn thấp hơn giá trị lý tưởng \\(DU\\) do các sụt áp nội sinh trên đường dẫn dòng công suất.\n\nXét mạch vòng ở hai trạng thái khi tính đến các phần tử không lý tưởng chính gồm: điện áp rơi trên khóa bán dẫn khi dẫn \\(V_S\\) (với MOSFET là \\(V_S \\approx I_o R_{\\text{DS(on)}}\\), với IGBT là \\(V_{\\text{CE(sat)}}\\)), điện áp thuận của diode tự do \\(V_F\\), và điện trở thuần dây quấn cuộn cảm \\(r_L\\). Khi khóa \\(S\\) đóng (\\(DT\\)), điện áp trên phần điện cảm lý tưởng là \\(u_L = U - V_S - I_o r_L - U_o\\). Khi khóa \\(S\\) ngắt (\\((1 - D)T\\)), điện áp trên phần điện cảm lý tưởng là \\(u_L = -V_F - I_o r_L - U_o\\). Áp dụng cân bằng volt–giây trên cuộn cảm:\n\\[\n(U - V_S - I_o r_L - U_o)D + (-V_F - I_o r_L - U_o)(1 - D) = 0\n\\]\nRút ra điện áp đầu ra thực tế:\n\\[\nU_o \\approx D(U - V_S) - (1 - D)V_F - I_o r_L\n\\]\nBiểu thức chứng minh rõ vì sao \\(U_o \u003c DU\\): mỗi phần tử ký sinh đều trừ đi một lượng sụt áp trực tiếp tỉ lệ với thời gian dẫn tương ứng của nó, làm giảm hiệu suất và buộc vòng hồi tiếp phải tăng \\(D\\) lớn hơn \\(\\frac{U_o}{U}\\) để giữ đúng điện áp đặt.\n\nĐặc biệt, hãy nhìn vào số hạng tổn hao trên diode tự do: công suất tiêu tán trên diode là \\(P_D \\approx (1 - D)V_F I_o\\), trong khi công suất hữu ích của tải là \\(P_o = U_o I_o\\). Tỉ lệ tổn hao do diode chiếm trên công suất đầu ra bằng:\n\\[\n\\frac{P_D}{P_o} = (1 - D)\\frac{V_F}{U_o}\n\\]\nKhi ngõ ra có điện áp rất thấp (ví dụ \\(1\\text{ V}\\) đến \\(3{,}3\\text{ V}\\) nuôi CPU/FPGA), dòng tải lớn và \\(D\\) nhỏ (tức \\(1 - D\\) gần \\(1\\)), chỉ riêng một diode Schottky có \\(V_F \\approx 0{,}4\\text{–}0{,}5\\text{ V}\\) đã làm thất thoát tới \\(15\\%\\text{–}40\\%\\) công suất!\n\nChỉnh lưu đồng bộ (Synchronous Buck) giải quyết triệt để điểm yếu này bằng cách thay diode \\(D_0\\) bằng một MOSFET kênh thấp \\(S_2\\) có điện trở dẫn \\(R_{\\text{DS(on)}}\\) rất nhỏ (vài \\(\\text{m}\\Omega\\)) và kích dẫn bổ sung với khóa trên \\(S_1\\) (có chèn thời gian chết). Giải pháp này mang lại lợi ích hiệu suất vượt trội khi ngõ ra áp thấp – dòng lớn sao cho tổng tổn hao dẫn trên MOSFET đồng bộ cộng với công suất kích cổng \\((1 - D)I_{L,\\text{rms}}^2 R_{\\text{DS(on)}} + P_{\\text{gate}}\\) nhỏ hơn rõ rệt so với tổn hao diode \\((1 - D)V_F I_o\\)."
+                  },
+                  {
+                      "id":  44,
+                      "s":  "1.6",
+                      "q":  "Giảm từ 12 V xuống 5 V cho tải dòng lớn, tại sao thường chọn Buck thay cho ổn áp tuyến tính?",
+                      "a":  "Để hạ điện áp một chiều từ \\(U = 12\\text{ V}\\) xuống \\(U_o = 5\\text{ V}\\) cấp cho tải tiêu thụ dòng điện lớn (ví dụ \\(I_o = 5\\text{–}10\\text{ A}\\)), bộ nguồn đóng ngắt Buck gần như luôn là lựa chọn bắt buộc thay cho mạch ổn áp tuyến tính (LDO / 7805) vì sự chênh lệch khổng lồ về hiệu suất và vấn đề tản nhiệt.\n\nỞ mạch ổn áp tuyến tính, transistor điều chỉnh làm việc liên tục trong vùng khuếch đại (tương đương một biến trở nối tiếp tự điều chỉnh) để tạo ra độ sụt áp chênh lệch \\(\\Delta U = U - U_o = 7\\text{ V}\\) trong khi mang trọn dòng tải \\(I_o\\). Công suất tỏa nhiệt lãng phí và hiệu suất tối đa của mạch tuyến tính là:\n\\[\nP_{\\text{nhiệt,LDO}} \\approx (U - U_o)I_o = 7 I_o, \\qquad \\eta_{\\text{LDO}} \\le \\frac{U_o}{U} = \\frac{5}{12} \\approx 41{,}7\\%\n\\]\nVới \\(I_o = 5\\text{ A}\\), công suất tải chỉ có \\(25\\text{ W}\\) nhưng mạch tuyến tính đã đốt bỏ tới \\(35\\text{ W}\\) thành nhiệt, đòi hỏi bộ tản nhiệt nhôm rất lớn kèm quạt làm mát và gây lãng phí nguồn nghiêm trọng (đặc biệt bất khả thi với thiết bị dùng pin).\n\nNgược lại, trong bộ nguồn Buck, khóa bán dẫn \\(S\\) không bao giờ hoạt động ở vùng tuyến tính mà chỉ chuyển đổi nhanh giữa hai trạng thái lý tưởng ít tổn hao: trạng thái đóng bão hòa (dòng lớn nhưng sụt áp \\(u_S\\) rất nhỏ) và trạng thái khóa hoàn toàn (điện áp chặn lớn nhưng dòng \\(i_S \\approx 0\\)). Nhờ vậy tích \\(u_S \\cdot i_S\\) luôn rất nhỏ ngoại trừ khoảnh khắc chuyển mạch ngắn ngủi; năng lượng chênh lệch không bị đốt thành nhiệt mà được cuộn cảm \\(L\\) và tụ \\(C\\) lưu trữ và điều tiết theo chu kỳ, đưa hiệu suất thực tế dễ dàng đạt \\(88\\%\\text{–}96\\%\\).\n\nVới cùng tải \\(5\\text{ V} - 5\\text{ A}\\) (\\(25\\text{ W}\\)), bộ Buck đạt hiệu suất \\(92\\%\\) chỉ tiêu tán khoảng \\(2{,}2\\text{ W}\\) nhiệt (giảm gần \\(16\\) lần so với ổn áp tuyến tính!), giúp bo mạch cực kỳ gọn nhẹ và không cần tản nhiệt cồng kềnh.\n\nTuy nhiên, sự đánh đổi kỹ thuật cần lưu ý là mạch Buck có cấu trúc phức tạp hơn: đòi hỏi thêm cuộn cảm \\(L\\), diode/MOSFET đồng bộ, tụ lọc ESR thấp, mạch điều khiển PWM – hồi tiếp ổn định, và đặc biệt phải xử lý gợn áp đầu ra cũng như nhiễu điện từ EMI do đóng cắt tần số cao (trong khi ổn áp tuyến tính cho đầu ra cực sạch, ít nhiễu cho các tầng analog nhạy cảm dòng nhỏ)."
+                  },
+                  {
+                      "id":  45,
+                      "s":  "1.6",
+                      "q":  "So sánh PWM tần số cố định với điều khiển thay đổi tần số khi nguồn có cả chế độ làm việc và chờ.",
+                      "a":  "Trong các bộ nguồn hiện đại phải đáp ứng đồng thời hai chế độ — tải định mức (làm việc) và tải rất nhẹ (chế độ chờ/standby) — việc so sánh PWM tần số cố định với điều khiển thay đổi tần số (như PFM — điều chế tần số xung, hay chế độ bỏ xung pulse-skipping) giúp tối ưu hóa cả hiệu suất toàn dải lẫn khả năng lọc nhiễu.\n\nVới phương pháp PWM tần số cố định, tần số đóng cắt \\(f_s\\) được giữ không đổi và bộ điều khiển chỉ thay đổi độ rộng xung \\(t_{\\text{on}} = D T\\) để ổn định điện áp ra. Ưu điểm lớn nhất của phương pháp này ở chế độ làm việc bình thường là phổ nhiễu điện từ tập trung tại các vạch tần số biết trước (\\(f_s, 2f_s, 3f_s,\\dots\\)), rất thuận lợi để thiết kế bộ lọc EMI, dễ đồng bộ nhiều bộ nguồn với nhau và đảm bảo gợn điện áp đầu ra nhỏ, ổn định.\n\nTuy nhiên, nhược điểm lớn của PWM tần số cố định bộc lộ rõ ở chế độ chờ (tải rất nhẹ): dù công suất đầu ra \\(P_o\\) chỉ còn vài chục miliwatt, khóa công suất vẫn phải bật tắt liên tục hàng trăm nghìn lần mỗi giây. Tổn hao chuyển mạch, tổn hao nạp xả tụ ký sinh \\(C_{\\text{oss}}\\) và công suất kích cổng \\(P_{\\text{gate}} = Q_g V_{\\text{gs}} f_s\\) gần như không giảm theo tải, nhanh chóng trở thành phần lớn công suất tiêu thụ và kéo hiệu suất chế độ chờ tụt xuống rất thấp.\n\nNgược lại, điều khiển thay đổi tần số (PFM hoặc bỏ xung) giữ độ rộng xung cố định (hoặc năng lượng gói cố định) và chủ động giảm tần số đóng cắt \\(f_s\\) tỉ lệ theo mức tải khi dòng tải giảm thấp (chỉ phát xung khi điện áp tụ \\(C\\) tụt xuống dưới ngưỡng). Nhờ giảm mạnh số lần chuyển mạch mỗi giây, tổng tổn hao đóng cắt và kích cổng giảm tương ứng, giúp duy trì hiệu suất rất cao ngay cả ở tải \\(1\\%\\text{–}5\\%\\) và kéo dài đáng kể thời gian dùng pin ở chế độ chờ.\n\nHạn chế của điều khiển thay đổi tần số là phổ nhiễu trải rộng và dịch chuyển theo tải (có thể rơi xuống dải tần nghe được \\(20\\text{ Hz}\\text{–}20\\text{ kHz}\\) gây tiếng rít nhẹ từ cuộn cảm/tụ gốm), đồng thời độ gợn áp ở chế độ chờ thường lớn hơn. Vì thế giải pháp tốt nhất trong công nghiệp là bộ điều khiển lai: chạy PWM tần số cố định ở tải trung bình – nặng và tự động chuyển sang PFM/bỏ xung khi tải nhẹ."
+                  },
+                  {
+                      "id":  46,
+                      "s":  "1.6",
+                      "q":  "Muốn kiểm chứng một nguồn Buck hoạt động đúng, cần đối chiếu những dạng sóng và công suất nào?",
+                      "a":  "Để kiểm chứng đầy đủ một bộ nguồn Buck hoạt động đúng nguyên lý thiết kế và đánh giá chính xác hiệu suất trong phòng thí nghiệm, cần kết hợp đo đối chiếu đồng thời các dạng sóng thời gian trên máy hiện sóng và phép đo công suất chính xác tại cả hai cổng vào – ra.\n\nVề dạng sóng thời gian, có bốn tín hiệu cốt lõi cần quan sát và đối chiếu đồng bộ:\nThứ nhất là tín hiệu xung kích cổng khóa \\(v_{\\text{GS}}\\) (kiểm tra tần số \\(f_s\\), tỉ số đóng \\(D\\), biên độ kích và độ sạch của cạnh xung).\nThứ hai là điện áp nút chuyển mạch \\(u_X\\) trước cuộn cảm \\(L\\) (kiểm tra mức biên độ giữa \\(0\\) và \\(U\\), phát hiện xung quá áp/dao động ký sinh tại cạnh chuyển mạch, và nhận biết nhanh CCM hay DCM qua sự xuất hiện hay vắng mặt của mức điện áp thứ ba \\(U_o\\)).\nThứ ba là dòng điện qua cuộn cảm \\(i_L(t)\\) đo bằng đầu dò dòng (kiểm tra dạng sóng tam giác, đối chiếu độ dốc tăng \\(\\frac{U - U_o}{L}\\) và độ dốc giảm \\(-\\frac{U_o}{L}\\), đo trực tiếp \\(\\Delta i_L, I_{L,\\min}, I_{L,\\max}\\) để xác nhận CCM/DCM và tránh bão hòa lõi từ nếu thấy đầu đỉnh cong vểnh lên).\nThứ tư là điện áp đầu ra \\(u_o(t)\\) ở cả chế độ đo DC (kiểm tra trị trung bình \\(U_o\\)) và chế độ ghép AC băng thông phù hợp (đo chính xác độ gợn đỉnh – đỉnh \\(\\Delta U_o\\) và thành phần nhảy bậc do \\(\\text{ESR}\\)).\n\nVề đánh giá công suất và hiệu suất, ở trạng thái xác lập nhiệt (sau khi mạch chạy đủ lâu để nhiệt độ linh kiện ổn định), công suất thực tại từng cổng phải được xác định bằng trị trung bình tích điện áp và dòng điện tức thời trên cùng khoảng thời gian (hoặc tích \\(U_{\\text{tb}} I_{\\text{tb}}\\) nếu điện áp hai cổng đã được lọc phẳng tốt):\n\\[\nP_{\\text{vào}} = \\frac{1}{T}\\int_0^T u_{\\text{vào}}(t) i_{\\text{vào}}(t)\\,dt, \\qquad P_{\\text{ra}} = \\frac{1}{T}\\int_0^T u_o(t) i_o(t)\\,dt\n\\]\nTừ đó tính hiệu suất và tổng công suất tổn hao trong bộ biến đổi:\n\\[\n\\eta = \\frac{P_{\\text{ra}}}{P_{\\text{vào}}} \\times 100\\%, \\qquad \\Delta P = P_{\\text{vào}} - P_{\\text{ra}}\n\\]\n\nĐặc biệt lưu ý không bao giờ được đánh giá hiệu suất hay trạng thái mạch chỉ bằng cách so tỉ số điện áp \\(\\frac{U_o}{U}\\) với \\(D\\): một mạch có thể giữ đúng điện áp \\(U_o = 5\\text{ V}\\) nhờ vòng hồi tiếp nhưng vẫn đang bị tổn hao nhiệt rất nặng (do tăng \\(D\\) bù sụt áp hoặc dòng rò/bão hòa lõi khiến \\(I_{\\text{vào}}\\) tăng vọt). Chỉ khi đối chiếu đủ cả bốn dạng sóng và cặp công suất \\((P_{\\text{vào}}, P_{\\text{ra}})\\) mới kiểm chứng trọn vẹn chất lượng hoạt động của nguồn Buck."
+                  },
+                  {
+                      "id":  47,
+                      "s":  "1.7",
+                      "q":  "Phân tích các đường dòng của Boost trong CCM. Khoảng nào nguồn và cuộn cảm cùng cấp điện cho tải?",
+                      "a":  "Trong chế độ dòng liên tục (CCM), dòng điện qua cuộn cảm luôn dương (\\(i_L(t) \u003e 0\\)) suốt chu kỳ đóng cắt \\(T\\), và bộ nguồn tăng áp Boost làm việc luân phiên qua hai khoảng ứng với trạng thái đóng và ngắt của khóa bán dẫn \\(S\\).\n\nTrong khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), dòng điện từ nguồn khép vòng cục bộ theo đường \\(P \\rightarrow L \\rightarrow S \\rightarrow N\\). Nút chuyển mạch giữa cuộn cảm \\(L\\) và diode \\(D_0\\) bị kéo xuống gần cực âm \\(N\\), trong khi cathode của \\(D_0\\) nối với đầu ra ở điện thế \\(U_o \u003e 0\\), nên diode \\(D_0\\) bị phân cực ngược và khóa. Khi đó điện áp đặt lên cuộn cảm là \\(u_L = U \u003e 0\\), dòng \\(i_L\\) tăng tuyến tính với độ dốc \\(\\frac{U}{L}\\) và cuộn cảm tích trữ năng lượng từ trường; toàn bộ dòng điện tải trong khoảng này do tụ lọc đầu ra \\(C\\) phóng ra cung cấp.\n\nTrong khoảng khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), do tính quán tính từ trường, cuộn cảm \\(L\\) duy trì chiều dòng điện đang chạy và đảo cực tính điện áp, đẩy điện thế nút chuyển mạch vượt trên \\(U_o\\) làm diode \\(D_0\\) phân cực thuận và dẫn. Dòng điện đi từ nguồn qua cuộn cảm và diode sang đầu ra theo đường \\(P \\rightarrow L \\rightarrow D_0 \\rightarrow (\\text{tải} \\parallel C) \\rightarrow N\\).\n\nLúc này điện áp đặt trên cuộn cảm mang giá trị âm:\n\\[\nu_L = U - U_o \u003c 0\n\\]\nDòng điện \\(i_L\\) giảm tuyến tính với độ dốc \\(\\frac{U - U_o}{L}\\), năng lượng từ trường tích trữ trong cuộn cảm được giải phóng nối tiếp cùng nguồn \\(U\\) để cấp điện cho tải, đồng thời phần dòng vượt quá nhu cầu tải (\\(i_L - I_o\\)) sẽ nạp bù năng lượng cho tụ \\(C\\).\n\nNhư vậy, chính trong khoảng khóa \\(S\\) ngắt (khi diode \\(D_0\\) dẫn), nguồn \\(U\\) và cuộn cảm \\(L\\) mắc nối tiếp nhau cùng cung cấp năng lượng cho tải và tụ đầu ra; còn trong khoảng \\(S\\) đóng, tải hoàn toàn tách khỏi nguồn và chỉ do tụ \\(C\\) duy trì."
+                  },
+                  {
+                      "id":  48,
+                      "s":  "1.7",
+                      "q":  "Vì sao tăng D làm tăng điện áp Boost trong CCM dù thời gian cấp điện trực tiếp cho tải giảm?",
+                      "a":  "Trong chế độ xác lập dòng liên tục (CCM), dòng điện qua cuộn cảm \\(L\\) ở cuối mỗi chu kỳ đóng cắt phải trở về đúng giá trị đầu chu kỳ. Theo điều kiện cân bằng volt–giây trên cuộn cảm lý tưởng, giá trị trung bình của điện áp cuộn cảm trong một chu kỳ \\(T\\) phải bằng \\(0\\):\n\\[\nU \\cdot DT + (U - U_o)(1 - D)T = 0 \\implies U_o = \\frac{U}{1 - D}\n\\]\n\nVề bản chất vật lý, trong khoảng \\(DT\\) khi khóa \\(S\\) đóng, cuộn cảm chịu điện áp không đổi \\(u_L = U\\), nên lượng tăng dòng điện \\(\\Delta i_L = \\frac{U D T}{L}\\) tỉ lệ thuận với \\(D\\). Khi tăng \\(D\\), thời gian tích trữ năng lượng trong cuộn cảm dài hơn, đồng thời khoảng thời gian nhả năng lượng \\((1 - D)T\\) khi diode dẫn bị thu hẹp tương ứng.\n\nĐể dòng điện cuộn cảm kịp giảm trở về giá trị ban đầu trong khoảng thời gian \\((1 - D)T\\) ngắn hơn đó, tốc độ giảm dòng \\(\\left|\\frac{di_L}{dt}\\right| = \\frac{U_o - U}{L}\\) bắt buộc phải lớn hơn. Với nguồn \\(U\\) và điện cảm \\(L\\) không đổi, mạch phải tự nâng điện áp đầu ra \\(U_o\\) lên cao hơn để tạo ra điện áp ngược \\((U - U_o)\\) đủ lớn kéo dòng \\(i_L\\) xuống.\n\nXét theo cân bằng năng lượng, tuy khoảng thời gian truyền năng lượng sang tải bị thu ngắn lại, nhưng nhờ điện áp đầu ra \\(U_o\\) và dòng cuộn cảm trung bình \\(I_L = \\frac{I_o}{1 - D}\\) tăng cao hơn, tổng năng lượng mà cuộn cảm và nguồn giải phóng trong khoảng \\((1 - D)T\\) vẫn cân bằng đúng với phần năng lượng lớn hơn đã tích trữ trong khoảng \\(DT\\).\n\nVì vậy, điện áp đầu ra của bộ Boost tăng khi tăng \\(D\\) không phải do thời gian nối tải kéo dài, mà chính là hệ quả tất yếu của điều kiện cân bằng từ thông trên cuộn cảm trong trạng thái xác lập CCM."
+                  },
+                  {
+                      "id":  49,
+                      "s":  "1.7",
+                      "q":  "Có thể cho D tiến tới 1 để đạt điện áp tùy ý không? Nếu giữ S đóng liên tục, tải nhận năng lượng từ đâu?",
+                      "a":  "Trong mô hình lý tưởng của bộ Boost ở chế độ CCM, hệ số tăng áp được cho bởi \\(U_o = \\frac{U}{1 - D}\\), nên về mặt toán học khi \\(D \\to 1\\) thì \\(U_o \\to \\infty\\). Tuy nhiên, trong mạch thực tế tuyệt đối không thể cho \\(D\\) tiến sát \\(1\\) để đạt điện áp cao tùy ý, bởi các phần tử ký sinh sẽ kéo hệ số tăng áp sụp đổ hoàn toàn về \\(0\\).\n\nCụ thể, nếu xét chỉ riêng điện trở thuần dây quấn cuộn cảm \\(r_L\\) (chưa kể điện trở dẫn \\(R_{\\text{DS(on)}}\\) của khóa và sụt áp thuận \\(V_F\\) của diode) với tải thuần trở \\(R\\), cân bằng điện áp và dòng điện ở chế độ CCM cho hệ số truyền đạt thực tế:\n\\[\n\\frac{U_o}{U} = \\frac{1}{1 - D}\\cdot\\frac{1}{1 + \\frac{r_L}{(1 - D)^2 R}}\n\\]\nBiểu thức chỉ rõ rằng khi \\(D\\) còn nhỏ đến trung bình, số hạng \\(\\frac{r_L}{(1 - D)^2 R} \\ll 1\\) nên \\(U_o\\) tăng gần theo đường lý tưởng \\(\\frac{1}{1 - D}\\). Nhưng khi \\(D\\) tiến gần \\(1\\), mẫu số \\((1 - D)^2\\) giảm rất nhanh khiến tổn hao tỉ đối tăng vọt; đường đặc tính \\(\\frac{U_o}{U}\\) chỉ đạt một giá trị cực đại hữu hạn (thường ở vùng \\(D \\approx 0{,}8\\text{–}0{,}9\\) tùy tỉ số \\(\\frac{r_L}{R}\\)) rồi đột ngột lao dốc về \\(0\\) tại \\(D = 1\\).\n\nVề bản chất vật lý, khi \\(D\\) quá lớn, dòng cuộn cảm \\(I_L = \\frac{I_o}{1 - D}\\) tăng rất mạnh khiến tổn hao dẫn \\(I_{L,\\text{rms}}^2(r_L + D R_{\\text{DS(on)}})\\) tăng theo bình phương dòng điện, phần lớn năng lượng nguồn bị đốt thành nhiệt và lõi từ dễ bị bão hòa, trong khi thời gian xả năng lượng \\((1 - D)T\\) sang tải bị thu hẹp quá mức.\n\nĐặc biệt, nếu giữ khóa \\(S\\) đóng liên tục (\\(D = 1\\)), nút chuyển mạch bị kéo cứng xuống cực âm \\(N\\), dòng nguồn chạy thẳng ngắn mạch qua \\(L\\) và \\(S\\) (chỉ bị giới hạn bởi \\(r_L + R_{\\text{DS(on)}}\\)), còn diode \\(D_0\\) bị phân cực ngược liên tục nên hoàn toàn không có đường truyền năng lượng nào từ nguồn sang ngõ ra. Lúc này toàn bộ dòng tải chỉ còn do tụ đầu ra \\(C\\) tự xả năng lượng dự trữ cấp tạm, nên điện áp \\(U_o\\) nhanh chóng sụt giảm về \\(0\\).\n\nVì vậy, trong thiết kế thực tế tỉ số đóng của bộ Boost luôn bị giới hạn (thường \\(D \\le 0{,}75\\text{–}0{,}85\\), tương ứng hệ số tăng áp thực tế khoảng \\(4\\text{–}5\\) lần); nếu cần nâng áp cao hơn nữa phải chuyển sang các cấu trúc có biến áp như Flyback, Forward hoặc Boost nhiều tầng/cầu."
+                  },
+                  {
+                      "id":  50,
+                      "s":  "1.7",
+                      "q":  "So sánh dòng nguồn và dòng diode của Boost với Buck. Vì sao tăng áp lại làm dòng đầu vào lớn?",
+                      "a":  "Trong mạch Boost, cuộn cảm \\(L\\) mắc nối tiếp ngay tại ngõ vào nên dòng điện lấy từ nguồn chính là dòng cuộn cảm liên tục \\(i_L\\), có dạng sóng tam giác với độ gợn tương đối nhỏ ở chế độ CCM. Trong khi đó, diode \\(D_0\\) chỉ dẫn trong khoảng khóa ngắt \\((1 - D)T\\), nên dòng qua diode là dòng xung gián đoạn (hình thang) đi thẳng sang cụm tụ lọc và tải đầu ra.\n\nNgược lại, ở mạch Buck, khóa bán dẫn \\(S\\) đặt ngay sau nguồn nên dòng lấy từ nguồn bị băm thành xung gián đoạn trong khoảng \\(DT\\), còn cuộn cảm \\(L\\) nằm ở phía đầu ra giúp làm phẳng dòng tải. Diode tự do \\(D_0\\) ở Buck cũng dẫn dòng xung trong khoảng \\((1 - D)T\\), nhưng dòng diode ghép nối tiếp luân phiên với dòng khóa \\(S\\) để duy trì dòng cuộn cảm liên tục đi vào tải.\n\nXét giá trị trung bình ở chế độ CCM lý tưởng của bộ Boost, tải chỉ nhận dòng cuộn cảm qua diode trong phần chu kỳ \\((1 - D)T\\), đồng thời theo định luật bảo toàn công suất \\(U I_{\\text{vào}} = U_o I_o\\):\n\\[\nI_o = I_D = (1 - D)I_L \\implies I_{\\text{vào}} = I_L = \\frac{I_o}{1 - D} = \\frac{U_o}{U} I_o\n\\]\n\nQuan hệ trên lý giải trực tiếp vì sao tăng áp luôn làm dòng đầu vào lớn: với cùng một công suất tiêu thụ ở tải \\(P_o = U_o I_o\\), vì điện áp đầu vào \\(U\\) thấp hơn điện áp đầu ra \\(U_o\\), phía điện áp thấp bắt buộc phải mang dòng điện lớn hơn theo đúng tỉ số tăng áp \\(\\frac{U_o}{U}\\). Khi tính thêm hiệu suất thực tế \\(\\eta \u003c 1\\), dòng đầu vào trung bình còn lớn hơn nữa, bằng \\(I_{\\text{vào}} = \\frac{U_o}{\\eta U} I_o\\).\n\nVì vậy, khi thiết kế mạch Boost có tỉ số tăng áp cao, cuộn cảm \\(L\\) và khóa \\(S\\) phải được chọn định mức theo dòng đầu vào \\(I_L\\) (và dòng đỉnh, dòng hiệu dụng của nó) lớn hơn nhiều so với dòng tải \\(I_o\\), tuyệt đối không thể ước lượng theo dòng ngõ ra như ở mạch Buck."
+                  },
+                  {
+                      "id":  51,
+                      "s":  "1.7",
+                      "q":  "Xác định điện áp khóa của S và điện áp ngược của diode Boost. Vì sao điện áp ngược diode không bằng U[o] − U?",
+                      "a":  "Trong mô hình lý tưởng của bộ Boost ở chế độ CCM, quá trình đóng ngắt luân phiên của khóa \\(S\\) và diode \\(D_0\\) kẹp điện thế nút chuyển mạch \\(X\\) (điểm nối chung giữa cuộn cảm \\(L\\), cực trên khóa \\(S\\) và anode của diode \\(D_0\\)) giữa hai mức xác định là \\(0\\) và \\(U_o\\) so với cực âm \\(N\\).\n\nKhi khóa \\(S\\) ngắt và diode \\(D_0\\) dẫn, nút \\(X\\) được nối thông sang đầu ra nên có điện thế bằng \\(U_o\\) so với \\(N\\). Do cực còn lại của khóa \\(S\\) nối trực tiếp với \\(N\\), điện áp chặn cực đại đặt lên khóa \\(S\\) là:\n\\[\nU_{S,\\max} = U_o\n\\]\n\nKhi khóa \\(S\\) đóng, nút \\(X\\) — cũng chính là anode của diode \\(D_0\\) — bị kéo xuống gần \\(0\\text{ V}\\) so với \\(N\\), trong khi cathode của \\(D_0\\) vẫn gắn với tụ đầu ra ở điện thế \\(U_o\\). Vì vậy điện áp phân cực ngược mà diode phải chặn có độ lớn là:\n\\[\nU_{D,\\text{ngược}} = V_K - V_A = U_o - 0 = U_o\n\\]\n\nNhận định sai lầm rằng diode chỉ chịu \\(U_o - U\\) bắt nguồn từ việc coi nhầm anode diode nối trực tiếp vào cực dương nguồn \\(U\\). Thực tế nguồn \\(U\\) nằm phía trước cuộn cảm \\(L\\); khi \\(S\\) đóng, toàn bộ điện áp nguồn \\(U\\) rơi trên cuộn cảm \\(L\\) để tích trữ năng lượng (\\(u_L = U\\)), còn anode diode bị khóa \\(S\\) kéo hẳn về \\(N\\), nên hiệu điện thế giữa hai cổng \\((U_o - U)\\) không phải là điện áp ngược đặt trên diode.\n\nTrong thiết kế thực tế, cả khóa \\(S\\) lẫn diode \\(D_0\\) đều phải chọn mức điện áp định mức lớn hơn \\(U_o\\) với hệ số dự phòng an toàn (thường \\(1{,}3\\text{–}1{,}5\\) lần) để chịu được xung quá áp chuyển mạch do điện cảm ký sinh trên mạch vòng tạo ra."
+                  },
+                  {
+                      "id":  52,
+                      "s":  "1.7",
+                      "q":  "Vì sao tụ đầu ra Boost thường phải chịu dòng xung lớn? Giải thích cách ước lượng gợn áp.",
+                      "a":  "Khác với mạch Buck có cuộn cảm nối thẳng với tải giúp làm phẳng dòng đầu ra, ở mạch Boost năng lượng chỉ được đưa sang đầu ra qua diode \\(D_0\\) dưới dạng các xung dòng gián đoạn. Tụ lọc đầu ra \\(C\\) vì vậy phải gánh toàn bộ phần chênh lệch giữa dòng diode dạng xung và dòng tải trung bình \\(I_o\\).\n\nCụ thể, trong khoảng khóa \\(S\\) đóng (\\(DT\\)), diode khóa nên dòng từ cuộn cảm không đi ra tải; tụ \\(C\\) phải phóng toàn bộ dòng tải với \\(i_C = -I_o\\). Ngay khi khóa \\(S\\) ngắt, diode đột ngột dẫn dòng cuộn cảm \\(i_L\\) lớn hơn \\(I_o\\), làm dòng tụ nhảy bậc sang dương với \\(i_C = i_L - I_o\\) để nạp bù lại phần điện tích vừa mất. Biên độ nhảy bậc lớn tại mỗi lần chuyển mạch tạo ra dòng gợn hiệu dụng \\(I_{C,\\text{rms}}\\) rất cao qua tụ (xấp xỉ \\(I_o\\sqrt{\\frac{D}{1 - D}}\\) khi bỏ qua gợn dòng cuộn cảm).\n\nĐể ước lượng độ gợn điện áp đỉnh – đỉnh do điện dung \\(C\\) (trong trường hợp lý tưởng bỏ qua điện trở nối tiếp tương đương \\(\\text{ESR}\\)), ta xét lượng điện tích mà tụ phóng ra trong suốt khoảng \\(S\\) đóng (\\(DT\\)):\n\\[\n\\Delta Q = I_o \\cdot DT = \\frac{I_o D}{f_s} \\implies \\Delta U_{o,C} \\approx \\frac{\\Delta Q}{C} = \\frac{I_o D}{C f_s} = \\frac{U_o D}{R C f_s}\n\\]\n\nTrong thực tế, do dòng tụ nhảy bậc đột ngột một lượng lớn cỡ \\(I_{L,\\max}\\) tại thời điểm khóa \\(S\\) ngắt và \\(I_{L,\\min}\\) tại thời điểm khóa \\(S\\) đóng, thành phần sụt áp trên điện trở nội \\(\\text{ESR}\\) của tụ (\\(\\Delta U_{\\text{ESR}} \\approx I_{L,\\max} \\cdot \\text{ESR}\\)) thường đóng góp rất lớn — thậm chí chi phối hoàn toàn — độ gợn áp tổng. Đồng thời, dòng hiệu dụng lớn đi qua \\(\\text{ESR}\\) gây tổn hao nhiệt \\(I_{C,\\text{rms}}^2 \\cdot \\text{ESR}\\) làm nóng mạnh bên trong tụ.\n\nVì thế, khi chọn tụ đầu ra cho mạch Boost không thể chỉ dựa vào điện dung \\(C\\) theo công thức lý thuyết, mà còn phải ưu tiên loại tụ có \\(\\text{ESR}\\) rất thấp và định mức dòng gợn hiệu dụng cho phép đủ lớn (thường ghép song song nhiều tụ) để bảo đảm chất lượng điện áp và tuổi thọ linh kiện."
+                  },
+                  {
+                      "id":  53,
+                      "s":  "1.7",
+                      "q":  "Xác định biên CCM/DCM của Boost. Vì sao không đặt trực tiếp I[o] = Δi[L]/2 như ở Buck?",
+                      "a":  "Biên giữa chế độ dòng liên tục (CCM) và gián đoạn (DCM) xảy ra khi dòng điện qua cuộn cảm \\(L\\) giảm vừa chạm \\(0\\) đúng cuối chu kỳ đóng cắt \\(T\\). Tại trạng thái tới hạn này, dạng sóng dòng cuộn cảm có dạng tam giác với đáy bằng \\(0\\) và biên độ đỉnh bằng độ gợn dòng đỉnh – đỉnh \\(\\Delta i_L\\).\n\nGiá trị trung bình của dòng cuộn cảm tại biên bằng một nửa biên độ tam giác, trong đó \\(\\Delta i_L\\) xác định từ khoảng khóa \\(S\\) đóng chịu điện áp \\(U\\):\n\\[\nI_{L,\\text{gh}} = \\frac{\\Delta i_L}{2} = \\frac{U D}{2 L f_s}\n\\]\n\nTuy nhiên, ở mạch Boost, cuộn cảm \\(L\\) nằm phía đầu vào nên tải không nhận dòng cuộn cảm suốt cả chu kỳ mà chỉ nhận qua diode trong khoảng \\((1 - D)T\\), tức là \\(I_o = (1 - D)I_L\\). Thay vào biểu thức dòng cuộn cảm tới hạn, ta thu được dòng tải tới hạn của Boost:\n\\[\nI_{o,\\text{gh}} = (1 - D)\\frac{\\Delta i_L}{2} = \\frac{U D(1 - D)}{2 L f_s} = \\frac{U_o D(1 - D)^2}{2 L f_s}\n\\]\n\nKhông thể đặt trực tiếp \\(I_{o,\\text{gh}} = \\frac{\\Delta i_L}{2}\\) như ở mạch Buck vì trong Buck cuộn cảm mắc nối tiếp ngay trước tải nên dòng tải trung bình luôn bằng dòng cuộn cảm trung bình (\\(I_o = I_L\\)). Dùng công thức của Buck cho Boost sẽ đánh đồng dòng nguồn với dòng tải, dẫn tới xác định sai dòng tải tới hạn cao hơn thực tế \\(\\frac{1}{1 - D}\\) lần.\n\nTừ biểu thức biên của Boost, dễ thấy hai mốc cực đại cần nhớ trong thiết kế: nếu giữ cố định điện áp vào \\(U\\) (cùng \\(L, f_s\\)), \\(I_{o,\\text{gh}}\\) đạt cực đại tại \\(D = 0{,}5\\); còn nếu giữ cố định điện áp ra \\(U_o\\) (ứng với bài toán ổn áp ra khi \\(U\\) thay đổi), hàm \\(D(1 - D)^2\\) đạt cực đại tại \\(D = \\frac{1}{3}\\) (tương đương điện cảm tối thiểu \\(L_{\\text{gh}} = \\frac{D(1 - D)^2 R}{2 f_s}\\)). Đây là cơ sở chọn \\(L\\) để duy trì CCM trên toàn dải tải thiết kế."
+                  },
+                  {
+                      "id":  54,
+                      "s":  "1.7",
+                      "q":  "Khi Boost vào DCM, điện áp nút chuyển mạch trong khoảng dòng bằng 0 là bao nhiêu? Tại sao hệ số tăng áp phụ thuộc tải?",
+                      "a":  "Khi tải giảm xuống dưới mức tới hạn (\\(I_o \u003c I_{o,\\text{gh}}\\)), dòng điện qua cuộn cảm \\(i_L\\) giảm về \\(0\\) trước khi chu kỳ đóng cắt \\(T\\) kết thúc, đưa mạch Boost sang chế độ dòng gián đoạn (DCM). Mỗi chu kỳ lúc này chia thành ba khoảng: khóa \\(S\\) dẫn trong \\(DT\\), diode \\(D_0\\) dẫn trong \\(\\delta T\\) (với \\(D + \\delta \u003c 1\\)), và khoảng thứ ba có độ dài \\((1 - D - \\delta)T\\) mà cả hai van đều khóa.\n\nTrong khoảng thứ ba khi dòng cuộn cảm giữ bằng \\(0\\) (\\(i_L = 0\\) và \\(\\frac{di_L}{dt} = 0\\)), điện áp trên cuộn cảm lý tưởng bằng \\(u_L = 0\\). Do một đầu cuộn cảm nối với nguồn \\(U\\), đầu còn lại — chính là nút chuyển mạch \\(X\\) — không còn bị diode kẹp ở \\(U_o\\) nữa mà trở về đúng bằng điện áp nguồn \\(U\\) so với cực âm \\(N\\), trong khi tụ \\(C\\) tự cấp điện cho tải.\n\nÁp dụng cân bằng volt–giây cho cuộn cảm trên hai khoảng thực sự có điện áp khác \\(0\\) là \\(DT\\) và \\(\\delta T\\), ta thu được hệ số tăng áp ở chế độ DCM:\n\\[\nU \\cdot DT + (U - U_o)\\delta T = 0 \\implies \\frac{U_o}{U} = 1 + \\frac{D}{\\delta}\n\\]\n\nBiểu thức trên cho thấy hệ số tăng áp trong DCM phụ thuộc trực tiếp vào tỉ phần thời gian diode dẫn \\(\\delta\\) chứ không chỉ phụ thuộc vào \\(D\\). Năng lượng cuộn cảm tích được mỗi chu kỳ phụ thuộc vào \\(U, D, L, f_s\\), còn điện lượng cần cấp ra phụ thuộc vào dòng tải \\(I_o\\). Khi tải nhẹ đi (giảm \\(I_o\\) hay tăng \\(R\\)), năng lượng tích trong \\(L\\) đổ sang tụ làm điện áp đầu ra \\(U_o\\) dâng cao hơn, khiến độ dốc giảm dòng \\(\\frac{U_o - U}{L}\\) lớn hơn và khoảng \\(\\delta\\) bị thu hẹp lại (theo dạng đóng \\(\\frac{U_o}{U} = \\frac{1 + \\sqrt{1 + 4D^2/K}}{2}\\) với \\(K = \\frac{2L f_s}{R}\\)).\n\nVì vậy, trong DCM hệ số tăng áp phụ thuộc mạnh vào tải và có thể tăng rất cao khi gần không tải; trong thiết kế thực tế bắt buộc phải có vòng hồi tiếp điều chỉnh giảm \\(D\\) kịp thời cùng mạch bảo vệ quá áp đầu ra (OVP) khi tải bị cắt đột ngột."
+                  },
+                  {
+                      "id":  55,
+                      "s":  "1.7",
+                      "q":  "Trong hệ điện mặt trời có thanh cái 400 V, vì sao có thể dùng Boost cho dàn pin làm việc quanh 340 V? Chọn CCM hay DCM?",
+                      "a":  "Trong hệ thống điện mặt trời có thanh cái một chiều ổn định ở \\(400\\text{ V}\\), điện áp làm việc của dàn pin quang điện (khoảng \\(340\\text{ V}\\)) luôn thấp hơn điện áp thanh cái. Bộ biến đổi Boost hoàn toàn phù hợp để ghép nối hai mức điện áp này nhờ khả năng nâng áp liên tục theo quan hệ lý tưởng:\n\\[\nU_o = \\frac{U}{1 - D} \\implies D \\approx 1 - \\frac{340}{400} = 0{,}15\n\\]\n\nNgoài nhiệm vụ nâng áp, tầng Boost còn trực tiếp thực hiện thuật toán bám điểm công suất cực đại (MPPT) cho dàn pin. Khi tầng nghịch lưu giữ ổn định điện áp thanh cái tại \\(400\\text{ V}\\), việc điều chỉnh tỉ số đóng \\(D\\) sẽ điều khiển trực tiếp điện áp đầu cực \\(U = (1 - D)U_o\\) và dòng điện rút ra từ dàn pin, giúp dàn pin luôn làm việc tại điểm công suất tối ưu dù bức xạ mặt trời và nhiệt độ thay đổi liên tục.\n\nVề chế độ dẫn, ở dải công suất trung bình và công suất lớn nên thiết kế mạch làm việc trong chế độ dòng liên tục (CCM). Do cuộn cảm nằm ngay phía dàn pin, CCM giữ cho dòng đầu vào liên tục với độ gợn \\(\\Delta i_L\\) nhỏ, giúp điểm làm việc trên đường đặc tính \\(I\\text{–}V\\) của dàn pin dao động rất ít quanh đỉnh công suất MPPT, đồng thời giảm dòng đỉnh và tổn hao dẫn trên khóa bán dẫn, diode và cuộn cảm.\n\nTuy nhiên, khi bức xạ mặt trời yếu (lúc sáng sớm, chiều muộn hoặc nhiều mây), dòng điện từ dàn pin giảm mạnh xuống dưới mức tới hạn, mạch Boost dùng diode thường sẽ tự động chuyển sang chế độ dòng gián đoạn (DCM). Ở mức công suất nhỏ này, dòng đỉnh thấp nên không gây quá tải linh kiện và còn giảm tổn hao phục hồi ngược của diode khi dòng tự về \\(0\\).\n\nTóm lại, cần chọn cuộn cảm \\(L\\) để bộ Boost vận hành ở CCM trong phần lớn dải công suất phát chính nhằm tối ưu hiệu suất và độ ổn định MPPT, đồng thời bộ điều khiển phải xử lý mượt quá trình chuyển sang DCM khi bức xạ thấp."
+                  },
+                  {
+                      "id":  56,
+                      "s":  "1.7",
+                      "q":  "Khi tăng D để nâng điện áp, vì sao điện áp Boost có thể sụt trước khi tăng?",
+                      "a":  "Khi bộ Boost đang hoạt động ổn định trong chế độ dòng liên tục (CCM) và ta đột ngột tăng tỉ số đóng \\(D\\) để nâng điện áp đầu ra \\(U_o\\), điện áp đầu ra không tăng ngay mà có thể bị sụt giảm tạm thời trước khi hồi phục và đạt giá trị xác lập cao hơn.\n\nNguyên nhân vật lý trực tiếp bắt nguồn từ quán tính dòng điện của cuộn cảm \\(L\\). Ngay tại thời điểm tăng \\(D\\), dòng điện trung bình qua cuộn cảm \\(I_L\\) không thể tăng tức thời do tốc độ biến thiên dòng bị giới hạn bởi điện cảm \\(L\\). Trong khi đó, khoảng thời gian khóa \\(S\\) ngắt là \\((1 - D)T\\) lại bị rút ngắn ngay lập tức ở chu kỳ đóng cắt kế tiếp.\n\nVì năng lượng chỉ được truyền từ cuộn cảm sang đầu ra trong khoảng diode dẫn \\((1 - D)T\\), dòng điện trung bình đưa tới nút đầu ra trong vài chu kỳ đầu tiên giảm đột ngột theo quan hệ:\n\\[\nI_D = (1 - D)I_L\n\\]\nKhi lượng điện tích cấp sang đầu ra tạm thời nhỏ hơn nhu cầu của tải, tụ lọc \\(C\\) buộc phải phóng bù phần thiếu hụt, làm điện áp đầu ra \\(U_o\\) sụt xuống trước.\n\nChỉ sau một số chu kỳ, khi khoảng tích năng lượng \\(DT\\) dài hơn đã kịp đẩy dòng cuộn cảm \\(I_L\\) tăng lên đủ lớn, dòng trung bình qua diode \\((1 - D)I_L\\) mới vượt trở lại dòng tải để nạp nâng điện áp tụ \\(C\\) lên mức mới cao hơn. Trong lý thuyết điều khiển tự động, phản ứng ngược chiều ban đầu này tương ứng với một điểm không nằm bên phải mặt phẳng phức (RHP zero) của hàm truyền từ \\(D\\) đến \\(U_o\\) tại tần số góc \\(\\omega_z = \\frac{(1 - D)^2 R}{L}\\).\n\nChính đặc tính đáp ứng ngược pha này giới hạn tốc độ điều khiển của bộ Boost trong CCM; khi thiết kế mạch hồi tiếp cần giới hạn băng thông vòng điện áp đủ thấp dưới tần số điểm không bên phải (thường \\(f_c \\le \\frac{f_z}{4}\\text{–}\\frac{f_z}{5}\\)) để bảo đảm hệ thống ổn định."
+                  },
+                  {
+                      "id":  57,
+                      "s":  "1.7",
+                      "q":  "Tắt xung S có cô lập được tải của Boost khi có sự cố ngắn mạch đầu ra không?",
+                      "a":  "Việc tắt hoàn toàn xung điều khiển khóa \\(S\\) (đưa \\(D = 0\\)) không thể cô lập tải của bộ Boost khi xảy ra sự cố ngắn mạch ở đầu ra. Đây là hạn chế cố hữu về an toàn xuất phát từ cấu trúc đường truyền công suất trực tiếp của mạch.\n\nNgay cả khi khóa \\(S\\) ngắt hoàn toàn, giữa nguồn đầu vào và tải vẫn luôn tồn tại đường dẫn điện trực tiếp qua cuộn cảm và diode theo vòng:\n\\[\nP \\rightarrow L \\rightarrow D_0 \\rightarrow \\text{tải (ngắn mạch)} \\rightarrow N\n\\]\n\nKhi đầu ra bị ngắn mạch (\\(U_o \\approx 0\\)), diode \\(D_0\\) bị phân cực thuận trực tiếp bởi nguồn \\(U\\). Gần như toàn bộ điện áp nguồn đặt lên cuộn cảm \\(L\\) và các điện trở ký sinh rất nhỏ trên mạch, khiến dòng sự cố tăng nhanh theo tốc độ \\(\\frac{di}{dt} \\approx \\frac{U}{L}\\) và chỉ bị giới hạn bởi nội trở nguồn, điện trở dây quấn và điện trở thuận của diode.\n\nDòng ngắn mạch lớn kéo dài sẽ nhanh chóng gây bão hòa lõi từ cuộn cảm, phá hỏng nhiệt diode \\(D_0\\) hoặc gây cháy đường cấp, dù bộ điều khiển đã khóa hoàn toàn tín hiệu PWM của khóa \\(S\\).\n\nVì vậy, trong các bộ nguồn Boost thực tế bắt buộc phải bố trí phần tử cắt bảo vệ độc lập trên đường nguồn (như cầu chì, aptomat một chiều, rơle hoặc khóa bán dẫn cắt nối tiếp đầu vào), hoặc chuyển sang các cấu trúc có cách ly (như Flyback) hoặc có tụ nối tiếp (như SEPIC) khi yêu cầu cô lập ngắn mạch triệt để."
+                  },
+                  {
+                      "id":  58,
+                      "s":  "1.8",
+                      "q":  "Phân tích hai khoảng của Buck–Boost đảo cực. Vì sao đầu ra mang điện thế âm so với điểm chung N?",
+                      "a":  "Bộ nguồn đóng ngắt Buck–Boost đảo cực gồm khóa bán dẫn \\(S\\) nối từ cực dương \\(P\\) đến nút chuyển mạch \\(X\\), cuộn cảm \\(L\\) nối từ nút \\(X\\) xuống dây chung \\(N\\), và diode \\(D_0\\) mắc ngược chiều (cathode nối nút \\(X\\), anode nối cực ngõ ra \\(B\\) của cụm \\(C \\parallel R\\)). Trong chế độ dòng liên tục (CCM), năng lượng không đi trực tiếp từ nguồn ra tải mà được truyền gián tiếp qua cuộn cảm \\(L\\) trong hai khoảng tách biệt.\n\nTrong khoảng khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), nút \\(X\\) được nối lên cực dương \\(P\\) nên có điện thế \\(+U\\). Dòng điện khép vòng hoàn toàn ở phía nguồn theo đường \\(P \\rightarrow S \\rightarrow X \\rightarrow L \\rightarrow N\\) (chảy từ trên xuống dưới qua \\(L\\)). Lúc này cathode của \\(D_0\\) ở điện thế \\(+U\\) còn anode (cực \\(B\\)) mang điện thế âm, nên diode \\(D_0\\) bị phân cực ngược và khóa chắc chắn. Điện áp cuộn cảm là \\(u_L = U \u003e 0\\), dòng \\(i_L\\) tăng tuyến tính để tích trữ năng lượng từ trường vào \\(L\\); phía đầu ra hoàn toàn tách khỏi nguồn và do tụ \\(C\\) tự phóng điện duy trì tải.\n\nTrong khoảng khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), nguồn \\(U\\) bị ngắt khỏi mạch. Do quán tính từ trường, cuộn cảm \\(L\\) bắt buộc phải duy trì chiều dòng \\(i_L\\) đi từ nút \\(X\\) xuống \\(N\\). Để khép kín vòng dòng điện này, cuộn cảm đảo cực tính điện áp, kéo điện thế nút \\(X\\) tụt xuống sâu hơn điện thế cực \\(B\\) khiến diode \\(D_0\\) tự động phân cực thuận và dẫn.\n\nDòng điện giải phóng năng lượng từ trường từ cuộn cảm \\(L\\) khép vòng kín hoàn toàn ở phía tải theo đường:\n\\[\nX \\rightarrow L \\rightarrow N \\rightarrow (\\text{tải } R \\parallel C) \\rightarrow B \\rightarrow D_0 \\rightarrow X\n\\]\n\nQuan sát chiều dòng đi qua cụm tải \\(R \\parallel C\\) ở vòng trên thấy ngay nguyên nhân đầu ra bị đảo cực tính: dòng điện đi ra từ đầu dưới của cuộn cảm (dây chung \\(N\\)), chảy vào cực nối với \\(N\\) của tải rồi thoát ra cực \\(B\\) để về diode \\(D_0\\). Như vậy, dòng qua điện trở tải luôn hướng từ \\(N\\) sang \\(B\\), buộc dây chung \\(N\\) có điện thế cao hơn (là cực dương của tải) còn cực ra \\(B\\) có điện thế thấp hơn (là cực âm của tải). Do đó, khi lấy dây chung \\(N\\) làm điểm mốc \\(0\\text{ V}\\), điện áp đầu ra luôn mang dấu âm:\n\\[\nU_o = V_B - V_N \u003c 0\n\\]"
+                  },
+                  {
+                      "id":  59,
+                      "s":  "1.8",
+                      "q":  "Chứng minh mạch có thể tăng hoặc giảm độ lớn điện áp. Tại D = 0,5, hai cực dương nguồn và tải có trùng nhau không?",
+                      "a":  "Khả năng vừa tăng áp vừa giảm độ lớn điện áp của bộ nguồn Buck–Boost đảo cực ở chế độ CCM được chứng minh trực tiếp từ nguyên lý cân bằng volt–giây trên cuộn cảm lý tưởng \\(L\\).\n\nLấy dây chung \\(N\\) làm điểm mốc điện thế, điện áp đầu ra có giá trị đại số \\(U_o = V_B - V_N \u003c 0\\) (tức \\(U_o = -|U_o|\\)). Xét điện áp đặt lên cuộn cảm \\(u_L = V_X - V_N\\) trong một chu kỳ \\(T\\):\nKhi khóa \\(S\\) đóng (\\(0 \u003c t \\le DT\\)), nút \\(X\\) nối lên \\(P\\) nên \\(u_L = +U\\).\nKhi khóa \\(S\\) ngắt (\\(DT \u003c t \\le T\\)), diode \\(D_0\\) dẫn kẹp nút \\(X\\) bằng cực \\(B\\) nên \\(u_L = V_B - V_N = U_o = -|U_o|\\).\n\nÁp dụng điều kiện cân bằng volt–giây \\(\\langle u_L \\rangle = 0\\) trong trạng thái xác lập tuần hoàn:\n\\[\nU \\cdot DT + U_o(1 - D)T = 0 \\implies \\frac{U_o}{U} = -\\frac{D}{1 - D} \\iff \\frac{|U_o|}{U} = \\frac{D}{1 - D}\n\\]\n\nKhảo sát độ lớn hàm tỉ số biến đổi \\(M(D) = \\frac{D}{1 - D}\\) theo \\(D \\in (0, 1)\\) cho thấy rõ cả hai chế độ biến đổi điện áp:\nKhi \\(0 \u003c D \u003c 0{,}5\\), ta có \\(\\frac{D}{1 - D} \u003c 1 \\implies |U_o| \u003c U\\) (mạch làm việc ở chế độ giảm áp).\nKhi \\(D = 0{,}5\\), ta có \\(\\frac{D}{1 - D} = 1 \\implies |U_o| = U\\).\nKhi \\(0{,}5 \u003c D \u003c 1\\), ta có \\(\\frac{D}{1 - D} \u003e 1 \\implies |U_o| \u003e U\\) (mạch làm việc ở chế độ tăng áp).\n\nTại mốc \\(D = 0{,}5\\), tuy độ lớn điện áp đầu ra bằng đúng điện áp nguồn (\\(|U_o| = U\\)), hai cực dương của nguồn và của tải hoàn toàn không trùng nhau! Cụ thể, nguồn vào có cực dương là thanh cái \\(P\\) và cực âm là dây chung \\(N\\); trong khi ở đầu ra, điện áp là \\(U_o = V_B - V_N = -U\\), tức dây chung \\(N\\) (cực âm nguồn) mới là cực dương của tải, còn cực ra \\(B\\) mang điện thế \\(-U\\) so với \\(N\\). Nếu sơ suất nối chung hai cực dương hoặc hiểu nhầm đầu ra cùng cực tính với nguồn sẽ gây ngắn mạch trực tiếp nguồn điện."
+                  },
+                  {
+                      "id":  60,
+                      "s":  "1.8",
+                      "q":  "So sánh quá trình truyền năng lượng và dòng tụ của Buck–Boost với Boost.",
+                      "a":  "Bộ nguồn Buck–Boost đảo cực và bộ nguồn Boost có nhiều điểm tương đồng rõ rệt ở phía tụ đầu ra, nhưng khác biệt căn bản về cơ chế truyền năng lượng từ nguồn và dạng sóng dòng đầu vào.\n\nĐiểm giống nhau cốt lõi nằm ở trạng thái hoạt động của tụ lọc đầu ra \\(C\\) và đường dòng phía tải. Ở cả hai mạch, trong suốt khoảng khóa \\(S\\) đóng (\\(DT\\)), diode \\(D_0\\) đều khóa nên đầu ra bị tách hoàn toàn khỏi phần còn lại của mạch; tụ \\(C\\) một mình phóng dòng cấp cho tải và mất một lượng điện tích xấp xỉ \\(\\Delta Q = |I_o| DT\\). Khi khóa \\(S\\) ngắt (\\((1 - D)T\\)), diode \\(D_0\\) đột ngột mở dẫn dòng cuộn cảm \\(i_L\\) lớn hơn \\(|I_o|\\) để đồng thời cấp tải và nạp bù tụ. Do đó cả hai cấu trúc đều có dòng diode gián đoạn, dòng tụ nhảy bậc rất lớn (gợn áp tụ lý tưởng đều bằng \\(\\Delta U_{o,C} \\approx \\frac{|I_o| D}{C f_s}\\)), yêu cầu tụ \\(\\text{ESR}\\) thấp và đều sở hữu điểm không nửa mặt phẳng phải (RHP zero) gây khó cho vòng điều khiển.\n\nĐiểm khác biệt căn bản nhất nằm ở cách nguồn \\(U\\) tham gia truyền năng lượng sang tải trong khoảng khóa \\(S\\) ngắt (\\((1 - D)T\\)). Ở bộ Boost, nguồn \\(U\\) mắc nối tiếp với cuộn cảm \\(L\\) nên trong khoảng \\(S\\) ngắt, cả nguồn \\(U\\) lẫn cuộn cảm \\(L\\) cùng hợp sức truyền năng lượng ra tải; toàn bộ năng lượng tải nhận được gồm hai phần: một phần đi thẳng từ nguồn và một phần qua tích – xả từ trường trong \\(L\\). Vì cuộn cảm nối trực tiếp với nguồn, dòng lấy từ nguồn của Boost là dòng liên tục \\(i_L\\).\n\nNgược lại, ở bộ Buck–Boost đảo cực, khóa \\(S\\) nằm ngay tại cửa vào nguồn, nên khi \\(S\\) ngắt nguồn \\(U\\) bị cắt hoàn toàn khỏi mạch. \\(100\\%\\) năng lượng cung cấp cho tải bắt buộc phải đi qua hai bước gián tiếp: tích trọn vào cuộn cảm \\(L\\) khi \\(S\\) đóng, rồi chỉ một mình cuộn cảm \\(L\\) xả năng lượng ra tải khi \\(S\\) ngắt.\n\nHệ quả trực tiếp là dòng lấy từ nguồn của Buck–Boost bị băm thành xung gián đoạn ở khoảng \\(DT\\) (đòi hỏi lọc đầu vào nặng hơn nhiều so với Boost), đồng thời cuộn cảm \\(L\\) trong Buck–Boost phải lưu trữ lượng năng lượng lớn hơn và gánh dòng trung bình lớn hơn (\\(I_L = I_{\\text{vào}} + |I_o|\\)) so với Boost ở cùng công suất."
+                  },
+                  {
+                      "id":  61,
+                      "s":  "1.8",
+                      "q":  "Vì sao dòng qua L và điện áp đặt lên linh kiện có thể lớn dù tải chỉ cần điện áp thấp?",
+                      "a":  "Trong bộ nguồn Buck–Boost đảo cực, hai nhược điểm kỹ thuật lớn nhất mà người thiết kế phải đối mặt là dòng điện qua cuộn cảm \\(I_L\\) luôn lớn hơn cả dòng vào lẫn dòng tải, và điện áp chặn trên các van bán dẫn luôn bằng tổng hai mức điện áp vào – ra, ngay cả khi điện áp đầu ra rất nhỏ.\n\nVề mặt dòng điện trong chế độ CCM, do nguồn chỉ cấp dòng cho cuộn cảm trong khoảng \\(DT\\) (khi \\(S\\) đóng) còn diode chỉ xả dòng cuộn cảm ra tải trong khoảng \\((1 - D)T\\) (khi \\(S\\) ngắt), theo cân bằng điện lượng và bảo toàn công suất lý tưởng:\n\\[\nI_{\\text{vào}} = D I_L, \\qquad |I_o| = I_D = (1 - D)I_L\n\\]\nCộng hai phương trình lại cho ta quan hệ đặc trưng của Buck–Boost (cũng suy ra trực tiếp từ định luật nút tại nút \\(X\\)):\n\\[\nI_L = I_{\\text{vào}} + |I_o| = \\frac{|I_o|}{1 - D}\n\\]\nNgay cả khi mạch chạy ở chế độ giảm áp (điện áp đầu ra thấp hơn nhiều so với nguồn), cuộn cảm vẫn phải mang tổng của cả dòng tải lẫn dòng đầu vào; còn khi chạy tăng áp với \\(D\\) lớn, thừa số \\(\\frac{1}{1 - D}\\) làm \\(I_L\\) và dòng hiệu dụng qua \\(S, D_0, L\\) tăng vọt gấp nhiều lần dòng tải \\(|I_o|\\).\n\nVề mặt ứng suất điện áp trên hai van bán dẫn, ta xét trực tiếp điện thế hai đầu mỗi van ở trạng thái khóa:\nKhi khóa \\(S\\) ngắt (diode \\(D_0\\) dẫn), đầu bên trái của \\(S\\) nối với cực dương nguồn (\\(+U\\)), còn đầu bên phải (nút \\(X\\)) bị diode \\(D_0\\) kẹp bằng cực ra \\(B\\) có điện thế âm (\\(-|U_o|\\)) so với \\(N\\). Do đó điện áp chặn cực đại đặt lên khóa \\(S\\) là:\n\\[\nU_{S,\\max} = U - (-|U_o|) = U + |U_o| = \\frac{U}{1 - D}\n\\]\nKhi khóa \\(S\\) đóng (diode \\(D_0\\) khóa), cathode của \\(D_0\\) (nút \\(X\\)) bị \\(S\\) kéo lên \\(+U\\), còn anode của \\(D_0\\) (cực \\(B\\)) vẫn ở điện thế \\(-|U_o|\\), nên điện áp phân cực ngược trên diode cũng có độ lớn đúng bằng:\n\\[\nU_{D,\\text{ngược}} = V_K - V_A = U - (-|U_o|) = U + |U_o|\n\\]\n\nChính vì cả khóa \\(S\\) lẫn diode \\(D_0\\) đều phải chịu tổng điện áp \\(U + |U_o|\\) (cao hơn từng điện áp riêng rẽ) đồng thời mang xung dòng biên độ cao từ \\(I_L\\), các van công suất và cuộn cảm trong Buck–Boost luôn chịu ứng suất điện – nhiệt nặng hơn rõ rệt so với Buck hay Boost ở cùng công suất định mức."
+                  },
+                  {
+                      "id":  62,
+                      "s":  "1.8",
+                      "q":  "Giải thích điều gì thay đổi khi Buck–Boost chuyển từ CCM sang DCM. Mốc D = 0,5 còn phân chia tăng áp và giảm áp không?",
+                      "a":  "Khi tải giảm xuống dưới dòng tải tới hạn \\(|I_o|_{\\text{gh}} = (1 - D)\\frac{\\Delta i_L}{2} = \\frac{U D(1 - D)}{2 L f_s}\\) (tương đương \\(L \u003c \\frac{(1 - D)^2 R}{2 f_s}\\)), dòng điện qua cuộn cảm \\(i_L\\) giảm về \\(0\\) trước cuối chu kỳ \\(T\\) và bộ nguồn Buck–Boost chuyển từ chế độ CCM sang chế độ DCM.\n\nKhi vào DCM, dạng sóng và quy luật làm việc của mạch thay đổi căn bản ở hai điểm:\nThứ nhất, một chu kỳ \\(T\\) xuất hiện khoảng thứ ba \\((1 - D - \\delta)T\\) sau khi cuộn cảm đã xả hết năng lượng (\\(\\delta T\\) là khoảng diode \\(D_0\\) dẫn, với \\(D + \\delta \u003c 1\\)). Trong khoảng trống này, cả \\(S\\) lẫn \\(D_0\\) đều khóa, \\(i_L = 0\\), \\(u_L = 0\\) (nút \\(X\\) trở về điện thế dây chung \\(N\\)), còn tụ \\(C\\) tự cấp tải.\nThứ hai, áp dụng cân bằng volt–giây trên hai khoảng có điện áp khác \\(0\\) là \\(DT\\) (chịu \\(+U\\)) và \\(\\delta T\\) (chịu \\(-|U_o|\\)):\n\\[\nU \\cdot DT - |U_o|\\cdot \\delta T = 0 \\implies \\frac{|U_o|}{U} = \\frac{D}{\\delta}\n\\]\n\nTừ hệ thức \\(\\frac{|U_o|}{U} = \\frac{D}{\\delta}\\), điều kiện để độ lớn điện áp đầu ra bằng điện áp nguồn (\\(|U_o| = U\\)) trở thành \\(D = \\delta\\), giảm áp khi \\(D \u003c \\delta\\), và tăng áp khi \\(D \u003e \\delta\\). Vì trong DCM ta có \\(D + \\delta \u003c 1\\) và giá trị \\(\\delta\\) phụ thuộc trực tiếp vào điện trở tải \\(R\\), điện cảm \\(L\\) và tần số \\(f_s\\), nên mốc \\(D = 0{,}5\\) của chế độ CCM hoàn toàn không còn là ranh giới chung phân chia tăng áp và giảm áp trong DCM nữa!\n\nThật vậy, bằng cân bằng năng lượng trong DCM (công suất truyền bằng \\(\\frac{U^2 D^2}{2 L f_s} = \\frac{|U_o|^2}{R}\\)), ta có biểu thức tường minh:\n\\[\n\\frac{|U_o|}{U} = D\\sqrt{\\frac{R}{2 L f_s}} = \\frac{D}{\\sqrt{K}} \\qquad \\left(K = \\frac{2 L f_s}{R}\\right)\n\\]\nMốc chuyển giữa giảm áp và tăng áp trong DCM dịch chuyển theo tải về giá trị \\(D_{\\text{bằng áp}} = \\sqrt{K} = \\sqrt{\\frac{2 L f_s}{R}}\\) (nhỏ hơn \\(0{,}5\\) khi tải nhẹ). Thậm chí ngay tại \\(D = 0{,}2\\), nếu tải đủ nhẹ (tức \\(R\\) lớn), bộ Buck–Boost chạy DCM vẫn có thể cho điện áp đầu ra lớn hơn điện áp nguồn \\(U\\) rất nhiều; vì thế vòng hồi tiếp ổn áp và bảo vệ quá áp khi hở tải là tối quan trọng."
+                  },
+                  {
+                      "id":  63,
+                      "s":  "1.8",
+                      "q":  "Với Buck–Boost đảo cực, vì sao thay đổi L hoặc f[s] lại làm thay đổi công suất truyền trong DCM khi giữ D cố định?",
+                      "a":  "Trong chế độ dòng gián đoạn (DCM) của bộ Buck–Boost đảo cực, toàn bộ năng lượng tích trữ trong cuộn cảm ở mỗi chu kỳ đều được giải phóng trọn vẹn sang đầu ra trước khi chu kỳ mới bắt đầu. Điều này tạo ra một cơ chế truyền công suất dạng \"gói năng lượng rời rạc\" làm cho công suất truyền phụ thuộc trực tiếp vào cả \\(L\\) lẫn \\(f_s\\) ngay cả khi giữ cố định \\(U\\) và \\(D\\).\n\nXét chi tiết một chu kỳ đóng cắt \\(T = \\frac{1}{f_s}\\): tại thời điểm đầu chu kỳ \\(t = 0\\), dòng cuộn cảm luôn xuất phát từ \\(i_L(0) = 0\\). Trong khoảng khóa \\(S\\) đóng (\\(DT = \\frac{D}{f_s}\\)), điện áp không đổi \\(U\\) đặt lên cuộn cảm làm dòng tăng tuyến tính tới giá trị đỉnh:\n\\[\nI_{\\text{đ}} = \\frac{U \\cdot DT}{L} = \\frac{U D}{L f_s}\n\\]\nNăng lượng từ trường mà cuộn cảm tích trữ được sau mỗi lần đóng khóa \\(S\\) là:\n\\[\nW_L = \\frac{1}{2} L I_{\\text{đ}}^2 = \\frac{1}{2} L \\left(\\frac{U D}{L f_s}\\right)^2 = \\frac{U^2 D^2}{2 L f_s^2}\n\\]\n\nTrong khoảng khóa \\(S\\) ngắt (\\(\\delta T\\)), vì mạch ở chế độ DCM nên dòng \\(i_L\\) giảm về đúng \\(0\\) trước khi hết chu kỳ, tức \\(100\\%\\) gói năng lượng \\(W_L\\) vừa tích được chuyển toàn bộ sang cụm tụ và tải. Với \\(f_s\\) chu kỳ lặp lại trong mỗi giây (bỏ qua tổn hao mạch), công suất trung bình truyền từ nguồn ra tải là:\n\\[\nP_o = W_L \\cdot f_s = \\frac{U^2 D^2}{2 L f_s}\n\\]\n\nCông thức này cho thấy rõ kết quả khá bất ngờ nếu so với CCM: khi giữ nguyên \\(U\\) và \\(D\\) (và mạch vẫn duy trì trong DCM), việc tăng điện cảm \\(L\\) làm dòng đỉnh \\(I_{\\text{đ}}\\) giảm tỉ lệ nghịch với \\(L\\) nên năng lượng tích được mỗi chu kỳ giảm, kéo công suất truyền \\(P_o\\) giảm tỉ lệ nghịch với \\(L\\). Tương tự, việc tăng tần số \\(f_s\\) làm khoảng thời gian tích nạp \\(DT = \\frac{D}{f_s}\\) ngắn đi nên \\(I_{\\text{đ}}\\) giảm theo \\(\\frac{1}{f_s}\\) và \\(W_L\\) giảm theo \\(\\frac{1}{f_s^2}\\); dù số chu kỳ mỗi giây tăng theo \\(f_s\\), tổng công suất \\(P_o = W_L f_s\\) vẫn giảm tỉ lệ nghịch với \\(f_s\\).\n\nVới tải thuần trở \\(R\\) không đổi (\\(P_o = \\frac{|U_o|^2}{R}\\)), công suất truyền giảm kéo theo độ lớn điện áp đầu ra \\(|U_o| = U D\\sqrt{\\frac{R}{2 L f_s}}\\) giảm tương ứng theo \\(\\frac{1}{\\sqrt{L f_s}}\\). Tính chất công suất vào chỉ phụ thuộc \\(U, D, L, f_s\\) (tương đương một điện trở ngõ vào \\(R_{\\text{in}} = \\frac{2 L f_s}{D^2}\\)) cũng được ứng dụng rất hay trong các mạch hiệu chỉnh hệ số công suất (PFC) hoạt động ở DCM."
+                  },
+                  {
+                      "id":  64,
+                      "s":  "1.8",
+                      "q":  "Nguồn cảm biến cần −5 V từ pin dao động quanh 5 V. Nên chọn mạch nào và chọn chế độ dẫn ra sao?",
+                      "a":  "Bài toán yêu cầu tạo nguồn ổn áp \\(-5\\text{ V}\\) cho cảm biến từ một viên pin (ví dụ cụm pin có điện áp danh định quanh \\(5\\text{ V}\\), lúc đầy cao hơn \\(5\\text{ V}\\) và lúc gần cạn thấp hơn \\(5\\text{ V}\\)) khớp hoàn hảo với hai đặc trưng nổi bật nhất của bộ nguồn Buck–Boost đảo cực.\n\nTrước hết, về lựa chọn cấu trúc mạch: bộ Buck–Boost đảo cực là giải pháp gọn nhẹ và tối ưu nhất (chỉ cần đúng 1 khóa, 1 diode, 1 cuộn cảm, 1 tụ lọc) vì nó đồng thời thỏa mãn cả hai yêu cầu khó: vừa tạo trực tiếp điện áp âm \\(-5\\text{ V}\\) so với điểm chung mass \\(N\\), vừa hoạt động trơn tru trên toàn dải điện áp pin dao động ở cả hai phía của \\(5\\text{ V}\\) (giảm độ lớn áp với \\(D \u003c 0{,}5\\) khi pin lớn hơn \\(5\\text{ V}\\), và tăng độ lớn áp với \\(D \u003e 0{,}5\\) khi pin tụt dưới \\(5\\text{ V}\\)).\n\nThứ hai, về lựa chọn chế độ dẫn (CCM hay DCM), ta căn cứ vào dòng tiêu thụ của mạch cảm biến và yêu cầu độ sạch nhiễu:\nNếu mạch cảm biến có dòng tải nhỏ (vài chục đến vài trăm miliampe), nên chọn chế độ DCM vì chỉ cần giá trị cuộn cảm \\(L\\) rất nhỏ gọn, diode tự tắt ở dòng \\(0\\) nên giảm tổn hao phục hồi ngược, đồng thời trong DCM điểm không nửa mặt phẳng phải (RHP zero) dịch lên tần số rất cao giúp thiết kế vòng hồi tiếp ổn định dễ dàng hơn nhiều; miễn là dòng đỉnh \\(I_{\\text{đ}}\\) và độ gợn áp sau lọc vẫn đáp ứng chỉ tiêu nhiễu của cảm biến (có thể thêm tầng lọc LC nhỏ hoặc LDO âm nếu cảm biến analog cực nhạy).\nNgược lại, nếu tải cảm biến có dòng tương đối lớn hoặc đòi hỏi hạn chế dòng đỉnh, giảm dòng gợn hiệu dụng qua tụ và giảm nhiễu EMI cao tần, thì chế độ CCM là lựa chọn phù hợp hơn (chấp nhận cuộn cảm \\(L\\) lớn hơn và băng thông vòng điều khiển chậm hơn do RHP zero).\n\nCuối cùng, cần lưu ý một giới hạn cực tính quan trọng: nếu tải thực tế yêu cầu điện áp dương \\(+5\\text{ V}\\) chung mass với cực âm của pin thì cấu trúc Buck–Boost đảo cực hoàn toàn không dùng được; khi đó bắt buộc phải chuyển sang các cấu trúc không đảo cực như SEPIC, Buck–Boost bốn khóa (4-switch non-inverting Buck–Boost) hoặc cấu trúc cách ly Flyback."
+                  },
+                  {
+                      "id":  65,
+                      "s":  "1.8",
+                      "q":  "So sánh chi phí thực tế của Buck, Boost và Buck–Boost đảo cực khi mỗi mạch đều có một khóa, một diode, một L và một C.",
+                      "a":  "Dù trên sơ đồ nguyên lý cả ba bộ nguồn Buck, Boost và Buck–Boost đảo cực đều sử dụng đúng bốn linh kiện công suất cơ bản (1 khóa bán dẫn, 1 diode, 1 cuộn cảm \\(L\\), 1 tụ lọc \\(C\\)), chi phí chế tạo thực tế của chúng có thể chênh lệch rất đáng kể do ứng suất điện áp, ứng suất dòng điện và yêu cầu lọc nhiễu ở hai cổng vào – ra hoàn toàn khác nhau.\n\nỞ bộ Buck, cuộn cảm đặt ở ngõ ra giúp dòng đầu ra liên tục và gợn dòng qua tụ ra nhỏ, nên chi phí tụ đầu ra thấp; tuy nhiên dòng ngõ vào dạng xung đòi hỏi tụ lọc đầu vào tốt, còn khóa \\(S\\) nằm ở nhánh trên (high-side) cần mạch kích cổng nổi (bootstrap hoặc driver nhánh trên), và van chỉ phải chặn đúng điện áp nguồn \\(U\\).\n\nỞ bộ Boost, cuộn cảm đặt ở ngõ vào làm dòng nguồn liên tục (giảm nhẹ bộ lọc đầu vào) và khóa \\(S\\) nối trực tiếp xuống mass \\(N\\) (low-side) nên mạch kích cổng cực kỳ đơn giản, rẻ tiền. Đổi lại, cuộn cảm và khóa phải mang dòng đầu vào lớn hơn dòng tải \\(\\frac{U_o}{U}\\) lần, diode và tụ đầu ra phải chịu xung dòng gián đoạn biên độ lớn đòi hỏi tụ đầu ra ESR thấp đắt tiền hơn, và cả hai van đều phải chịu mức áp cao bằng \\(U_o\\).\n\nỞ bộ Buck–Boost đảo cực, các yếu tố đội chi phí cộng dồn ở cả hai phía: dòng điện ở cả cổng vào lẫn cổng ra đều là dòng xung gián đoạn (tốn chi phí bộ lọc cho cả hai đầu), cuộn cảm mang dòng trung bình tổng \\(I_L = I_{\\text{vào}} + |I_o|\\) lớn nhất nên lõi từ lớn và đắt nhất, cả khóa \\(S\\) lẫn diode \\(D_0\\) đều phải chọn điện áp định mức lớn hơn tổng \\(U + |U_o|\\), lại thêm khóa \\(S\\) là khóa nhánh trên cần mạch kích cổng nổi (hoặc dùng MOSFET kênh P đắt hơn/trở dẫn lớn hơn) và điện áp ra đảo cực tính đôi khi làm phức tạp mạch đo hồi tiếp.\n\nVì vậy, ở cùng một bài toán công suất và yêu cầu kỹ thuật, Buck–Boost đảo cực thường có chi phí tổng thể cao nhất; nhưng muốn so sánh giá thành một cách công bằng và khoa học, bắt buộc phải đặt các cấu trúc trên cùng một hệ quy chiếu gồm công suất tải, dải điện áp vào – ra, giới hạn độ gợn/nhiễu EMI, hiệu suất yêu cầu và nhiệt độ môi trường làm việc."
+                  },
+                  {
+                      "id":  66,
+                      "s":  "1.8",
+                      "q":  "So sánh tổn hao dẫn và tổn hao chuyển mạch trong ba bộ nguồn. Vì sao DCM không luôn có hiệu suất cao hơn CCM?",
+                      "a":  "Hiệu suất của cả ba bộ nguồn Buck, Boost và Buck–Boost đảo cực đều bị chi phối bởi hai nhóm tổn hao chính là tổn hao dẫn (tổn hao tĩnh) và tổn hao chuyển mạch (tổn hao động), cộng thêm tổn hao lõi từ và công suất kích cổng.\n\nNhóm tổn hao dẫn xảy ra trong khoảng các linh kiện mang dòng và phụ thuộc chặt vào dòng hiệu dụng \\(I_{\\text{rms}}\\) hoặc dòng trung bình \\(I_{\\text{tb}}\\):\n\\[\nP_{\\text{dẫn,MOSFET}} = I_{S,\\text{rms}}^2 R_{\\text{DS(on)}}, \\qquad P_{\\text{dẫn,L}} = I_{L,\\text{rms}}^2 r_L, \\qquad P_{\\text{dẫn,D}} \\approx V_F I_{D,\\text{tb}} + I_{D,\\text{rms}}^2 r_D\n\\]\nSo sánh ba bộ nguồn ở cùng công suất và cùng độ chênh áp cho thấy Buck–Boost chịu tổn hao dẫn nặng nhất (vì \\(I_L = I_{\\text{vào}} + |I_o|\\) lớn nhất và khóa có điện áp định mức \\(U + |U_o|\\) cao hơn kéo theo \\(R_{\\text{DS(on)}}\\) lớn hơn), tiếp đến là Boost (dòng vào lớn), còn Buck thường nhẹ nhất ở vùng áp giảm vừa phải.\n\nNhóm tổn hao chuyển mạch xảy ra tại các khoảnh khắc giao nhau giữa điện áp và dòng điện khi khóa đóng và ngắt, tỉ lệ thuận trực tiếp với tần số đóng cắt \\(f_s\\):\n\\[\nP_{\\text{cm}} = f_s\\big(E_{\\text{bật}} + E_{\\text{tắt}}\\big) \\approx \\frac{1}{2} U_{\\text{chặn}} I_{\\text{cm}}(t_r + t_f)f_s + P_{\\text{rr,diode}} + \\frac{1}{2} C_{\\text{oss}} U_{\\text{chặn}}^2 f_s\n\\]\nTrong đó \\(P_{\\text{rr,diode}}\\) là tổn hao do điện tích phục hồi ngược \\(Q_{\\text{rr}}\\) của diode gây dòng xung ngắn mạch khi khóa \\(S\\) bật trong CCM.\n\nTừ đây giải thích rõ vì sao chế độ DCM không phải lúc nào cũng đạt hiệu suất cao hơn chế độ CCM. Điểm lợi của DCM là dòng diode đã giảm êm về \\(0\\) trước khi khóa \\(S\\) đóng chu kỳ mới (đóng ở dòng không — ZCS lúc bật), gần như triệt tiêu hoàn toàn tổn hao phục hồi ngược \\(P_{\\text{rr}}\\) của diode và giảm mạnh năng lượng bật \\(E_{\\text{bật}}\\). Tuy nhiên, để truyền cùng một mức công suất trung bình trong khoảng thời gian ngắn hơn, dòng đỉnh \\(I_{\\text{đ}}\\) trong DCM cao hơn gấp nhiều lần (có thể gấp \\(2\\text{–}3\\) lần) và dòng hiệu dụng \\(I_{\\text{rms}}\\) lớn hơn đáng kể so với CCM.\n\nHệ quả là trong DCM tổn hao dẫn (\\(I_{\\text{rms}}^2 R\\)), tổn hao tắt khóa \\(E_{\\text{tắt}}\\) (do tắt ở dòng đỉnh rất lớn), tổn hao lõi từ (do biến thiên từ cảm \\(\\Delta B\\) lớn) và tổn hao trên ESR tụ đầu ra đều tăng vọt. Vì vậy, DCM thường chỉ có lợi về hiệu suất ở tải nhẹ hoặc nguồn áp cao – dòng nhỏ nơi tổn hao chuyển mạch và phục hồi ngược chiếm ưu thế; còn ở tải trung bình và tải nặng, CCM gần như luôn đạt hiệu suất cao hơn."
+                  },
+                  {
+                      "id":  67,
+                      "s":  "1.8",
+                      "q":  "Khi chọn khóa và cuộn cảm cho bộ nguồn, tại sao chỉ dựa vào điện áp danh định và dòng tải trung bình là chưa đủ?",
+                      "a":  "Trong thiết kế bộ nguồn đóng ngắt DC–DC, việc chọn định mức khóa bán dẫn và cuộn cảm chỉ dựa vào điện áp danh định của nguồn/tải và dòng tải trung bình \\(I_o\\) là một sai lầm nghiêm trọng rất dễ dẫn tới cháy nổ linh kiện ngay khi vận hành thực tế.\n\nĐối với định mức điện áp của khóa bán dẫn (và diode), trước hết phải xác định đúng điện áp chặn lý thuyết ở cấu trúc mạch cụ thể và tại điểm nguồn bất lợi nhất \\(U_{\\max}\\): chẳng hạn khóa Buck chịu \\(U_{\\max}\\), khóa Boost chịu \\(U_o\\), nhưng khóa Buck–Boost chịu tới \\(U_{\\max} + |U_o|\\). Hơn thế nữa, trong quá trình tắt khóa nhanh với \\(\\frac{di}{dt}\\) lớn, điện cảm ký sinh \\(L_{\\sigma}\\) của dây dẫn và mạch in sinh ra xung quá áp cộng thêm \\(L_{\\sigma}\\frac{di}{dt}\\) đặt chồng lên điện áp chặn tĩnh. Do đó điện áp đánh thủng \\(V_{\\text{DS,max}}\\) của linh kiện phải chọn có hệ số dự phòng an toàn ít nhất \\(1{,}3\\text{–}1{,}5\\) lần mức chặn lớn nhất.\n\nĐối với định mức dòng điện của khóa và cuộn cảm, cần phân biệt chặt hai đại lượng hoàn toàn khác nhau là dòng đỉnh \\(I_{\\text{đỉnh}}\\) và dòng hiệu dụng \\(I_{\\text{rms}}\\), đồng thời nhớ rằng ở Boost và Buck–Boost dòng cuộn cảm trung bình \\(I_L = \\frac{I_o}{1 - D}\\) đã lớn hơn dòng tải nhiều lần:\nDòng đỉnh cực đại \\(I_{L,\\max} = I_L + \\frac{\\Delta i_L}{2}\\) (và dòng đỉnh quá độ lúc khởi động nạp tụ hoặc ngắn mạch) quyết định trực tiếp dòng bão hòa lõi từ \\(I_{\\text{sat}}\\) của cuộn cảm và giới hạn dòng xung an toàn của khóa bán dẫn. Nếu \\(I_{L,\\max} \u003e I_{\\text{sat}}\\), độ tự cảm \\(L\\) tụt đột ngột làm dòng tăng vọt phá hủy khóa trong vài micro-giây.\nTrong khi đó, dòng hiệu dụng \\(I_{\\text{rms}}\\) mới là đại lượng quyết định mức phát nóng lâu dài trên điện trở dây quấn cuộn cảm (\\(I_{L,\\text{rms}}^2 r_L\\)) và trên điện trở dẫn MOSFET (\\(I_{S,\\text{rms}}^2 R_{\\text{DS(on)}}\\)). Với cùng trị trung bình, dòng có gợn lớn (hoặc dạng xung ở DCM) có \\(I_{\\text{rms}}\\) lớn hơn nhiều so với dòng phẳng.\n\nNgoài ra, điện trở dẫn \\(R_{\\text{DS(on)}}\\) của MOSFET tăng mạnh theo nhiệt độ lớp tiếp giáp (có thể tăng \\(1{,}5\\text{–}2\\) lần ở \\(125^\\circ\\text{C}\\) so với \\(25^\\circ\\text{C}\\)), còn từ thông bão hòa của lõi ferrite lại giảm khi nóng lên. Vì vậy, kiểm định linh kiện bắt buộc phải xét đủ các kịch bản cực đoan: khởi động mềm/cứng, tải cực đại, điện áp nguồn biên \\(U_{\\min}/U_{\\max}\\) và nhiệt độ làm việc cao nhất."
+                  },
+                  {
+                      "id":  68,
+                      "s":  "1.8",
+                      "q":  "Tại sao tăng tần số có thể làm bộ nguồn nhỏ hơn nhưng khó xử lý nhiễu hơn? Đề xuất hai biện pháp giảm nhiễu.",
+                      "a":  "Tăng tần số đóng cắt \\(f_s\\) là xu hướng xuyên suốt để thu nhỏ kích thước và khối lượng của các bộ nguồn đóng ngắt hiện đại, nhưng đồng thời đẩy bài toán nhiễu điện từ (EMI) và tổn hao chuyển mạch lên mức phức tạp hơn nhiều.\n\nVề mặt thu nhỏ kích thước, khi tăng \\(f_s\\), chu kỳ \\(T = \\frac{1}{f_s}\\) ngắn lại nên lượng năng lượng cuộn cảm \\(L\\) và tụ điện \\(C\\) phải tích trữ và điều tiết trong mỗi chu kỳ giảm tương ứng. Từ các công thức thiết kế cơ bản (\\(\\Delta i_L \\propto \\frac{1}{L f_s}\\) và \\(\\Delta U_{o,C} \\propto \\frac{1}{C f_s}\\) hoặc \\(\\frac{1}{L C f_s^2}\\)), để giữ nguyên độ gợn dòng và độ gợn áp khi tăng \\(f_s\\), ta có thể giảm tương ứng giá trị \\(L\\) và \\(C\\). Nhờ đó các linh kiện thụ động (thường chiếm phần lớn thể tích và khối lượng của bộ nguồn) trở nên nhỏ gọn hơn rõ rệt và băng thông đáp ứng quá độ của nguồn cũng nhanh hơn.\n\nTuy nhiên, tăng tần số chuyển mạch làm gia tăng mạnh cả mật độ phổ nhiễu dẫn lẫn nhiễu bức xạ EMI. Để hạn chế tổn hao chuyển mạch khi số lần bật tắt mỗi giây tăng lên, người thiết kế buộc phải rút ngắn thời gian lên và xuống (\\(t_r, t_f\\)), làm tốc độ biến thiên dòng điện \\(\\frac{di}{dt}\\) và tốc độ biến thiên điện áp \\(\\frac{dv}{dt}\\) tại các cạnh chuyển mạch trở nên cực lớn. Hai đại lượng này kích thích trực tiếp các phần tử ký sinh không thể tránh khỏi trên mạch in:\nTốc độ \\(\\frac{di}{dt}\\) cao chạy qua điện cảm ký sinh \\(L_{\\sigma}\\) của vòng chuyển mạch gây ra xung quá áp \\(u = L_{\\sigma}\\frac{di}{dt}\\) và dao động tần số cao (ringing), phát xạ nhiễu từ trường tỉ lệ với diện tích vòng dòng.\nTốc độ \\(\\frac{dv}{dt}\\) cao tại nút chuyển mạch (nơi áp nhảy nhanh giữa \\(0\\) và \\(U\\)) bơm dòng nhiễu chế độ chung \\(i_{\\text{cm}} = C_p\\frac{dv}{dt}\\) qua các điện dung ký sinh \\(C_p\\) xuống tản nhiệt và vỏ đất.\n\nHai biện pháp kỹ thuật cốt lõi và hiệu quả nhất để giảm nhiễu EMI là:\nThứ nhất, tối ưu bố trí mạch in (PCB layout) bằng cách đặt tụ lọc cao tần (decoupling capacitor) ngay sát chân khóa bán dẫn và diode nhằm thu nhỏ tối đa diện tích \"vòng dòng chuyển mạch nóng\" (hot loop — nơi dòng điện thay đổi gián đoạn), giúp giảm mạnh điện cảm ký sinh \\(L_{\\sigma}\\) và nhiễu bức xạ; đồng thời thu gọn diện tích đồng của nút chuyển mạch để giảm \\(C_p\\).\nThứ hai, điều chỉnh điện trở kích cổng \\(R_g\\) hợp lý (hoặc bổ sung mạch dập xung RC snubber và bộ lọc EMI chế độ chung/vi sai ở ngõ vào) để kiểm soát vừa phải độ dốc \\(\\frac{dv}{dt}, \\frac{di}{dt}\\), triệt tiêu dao động ký sinh ở cạnh xung mà vẫn giữ tổn hao chuyển mạch trong giới hạn cho phép."
+                  },
+                  {
+                      "id":  69,
+                      "s":  "2.1",
+                      "q":  "Vì sao nghịch lưu bán cầu chỉ cần hai khóa nhưng lại cần điểm giữa O? Giải thích hai mức điện áp ngõ ra.",
+                      "a":  "Bộ nghịch lưu nguồn áp bán cầu một pha (half-bridge VSI) chỉ sử dụng một nhánh công suất duy nhất gồm hai khóa bán dẫn có điều khiển \\(S_1, S_4\\) (kèm hai diode song song ngược \\(D_1, D_4\\)), giúp giảm một nửa số van bán dẫn so với mạch cầu H. Tuy nhiên, để tạo được điện áp xoay chiều đổi dấu hai cực tính trên tải mà chỉ có một nhánh chuyển mạch \\(A\\), mạch bắt buộc phải tạo ra điểm trung tính giữa \\(O\\) của nguồn một chiều.\n\nĐiểm giữa \\(O\\) được hình thành bằng cách mắc nối tiếp hai tụ điện có điện dung bằng nhau (\\(C_1 = C_2\\)) song song với nguồn một chiều \\(U\\) (hoặc sử dụng hai nguồn áp DC nối tiếp bằng nhau). Trong điều kiện cân bằng lý tưởng, mỗi tụ giữ một nửa điện áp nguồn, nên điện thế điểm \\(O\\) nằm chính giữa thanh cái dương \\(P\\) và thanh cái âm \\(N\\):\n\\[\nu_{PO} = u_{ON} = \\frac{U}{2}\n\\]\n\nTải xoay chiều được mắc giữa điểm chuyển mạch \\(A\\) (nút giữa của nhánh khóa \\(S_1, S_4\\)) và điểm giữa \\(O\\), với điện áp đầu ra là \\(u_{AO} = V_A - V_O\\). Hai khóa \\(S_1\\) và \\(S_4\\) nhận lệnh kích bổ sung (đối nghịch nhau, có chèn thời gian chết) để luân phiên nối điểm \\(A\\) lên \\(P\\) hoặc xuống \\(N\\):\nKhi chọn kích khóa trên \\(S_1\\) (ngắt \\(S_4\\)), điểm \\(A\\) nối với thanh cái dương \\(P\\), tạo mức điện áp đầu ra dương:\n\\[\nu_{AO} = V_P - V_O = +\\frac{U}{2}\n\\]\nKhi chọn kích khóa dưới \\(S_4\\) (ngắt \\(S_1\\)), điểm \\(A\\) nối với thanh cái âm \\(N\\), tạo mức điện áp đầu ra âm:\n\\[\nu_{AO} = V_N - V_O = -\\frac{U}{2}\n\\]\n\nBằng cách thay đổi chu kỳ tồn tại của hai mức \\(+\\frac{U}{2}\\) và \\(-\\frac{U}{2}\\) (điều khiển sóng vuông ở tần số cơ bản \\(f_1\\) hoặc điều chế độ rộng xung SinPWM ở tần số sóng mang \\(f_s\\)), bộ nghịch lưu bán cầu tạo ra điện áp xoay chiều đổi dấu có tần số và biên độ thành phần cơ bản mong muốn mà chỉ cần đúng hai khóa công suất."
+                  },
+                  {
+                      "id":  70,
+                      "s":  "2.1",
+                      "q":  "Với dòng dương từ A đến O, xác định đường dòng qua từng khóa và diode ở cả hai mức điện áp.",
+                      "a":  "Trong bộ nghịch lưu bán cầu một pha với tải có tính cảm kháng (\\(R\\text{–}L\\)), dòng điện tải \\(i_o\\) bị trễ pha so với điện áp \\(u_{AO}\\), do đó dấu của dòng tải không phải lúc nào cũng trùng với cực tính điện áp đặt lên tải. Quy ước chiều dòng tải dương \\(i_o \u003e 0\\) đi từ điểm chuyển mạch \\(A\\) qua tải về điểm giữa \\(O\\) của bộ chia tụ \\(C_1, C_2\\).\n\nỞ mức điện áp dương \\(u_{AO} = +\\frac{U}{2}\\) (nhánh trên nhận lệnh kích \\(S_1\\), khóa dưới \\(S_4\\) tắt), điểm \\(A\\) được kẹp lên thanh cái dương \\(P\\) và mạch vòng được khép qua nhánh tụ trên \\(C_1\\) (giữa \\(O\\) và \\(P\\)).\nNếu dòng tải đang dương (\\(i_o \u003e 0\\)), dòng chảy đúng chiều thuận của transistor trên theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow O \\rightarrow C_1 \\rightarrow P\\); lúc này công suất tức thời \\(p = u_{AO} i_o \u003e 0\\), tụ trên \\(C_1\\) phóng năng lượng cấp cho tải.\nNếu dòng tải đang âm (\\(i_o \u003c 0\\), tức chảy từ \\(O\\) qua tải về \\(A\\)), transistor \\(S_1\\) không dẫn ngược được nên dòng tự động đi qua diode song song ngược \\(D_1\\) theo vòng \\(O \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P \\rightarrow C_1 \\rightarrow O\\); lúc này \\(p = u_{AO} i_o \u003c 0\\), năng lượng từ trường cuộn cảm tải được trả ngược về nạp cho tụ trên \\(C_1\\).\n\nỞ mức điện áp âm \\(u_{AO} = -\\frac{U}{2}\\) (nhánh dưới nhận lệnh kích \\(S_4\\), khóa trên \\(S_1\\) tắt), điểm \\(A\\) được kẹp xuống thanh cái âm \\(N\\) và mạch vòng khép qua nhánh tụ dưới \\(C_2\\) (giữa \\(N\\) và \\(O\\)).\nNếu dòng tải đang âm (\\(i_o \u003c 0\\), chảy từ \\(O\\) sang \\(A\\)), dòng đi thuận qua transistor dưới theo vòng \\(O \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N \\rightarrow C_2 \\rightarrow O\\); công suất \\(p = u_{AO} i_o \u003e 0\\), tụ dưới \\(C_2\\) phóng năng lượng cấp cho tải.\nNếu dòng tải đang dương (\\(i_o \u003e 0\\), chảy từ \\(A\\) sang \\(O\\)), transistor \\(S_4\\) chặn dòng ngược nên dòng đi qua diode song song ngược \\(D_4\\) theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow O \\rightarrow C_2 \\rightarrow N\\); công suất \\(p = u_{AO} i_o \u003c 0\\), tải trả năng lượng từ trường về nạp cho tụ dưới \\(C_2\\).\n\nQuy tắc tổng quát cực kỳ dễ nhớ cho mọi bộ nghịch lưu áp: lệnh kích quyết định nhánh trên hay nhánh dưới đóng vai trò kẹp điện thế \\(A\\), còn dấu dòng tải quyết định van dẫn thực tế — transistor dẫn khi \\(u_{AO}\\) và \\(i_o\\) cùng dấu (truyền công suất tới tải), còn diode song song ngược dẫn khi \\(u_{AO}\\) và \\(i_o\\) trái dấu (hồi tiếp năng lượng phản kháng về tụ DC)."
+                  },
+                  {
+                      "id":  71,
+                      "s":  "2.1",
+                      "q":  "Vì sao hai tụ có điện dung bằng nhau vẫn có thể bị lệch điện áp? Dấu hiệu trên dạng sóng là gì?",
+                      "a":  "Trong mạch nghịch lưu bán cầu một pha, dù ta chọn hai tụ chia áp \\(C_1\\) và \\(C_2\\) có cùng điện dung danh định, điện áp trên hai tụ trong quá trình vận hành thực tế vẫn có thể bị lệch nhau (\\(u_{C1} \\neq u_{C2}\\), điểm giữa \\(O\\) bị trôi khỏi mức \\(\\frac{U}{2}\\)).\n\nNguyên nhân vật lý nằm ở việc toàn bộ dòng điện tải \\(i_o(t)\\) đều đi về điểm giữa \\(O\\) rồi rẽ nhánh vào hai tụ \\(C_1, C_2\\) theo định luật nút \\(i_{C2} - i_{C1} = i_o\\). Trong điều kiện đối xứng lý tưởng, thành phần một chiều của dòng tải bằng \\(0\\) nên tổng điện tích nạp và xả của mỗi tụ trên một chu kỳ cơ bản cân bằng nhau. Tuy nhiên, nếu tồn tại bất kỳ sự mất đối xứng nào — chẳng hạn độ rộng xung kích giữa nửa chu kỳ dương và nửa chu kỳ âm hơi khác nhau, sụt áp dẫn của hai khóa không giống nhau, sai số dung sai/dòng rò giữa hai tụ, hoặc tải phi tuyến/bất đối xứng rút thành phần dòng một chiều \\(I_{o,\\text{dc}} \\neq 0\\) — thì một tụ sẽ liên tục bị nạp nhiều hơn (hoặc xả ít hơn) tụ kia qua từng chu kỳ.\n\nSự tích lũy điện tích chênh lệch này làm điện áp một tụ tăng lên \\(\\frac{U}{2} + \\Delta U\\) còn tụ kia giảm xuống \\(\\frac{U}{2} - \\Delta U\\) (vì tổng \\(u_{C1} + u_{C2} = U\\) bị nguồn DC kẹp cố định).\n\nDấu hiệu nhận biết rất rõ ngay trên dạng sóng điện áp đầu ra \\(u_{AO}(t)\\): hai mức biên độ xung dương và xung âm không còn đối xứng qua trục \\(0\\) nữa (một mức cao hơn \\(\\frac{U}{2}\\), mức kia thấp hơn \\(\\frac{U}{2}\\)). Sự bất đối xứng biên độ này trực tiếp tạo ra một thành phần điện áp một chiều \\(U_{AO,\\text{dc}} \\neq 0\\) và các hài bậc chẵn ở đầu ra; nếu tải có cuộn dây hoặc máy biến áp, thành phần DC này dễ gây dòng một chiều lớn làm bão hòa lõi từ.\n\nMột điểm cần lưu ý khi thiết kế: tăng điện dung \\(C_1, C_2\\) chỉ giúp giảm biên độ dao động điện áp điểm giữa ở tần số cơ bản \\(f_1\\) (dao động xoay chiều trong từng chu kỳ), chứ hoàn toàn không tự triệt tiêu được sự trôi lệch điện áp tích lũy kéo dài do dòng DC hoặc dòng rò. Để cân bằng điểm giữa ổn định, cần mắc thêm điện trở xả cân bằng song song hai tụ (cho công suất nhỏ) hoặc dùng vòng điều khiển cân bằng điểm giữa chủ động điều chỉnh nhẹ tỉ số đóng."
+                  },
+                  {
+                      "id":  72,
+                      "s":  "2.1",
+                      "q":  "So sánh nghịch lưu nguồn áp và nguồn dòng theo phần tử tích trữ năng lượng và trạng thái cần tránh.",
+                      "a":  "Bộ nghịch lưu DC–AC được phân thành hai họ lớn theo tính chất nguồn đầu vào là nghịch lưu nguồn áp (VSI — Voltage Source Inverter) và nghịch lưu nguồn dòng (CSI — Current Source Inverter). Sự khác biệt về phần tử tích trữ năng lượng ở thanh cái DC quyết định hoàn toàn đặc trưng đầu ra, loại van sử dụng và quy tắc chuyển mạch an toàn cần tuân thủ của hai họ mạch.\n\nĐối với nghịch lưu nguồn áp (VSI), phần tử tích trữ năng lượng đặc trưng là một tụ điện dung lượng lớn mắc song song ngay trên thanh cái DC đầu vào. Tụ này giữ cho điện áp nguồn \\(U\\) gần như không đổi (tổng trở nguồn rất nhỏ) và cung cấp đường nhận dòng phản kháng hai chiều từ tải cảm. Do đó, điện áp đầu ra của VSI có dạng xung xác định theo quy luật đóng cắt van (không phụ thuộc tải), còn dạng sóng dòng điện phụ thuộc vào trở kháng tải. Vì điện áp nguồn là cứng, trạng thái cấm tuyệt đối của VSI là ngắn mạch nhánh (trùng dẫn đồng thời hai khóa trên và dưới cùng một nhánh), vì sẽ nối tắt trực tiếp tụ DC gây dòng ngắn mạch phá hủy van; ngược lại, hở mạch tải là trạng thái an toàn. Các khóa trong VSI cần dẫn dòng hai chiều (transistor mắc song song ngược diode) nhưng chỉ cần chặn điện áp một chiều.\n\nĐối với nghịch lưu nguồn dòng (CSI), phần tử tích trữ năng lượng đặc trưng là một cuộn cảm điện cảm rất lớn mắc nối tiếp trên đường nguồn DC đầu vào. Cuộn cảm này duy trì dòng đầu vào \\(I_d\\) gần như phẳng không đổi (nguồn dòng cứng), nên dòng điện đầu ra của CSI có dạng xung bậc xác định, còn điện áp đầu ra phụ thuộc vào tải. Vì dòng điện nguồn không thể bị ngắt đột ngột, trạng thái cấm tuyệt đối của CSI là hở mạch hoàn toàn nhánh dẫn (không có khóa nào dẫn để duy trì đường dòng \\(I_d\\)), vì \\(\\frac{di}{dt}\\) cực lớn sẽ tạo xung quá áp phá hủy các van; ngược lại, ngắn mạch một nhánh lại là trạng thái hợp lệ (và thực tế CSI yêu cầu phải có khoảng chồng dẫn nhỏ giữa các khóa khi chuyển mạch!). Các khóa trong CSI chỉ dẫn dòng một chiều nhưng bắt buộc phải có khả năng chặn điện áp ngược hai chiều (thường mắc thêm diode nối tiếp với IGBT hoặc dùng thyristor/GTO).\n\nTóm lại, nguyên tắc đối ngẫu cốt lõi giữa hai họ nghịch lưu là: VSI dùng tụ song song nên tuyệt đối tránh ngắn mạch nhánh (cần thời gian chết dead-time), còn CSI dùng cuộn cảm nối tiếp nên tuyệt đối tránh hở mạch đường dòng (cần thời gian chồng dẫn overlap-time)."
+                  },
+                  {
+                      "id":  73,
+                      "s":  "2.1",
+                      "q":  "Tại sao hai khóa cùng nhánh phải kích bổ sung nhưng thực tế vẫn có lúc cả hai cùng tắt?",
+                      "a":  "Trong một nhánh của bộ nghịch lưu nguồn áp (gồm khóa trên \\(S_1\\) và khóa dưới \\(S_4\\)), về nguyên lý lý tưởng hai khóa phải nhận lệnh kích bổ sung hoàn toàn (khi \\(S_1\\) đóng thì \\(S_4\\) ngắt và ngược lại) để điện thế điểm chuyển mạch \\(A\\) luôn được xác định tại \\(P\\) hoặc \\(N\\) mà không bao giờ nối tắt nguồn. Tuy nhiên, trong mạch thực tế bắt buộc phải tồn tại một khoảng thời gian ngắn cả hai lệnh kích cùng tắt, gọi là thời gian chết (dead-time, \\(t_d\\)).\n\nLý do sống còn phải chèn thời gian chết xuất phát từ bản chất đóng cắt không tức thời của linh kiện bán dẫn công suất (IGBT, MOSFET) và mạch kích cổng. Quá trình tắt khóa luôn kéo dài hơn quá trình bật khóa do thời gian trễ tắt, thời gian giảm dòng và đặc biệt là hiện tượng đuôi dòng (tail current) ở IGBT. Nếu phát lệnh bật \\(S_4\\) ngay đúng khoảnh khắc vừa ra lệnh tắt \\(S_1\\), thì khi \\(S_4\\) đã dẫn thông, \\(S_1\\) vẫn chưa kịp khóa hoàn toàn.\n\nSự dẫn chồng đồng thời dù chỉ vài trăm nano-giây sẽ tạo ra sự cố ngắn mạch thanh cái DC xuyên qua hai khóa (shoot-through) theo đường \\(P \\rightarrow S_1 \\rightarrow S_4 \\rightarrow N\\) mà không hề qua tải. Vì tụ thanh cái DC có tổng trở rất nhỏ, dòng ngắn mạch tăng vọt gần như tức thời và phá hủy ngay lập tức cả hai van công suất. Thời gian chết \\(t_d\\) (thường từ vài trăm ns đến vài \\(\\mu\\text{s}\\) tùy loại van) đảm bảo van đang dẫn đã tắt hoàn toàn trước khi van đối diện nhận lệnh bật.\n\nTrong suốt khoảng thời gian chết \\(t_d\\) khi cả \\(S_1\\) và \\(S_4\\) đều tắt, mạch tải cảm vẫn hoàn toàn không bị hở vì dòng tải \\(i_o\\) tự động duy trì qua diode song song ngược phù hợp: nếu \\(i_o \u003e 0\\), diode dưới \\(D_4\\) dẫn kẹp \\(A\\) xuống \\(N\\) (mức áp thấp); nếu \\(i_o \u003c 0\\), diode trên \\(D_1\\) dẫn kẹp \\(A\\) lên \\(P\\) (mức áp cao).\n\nTuy nhiên, không thể chọn thời gian chết quá dài: vì trong khoảng \\(t_d\\), mức điện áp đầu ra thực tế bị ép phụ thuộc vào dấu dòng tải chứ không theo lệnh điều khiển, gây ra sai lệch độ rộng xung \\(\\Delta u_{\\text{err}} \\approx -\\text{sgn}(i_o)\\cdot U \\cdot f_s t_d\\). Thời gian chết càng lớn và tần số \\(f_s\\) càng cao thì điện áp cơ bản càng bị giảm sụt, xuất hiện hài bậc thấp (\\(3, 5, 7,\\dots\\)) và làm dạng sóng dòng điện bị méo bẹp rõ rệt quanh các điểm cắt trục \\(0\\)."
+                  },
+                  {
+                      "id":  74,
+                      "s":  "2.1",
+                      "q":  "Giải thích cách xác định khoảng kích từ giao điểm giữa sóng sin điều khiển và sóng tam giác.",
+                      "a":  "Trong kỹ thuật điều chế độ rộng xung hình sin (SinPWM) cho một nhánh nghịch lưu bán cầu (\\(S_1\\) trên, \\(S_4\\) dưới), tín hiệu điều khiển hình sin \\(v_{\\text{dk}}(t) = \\hat{v}_{\\text{dk}}\\sin(\\omega_1 t)\\) mang thông tin về biên độ và tần số cơ bản mong muốn được đưa vào bộ so sánh trực tiếp với sóng mang tam giác tần số cao \\(v_{\\text{tri}}(t)\\) có biên độ đỉnh \\(\\hat{v}_{\\text{tri}}\\).\n\nMỗi giao điểm giữa đường cong \\(v_{\\text{dk}}(t)\\) và sóng tam giác \\(v_{\\text{tri}}(t)\\) chính là thời điểm tín hiệu sai lệch đổi dấu, đánh dấu khoảnh khắc chuyển trạng thái lệnh kích của bộ so sánh. Quy luật dựng chuỗi xung kích cho hai khóa bổ sung rất đơn giản và tường minh:\nTrong mọi khoảng thời gian mà giá trị tức thời của sóng sin nằm phía trên sóng tam giác (\\(v_{\\text{dk}}(t) \u003e v_{\\text{tri}}(t)\\)), bộ so sánh phát lệnh kích khóa trên \\(S_1\\) (mức logic \\(1\\)) và ngắt khóa dưới \\(S_4\\) (mức logic \\(0\\)), đặt điện áp ra lý tưởng ở mức \\(u_{AO} = +\\frac{U}{2}\\).\nTrong mọi khoảng thời gian mà sóng sin nằm phía dưới sóng tam giác (\\(v_{\\text{dk}}(t) \u003c v_{\\text{tri}}(t)\\)), bộ so sánh ngắt \\(S_1\\) (mức \\(0\\)) và phát lệnh kích khóa dưới \\(S_4\\) (mức \\(1\\)), đặt điện áp ra lý tưởng ở mức \\(u_{AO} = -\\frac{U}{2}\\).\n\nNhờ hình dạng đối xứng của sóng mang tam giác, khi \\(v_{\\text{dk}}(t)\\) tiến gần đỉnh dương, độ rộng khoảng \\(v_{\\text{dk}} \u003e v_{\\text{tri}}\\) mở rộng tối đa tạo các xung \\(+\\frac{U}{2}\\) rộng nhất; khi \\(v_{\\text{dk}}(t)\\) gần \\(0\\), độ rộng hai mức gần bằng nhau; và khi \\(v_{\\text{dk}}(t)\\) tiến gần đỉnh âm, các xung \\(-\\frac{U}{2}\\) rộng nhất.\n\nTuy nhiên, một điểm lý thuyết then chốt mà sinh viên không được nhầm lẫn là sự khác biệt giữa \"khoảng phát xung kích\" và \"khoảng dẫn dòng thực tế của van\". Các giao điểm của \\(v_{\\text{dk}}\\) và \\(v_{\\text{tri}}\\) chỉ xác định trực tiếp lệnh kích cho \\(S_1\\) hay \\(S_4\\) và dạng sóng điện áp \\(u_{AO}\\). Muốn biết trong khoảng \\(S_1\\) nhận lệnh là transistor \\(S_1\\) hay diode \\(D_1\\) thực sự mang dòng (và tương tự giữa \\(S_4\\) với \\(D_4\\)), bắt buộc phải đối chiếu thêm dấu của dòng tải tức thời \\(i_o(t)\\) (từ đặc tính \\(R\\text{–}L\\) của tải): transistor chỉ dẫn khi lệnh kích trùng chiều với dòng tải, còn khi ngược chiều thì diode song song ngược tương ứng mới là phần tử thực sự dẫn dòng."
+                  },
+                  {
+                      "id":  75,
+                      "s":  "2.1",
+                      "q":  "Vì sao điều kiện biên độ sin không vượt biên độ tam giác vẫn cho phép có lúc giá trị tức thời của sin lớn hơn tam giác?",
+                      "a":  "Câu hỏi này chạm đúng vào một nhầm lẫn rất hay gặp ở người mới học SinPWM: nhầm lẫn giữa phép so sánh hai biên độ đỉnh (điều kiện định nghĩa vùng tuyến tính) với phép so sánh hai giá trị tức thời (nguyên lý hoạt động của bộ so sánh PWM).\n\nĐiều kiện vùng tuyến tính \\(m_a = \\frac{\\hat{v}_{\\text{dk}}}{\\hat{v}_{\\text{tri}}} \\le 1\\), hay \\(\\hat{v}_{\\text{dk}} \\le \\hat{v}_{\\text{tri}}\\), là sự so sánh giữa hai giá trị cực đại cố định của hai dạng sóng. Mục đích của điều kiện này là bảo đảm toàn bộ đường cong hình sin \\(v_{\\text{dk}}(t)\\) luôn nằm gọn hoàn toàn bên trong dải quét từ \\(-\\hat{v}_{\\text{tri}}\\) đến \\(+\\hat{v}_{\\text{tri}}\\) của sóng mang tam giác, nhờ đó sóng sin luôn cắt sóng tam giác đúng hai lần trong mỗi chu kỳ sóng mang (một lần ở sườn lên và một lần ở sườn xuống) mà không bao giờ bị mất xung như ở chế độ quá điều chế.\n\nTrong khi đó, bộ so sánh PWM lại so sánh hai giá trị tức thời \\(v_{\\text{dk}}(t)\\) và \\(v_{\\text{tri}}(t)\\) tại từng thời điểm \\(t\\). Dù đỉnh của sóng sin nhỏ hơn đỉnh của tam giác (ví dụ \\(\\hat{v}_{\\text{dk}} = 0{,}8\\) và \\(\\hat{v}_{\\text{tri}} = 1\\)), bản thân sóng tam giác lại quét liên tục xuống tới tận giá trị âm \\(-1\\) rồi lên tới \\(+1\\) ở tần số cao \\(f_s\\).\n\nDo đó, tại bất kỳ thời điểm nào trên sườn sóng mang, khi \\(v_{\\text{tri}}(t)\\) đang đi qua vùng giá trị thấp (chẳng hạn \\(v_{\\text{tri}}(t) = -0{,}9\\)), ngay cả một giá trị sóng sin rất nhỏ hay thậm chí hơi âm (ví dụ \\(v_{\\text{dk}}(t) = +0{,}2\\) hoặc \\(-0{,}5\\)) vẫn lớn hơn \\(v_{\\text{tri}}(t)\\) một cách hoàn toàn tự nhiên. Ngược lại, khi sóng tam giác leo lên gần đỉnh \\(+1\\), giá trị tức thời \\(v_{\\text{tri}}(t)\\) lại vượt cao hơn \\(v_{\\text{dk}}(t)\\).\n\nChính sự đảo chiều lớn – nhỏ đều đặn hai lần trong mỗi chu kỳ sóng mang \\(T_s\\) đó tạo ra chuỗi xung đóng ngắt có độ rộng xung biến thiên liên tục và tỉ lệ tuyến tính theo giá trị tức thời của \\(v_{\\text{dk}}(t)\\): khi \\(v_{\\text{dk}}(t)\\) càng cao về phía \\(+\\hat{v}_{\\text{tri}}\\), khoảng thời gian \\(v_{\\text{dk}}(t) \u003e v_{\\text{tri}}(t)\\) càng rộng, và ngược lại."
+                  },
+                  {
+                      "id":  76,
+                      "s":  "2.1",
+                      "q":  "Từ tỉ lệ thời gian dẫn của khóa trên, hãy giải thích vì sao thành phần cơ bản của bán cầu biến thiên theo m[a].",
+                      "a":  "Ta có thể chứng minh rất trực quan mối quan hệ tuyến tính giữa biên độ thành phần cơ bản của điện áp đầu ra nghịch lưu bán cầu và chỉ số điều biên \\(m_a\\) thông qua phương pháp lấy trung bình cục bộ trên từng chu kỳ sóng mang \\(T_s = \\frac{1}{f_s}\\).\n\nXét trường hợp tần số sóng mang lớn hơn nhiều tần số cơ bản (\\(m_f = \\frac{f_s}{f_1} \\gg 1\\)), nên trong phạm vi một chu kỳ sóng mang \\(T_s\\) rất ngắn, sóng sin điều khiển \\(v_{\\text{dk}}(t) = \\hat{v}_{\\text{dk}}\\sin(\\omega_1 t)\\) có thể xem như một mức điện áp gần như không đổi. Gọi \\(d(t) = \\frac{t_{\\text{on},S1}}{T_s}\\) là tỉ số thời gian chọn khóa trên \\(S_1\\) trong chu kỳ sóng mang đang xét (khi đó khóa dưới \\(S_4\\) nhận lệnh trong phần thời gian còn lại \\(1 - d(t)\\)).\n\nĐiện áp đầu ra \\(u_{AO}\\) nhận mức \\(+\\frac{U}{2}\\) trong khoảng \\(d T_s\\) và mức \\(-\\frac{U}{2}\\) trong khoảng \\((1 - d)T_s\\). Giá trị trung bình cục bộ của \\(u_{AO}\\) trong chu kỳ sóng mang đó là:\n\\[\n\\bar{u}_{AO}(t) = \\frac{1}{T_s}\\left[\\frac{U}{2}\\, d T_s + \\left(-\\frac{U}{2}\\right)(1 - d)T_s\\right] = (2d - 1)\\frac{U}{2}\n\\]\n\nBây giờ, xét hình học tam giác đồng dạng trong một chu kỳ của sóng mang tam giác đối xứng chạy từ \\(-\\hat{v}_{\\text{tri}}\\) đến \\(+\\hat{v}_{\\text{tri}}\\) (tổng chiều cao đỉnh – đỉnh là \\(2\\hat{v}_{\\text{tri}}\\)). Với điều kiện vùng tuyến tính \\(|v_{\\text{dk}}| \\le \\hat{v}_{\\text{tri}}\\), phần thời gian mà \\(v_{\\text{dk}} \u003e v_{\\text{tri}}\\) tỉ lệ đúng bằng khoảng cách từ đáy tam giác \\(-\\hat{v}_{\\text{tri}}\\) lên tới mức \\(v_{\\text{dk}}\\) chia cho tổng chiều cao \\(2\\hat{v}_{\\text{tri}}\\):\n\\[\nd(t) = \\frac{v_{\\text{dk}}(t) - (-\\hat{v}_{\\text{tri}})}{2\\hat{v}_{\\text{tri}}} = \\frac{1}{2}\\left(1 + \\frac{v_{\\text{dk}}(t)}{\\hat{v}_{\\text{tri}}}\\right) = \\frac{1 + m_a\\sin(\\omega_1 t)}{2}\n\\]\ntrong đó \\(m_a = \\frac{\\hat{v}_{\\text{dk}}}{\\hat{v}_{\\text{tri}}}\\) là chỉ số điều biên (tỉ số giữa biên độ đỉnh sóng sin điều khiển và biên độ đỉnh sóng tam giác).\n\nThay biểu thức \\(d(t)\\) vừa tìm được vào công thức \\(\\bar{u}_{AO}(t)\\), ta thu được ngay thành phần cơ bản hình sin của điện áp đầu ra bán cầu:\n\\[\n\\bar{u}_{AO}(t) = \\big[2\\cdot\\tfrac{1 + m_a\\sin(\\omega_1 t)}{2} - 1\\big]\\frac{U}{2} = m_a\\frac{U}{2}\\sin(\\omega_1 t)\n\\]\n\nTừ đó rút ra hai kết quả cốt lõi trong vùng điều chế tuyến tính (\\(0 \\le m_a \\le 1\\)): biên độ đỉnh thành phần cơ bản là \\((\\hat{U}_{AO})_1 = m_a\\frac{U}{2}\\) và trị hiệu dụng thành phần cơ bản là \\((U_{AO})_{1,\\text{rms}} = \\frac{m_a U}{2\\sqrt{2}}\\). Cả hai đều tỉ lệ tuyến tính tuyệt đối với \\(m_a\\), cho phép điều chỉnh mượt biên độ áp AC đầu ra chỉ bằng phần mềm điều khiển."
+                  },
+                  {
+                      "id":  77,
+                      "s":  "2.1",
+                      "q":  "Phân biệt m[a], m[f] và D. Tăng m[f] có làm tăng tần số điện áp cấp cho tải không?",
+                      "a":  "Trong phân tích các bộ biến đổi điện tử công suất, ba đại lượng \\(D\\) (hay \\(d\\)), \\(m_a\\) và \\(m_f\\) có ý nghĩa vật lý hoàn toàn khác nhau, tuy đều liên quan đến quá trình điều chế độ rộng xung PWM.\n\nThứ nhất, tỉ số đóng \\(D\\) (hoặc \\(d(t)\\)) định nghĩa phần thời gian khóa bán dẫn ở trạng thái dẫn trong một chu kỳ chuyển mạch \\(T_s = \\frac{1}{f_s}\\), tức \\(D = \\frac{t_{\\text{on}}}{T_s} \\in [0, 1]\\). Trong bộ băm DC–DC xác lập, \\(D\\) là hằng số để tạo điện áp trung bình một chiều cố định; còn trong bộ nghịch lưu SinPWM, tỉ số đóng tức thời \\(d(t) = \\frac{1 + m_a\\sin(\\omega_1 t)}{2}\\) không cố định mà biến thiên tuần hoàn theo quy luật hình sin ở tần số cơ bản \\(f_1\\).\n\nThứ hai, chỉ số điều chế biên độ (chỉ số điều biên) \\(m_a\\) là tỉ số giữa biên độ đỉnh của sóng sin điều khiển và biên độ đỉnh của sóng mang tam giác:\n\\[\nm_a = \\frac{\\hat{v}_{\\text{dk}}}{\\hat{v}_{\\text{tri}}}\n\\]\nĐại lượng \\(m_a\\) quyết định biên độ biến thiên của \\(d(t)\\) quanh \\(0{,}5\\), từ đó điều khiển trực tiếp độ lớn (biên độ) của thành phần điện áp cơ bản đầu ra (trong vùng tuyến tính \\(m_a \\le 1\\), biên độ cơ bản tỉ lệ thuận với \\(m_a\\)).\n\nThứ ba, chỉ số điều chế tần số (tỉ số tần số) \\(m_f\\) là tỉ số giữa tần số sóng mang tam giác \\(f_s\\) (tần số đóng cắt van) và tần số của sóng sin điều khiển \\(f_1\\) (tần số cơ bản điện áp ra):\n\\[\nm_f = \\frac{f_s}{f_1}\n\\]\nĐại lượng \\(m_f\\) cho biết số xung chuyển mạch nằm trong một chu kỳ điện áp xoay chiều cơ bản và quyết định vị trí các nhóm hài bậc cao trên phổ tần số (tập trung quanh \\(m_f, 2m_f, 3m_f,\\dots\\)).\n\nTừ định nghĩa trên trả lời dứt khoát câu hỏi thứ hai: tăng \\(m_f\\) bằng cách tăng tần số sóng mang \\(f_s\\) (giữ nguyên \\(f_1\\)) hoàn toàn không làm tăng tần số cơ bản của điện áp xoay chiều cấp cho tải! Tần số cơ bản của tải luôn bám chặt theo tần số \\(f_1\\) của sóng sin điều khiển (ví dụ vẫn là \\(50\\text{ Hz}\\)); việc tăng \\(m_f\\) chỉ chia nhỏ chu kỳ \\(50\\text{ Hz}\\) thành nhiều xung đóng cắt mịn hơn và đẩy các hài bậc cao lên tần số cao hơn để bộ lọc dễ loại bỏ hơn."
+                  },
+                  {
+                      "id":  78,
+                      "s":  "2.1",
+                      "q":  "Khi nào nên dùng bán cầu thay cho cầu H trong bộ nghịch lưu một pha?",
+                      "a":  "Bộ nghịch lưu bán cầu một pha (2 khóa + 2 tụ chia áp) và bộ nghịch lưu cầu H một pha (4 khóa) là hai cấu trúc kinh điển cho tải xoay chiều một pha; việc chọn bán cầu thay cho cầu H chỉ thực sự có lợi trong một số điều kiện kỹ thuật và bài toán nguồn cụ thể.\n\nNên chọn nghịch lưu bán cầu khi hệ thống đã có sẵn nguồn DC đối xứng có điểm giữa ổn định (ví dụ hai cụm ắc quy mắc nối tiếp, tầng chỉnh lưu nhân đôi điện áp, hoặc thanh cái DC công suất nhỏ–trung bình chấp nhận dùng hai tụ chia áp) và điện áp đầu ra yêu cầu có biên độ vừa phải. Ưu điểm lớn nhất của bán cầu là cắt giảm một nửa số khóa bán dẫn công suất (chỉ còn 2 van thay vì 4 van), giảm một nửa số kênh mạch kích cổng, mạch bảo vệ và diện tích tản nhiệt, đồng thời giảm tổn hao dẫn vì tại mỗi thời điểm dòng tải chỉ đi qua đúng một van bán dẫn (thay vì hai van mắc nối tiếp như ở cầu H). Các ứng dụng thực tế điển hình gồm nguồn cao tần cấp cho bộ gia nhiệt cảm ứng nhỏ, chấn lưu điện tử, tầng công suất âm thanh lớp D dùng nguồn đôi \\(\\pm V_{cc}\\), hoặc bộ nguồn SMPS cầu nửa công suất trung bình.\n\nTuy nhiên, hạn chế lớn nhất của bán cầu so với cầu H nằm ở mức độ tận dụng điện áp nguồn DC và vấn đề điểm giữa: với cùng điện áp nguồn \\(U\\) và cùng chỉ số điều biên \\(m_a\\), biên độ điện áp cơ bản của bán cầu chỉ bằng đúng một nửa cầu H:\n\\[\n(\\hat{U}_{AO})_{1,\\text{bán cầu}} = m_a\\frac{U}{2} \\qquad \\text{so với} \\qquad (\\hat{U}_{AB})_{1,\\text{cầu H}} = m_a U\n\\]\nDo đó, để đạt cùng một điện áp xoay chiều đầu ra (ví dụ \\(220\\text{ V}_{\\text{rms}}\\)), nghịch lưu bán cầu bắt buộc phải sử dụng điện áp thanh cái DC \\(U\\) cao gấp đôi cầu H (lên tới \\(\\sim 650\\text{–}700\\text{ V}\\) thay vì \\(\\sim 350\\text{–}400\\text{ V}\\)), kéo theo phải chọn khóa bán dẫn có định mức điện áp chặn cao gấp đôi (đắt hơn và có \\(R_{\\text{DS(on)}}\\) lớn hơn đáng kể).\n\nNgoài ra, bán cầu không thực hiện được điều chế PWM đơn cực (luôn chỉ có hai mức \\(\\pm\\frac{U}{2}\\)) và phải gánh thêm cặp tụ chia áp dung lượng rất lớn chịu toàn bộ dòng tải tần số cơ bản (cùng mạch cân bằng điện áp điểm giữa nếu tải không đối xứng). Khi chi phí tăng điện áp nguồn và cặp tụ chia áp vượt quá phần tiết kiệm từ việc bỏ đi hai khóa, cầu H sẽ trở thành lựa chọn vượt trội hơn."
+                  },
+                  {
+                      "id":  79,
+                      "s":  "2.2",
+                      "q":  "Trình bày bốn khoảng dẫn trong một chu kỳ điện áp vuông cấp tải RL. Phân biệt xung kích và dòng thực qua van.",
+                      "a":  "Trong bộ nghịch lưu cầu H một pha điều khiển sóng vuông cấp cho tải cảm \\(R\\text{–}L\\), quy ước chiều dòng tải dương \\(i_o \u003e 0\\) đi từ \\(A\\) sang \\(B\\) và điện áp tải là \\(u_{AB} = V_A - V_B\\). Hai cặp khóa chéo \\((S_1, S_2)\\) và \\((S_3, S_4)\\) được kích bổ sung luân phiên theo từng nửa chu kỳ (nửa chu kỳ đầu kích \\(S_1, S_2\\) đặt \\(u_{AB} = +U\\); nửa chu kỳ sau kích \\(S_3, S_4\\) đặt \\(u_{AB} = -U\\)).\n\nVì tải có cuộn cảm \\(L\\), dòng điện \\(i_o\\) bị trễ pha so với điện áp \\(u_{AB}\\) một góc lệch pha nên không đổi dấu ngay tại thời điểm đảo cặp xung kích mà tiếp tục chạy theo chiều cũ trong một khoảng thời gian rồi mới cắt qua \\(0\\) và đảo chiều. Điều này tạo ra sự tách biệt rõ rệt giữa \"van nhận xung kích\" và \"van thực sự dẫn dòng\": xung kích chỉ ấn định cặp nhánh nào đóng vai trò nối \\(A, B\\) tới \\(P, N\\) (tức ấn định cực tính điện áp \\(u_{AB}\\)), còn dấu dòng tải \\(i_o\\) quyết định cặp transistor hay cặp diode song song ngược đang thực sự mang dòng.\n\nChọn mốc thời điểm đầu chu kỳ khảo sát khi dòng \\(i_o\\) vừa đổi dấu từ âm sang dương trong nửa chu kỳ điện áp dương (\\(u_{AB} = +U\\)), một chu kỳ đầy đủ chia thành bốn khoảng dẫn nối tiếp nhau:\nKhoảng 1 (\\(u_{AB} = +U,\\ i_o \u003e 0\\)): cặp \\((S_1, S_2)\\) nhận xung kích và trực tiếp dẫn dòng theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\); công suất tức thời dương, nguồn cấp năng lượng cho tải và tích từ trường vào \\(L\\).\nKhoảng 2 (\\(u_{AB} = -U,\\ i_o \u003e 0\\)): lệnh kích đã chuyển sang cặp \\((S_3, S_4)\\), nhưng cuộn cảm giữ dòng \\(i_o\\) vẫn dương nên cặp \\((S_3, S_4)\\) chưa thể dẫn; thay vào đó cặp diode song song ngược \\((D_4, D_3)\\) mở dẫn theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\), trả bớt năng lượng từ trường về nguồn trong khi dòng \\(i_o\\) giảm nhanh về \\(0\\).\nKhoảng 3 (\\(u_{AB} = -U,\\ i_o \u003c 0\\)): dòng \\(i_o\\) cắt trục \\(0\\) đảo sang âm, cặp transistor \\((S_3, S_4)\\) đang sẵn lệnh kích lập tức tiếp nhận dẫn dòng theo vòng \\(P \\rightarrow S_3 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N\\); nguồn cấp năng lượng theo chiều âm cho tải.\nKhoảng 4 (\\(u_{AB} = +U,\\ i_o \u003c 0\\)): lệnh kích quay về cặp \\((S_1, S_2)\\), nhưng dòng vẫn âm nên cặp diode \\((D_2, D_1)\\) mở dẫn theo vòng \\(N \\rightarrow D_2 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P\\), hoàn trả năng lượng về nguồn cho tới khi dòng về \\(0\\) khép kín một chu kỳ.\n\nBốn khoảng trạng thái xung kích, van dẫn thực tế, cực tính điện áp – dòng điện và chiều trao đổi công suất được tổng hợp đầy đủ trong bảng dưới đây.",
+                      "table":  "bridge4"
+                  },
+                  {
+                      "id":  80,
+                      "s":  "2.2",
+                      "q":  "Vì sao điện áp đổi dấu tại thời điểm chuyển mạch nhưng dòng đổi dấu muộn hơn? Tải thuần trở có còn đủ bốn khoảng trên không?",
+                      "a":  "Trong bộ nghịch lưu cầu H sóng vuông cấp cho tải có tính cảm kháng \\(R\\text{–}L\\), điện áp đặt lên hai đầu tải \\(u_{AB}(t)\\) nhảy bậc tức thời từ \\(+U\\) sang \\(-U\\) (hoặc ngược lại) ngay tại khoảnh khắc chuyển mạch giữa hai cặp khóa chéo, nhưng dòng điện tải \\(i(t)\\) luôn đổi dấu chậm hơn một khoảng thời gian \\(t_0 \u003e 0\\).\n\nNguyên nhân vật lý trực tiếp đến từ phương trình vi phân mạch vòng của tải \\(R\\text{–}L\\):\n\\[\nL\\frac{di}{dt} = u_{AB}(t) - R i(t) \\implies \\frac{di}{dt} = \\frac{u_{AB}(t) - R i(t)}{L}\n\\]\nVì điện áp đặt \\(u_{AB} = \\pm U\\) có biên độ hữu hạn và điện cảm \\(L \u003e 0\\), tốc độ biến thiên dòng điện \\(\\frac{di}{dt}\\) luôn là một giá trị hữu hạn. Nói cách khác, năng lượng từ trường \\(\\frac{1}{2}L i^2\\) tích trữ trong cuộn cảm không thể tiêu tan hay đổi dấu trong thời gian bằng \\(0\\), nên dòng điện \\(i(t)\\) bắt buộc phải là một hàm liên tục theo thời gian.\n\nTại thời điểm chuyển mạch (ví dụ khi \\(u_{AB}\\) đảo từ \\(+U\\) sang \\(-U\\) lúc dòng đang ở giá trị đỉnh dương \\(+I_{\\max}\\)), sự đảo dấu của điện áp chỉ làm đạo hàm \\(\\frac{di}{dt}\\) nhảy đột ngột sang giá trị âm rất lớn (\\(\\frac{-U - R I_{\\max}}{L} \u003c 0\\)). Dòng điện bắt đầu giảm dốc từ \\(+I_{\\max}\\) xuống (chạy qua diode hồi tiếp \\(D_4, D_3\\)) và phải mất một khoảng thời gian trễ \\(t_0\\) hữu hạn mới giảm tới \\(0\\) rồi đảo sang âm:\n\\[\nt_0 = \\tau\\ln\\left(\\frac{2}{1 + e^{-T/(2\\tau)}}\\right) \\qquad \\left(\\text{với } \\tau = \\frac{L}{R}\\right)\n\\]\n\nNgược lại, nếu thay tải bằng tải thuần trở lý tưởng (\\(L = 0\\)), quán tính từ trường hoàn toàn không tồn tại và dòng điện tuân theo định luật Ohm tức thời \\(i(t) = \\frac{u_{AB}(t)}{R}\\). Dòng điện cùng pha tuyệt đối với điện áp, nhảy bậc đổi dấu ngay lập tức từ \\(+\\frac{U}{R}\\) sang \\(-\\frac{U}{R}\\) đúng tại mọi thời điểm chuyển mạch (\\(t_0 = 0\\)). Khi đó, không bao giờ có trạng thái \\(u_{AB}\\) và \\(i\\) trái dấu, nên cả hai khoảng dẫn hồi tiếp qua diode \\((D_4, D_3)\\) và \\((D_1, D_2)\\) hoàn toàn biến mất; mỗi chu kỳ chỉ còn đúng hai khoảng dẫn thuần túy của hai cặp transistor \\((S_1, S_2)\\) và \\((S_3, S_4)\\)."
+                  },
+                  {
+                      "id":  81,
+                      "s":  "2.2",
+                      "q":  "Vì sao dòng qua S và D thường được vẽ toàn dương dù dòng tải có cả hai dấu?",
+                      "a":  "Khi quan sát các đồ thị dạng sóng của bộ nghịch lưu (bán cầu hay cầu H), nhiều sinh viên thắc mắc vì sao dòng điện qua tải \\(i_o(t)\\) dao động đối xứng cả miền dương lẫn miền âm, nhưng đồ thị dòng qua từng khóa transistor (\\(i_{S1}, i_{S2}, i_{S3}, i_{S4}\\)) và từng diode (\\(i_{D1}, i_{D2}, i_{D3}, i_{D4}\\)) lại luôn được vẽ nằm hoàn toàn ở phía trên trục hoành (toàn dương hoặc bằng \\(0\\)).\n\nLý do xuất phát từ bản chất dẫn dòng một chiều của linh kiện bán dẫn rời và quy ước chiều mũi tên tham chiếu riêng cho từng phần tử. Một transistor IGBT/BJT chỉ dẫn dòng theo một chiều duy nhất từ Collector xuống Emitter, còn diode song song ngược chỉ dẫn dòng theo một chiều duy nhất từ Anode sang Cathode. Vì vậy, trên sơ đồ mạch người ta luôn quy ước chiều dương của dòng riêng \\(i_{Sk}\\) và \\(i_{Dk}\\) trùng với chính chiều dẫn thuận tự nhiên của van đó, nên giá trị thực tế của chúng luôn thỏa mãn \\(i_{Sk}(t) \\ge 0\\) và \\(i_{Dk}(t) \\ge 0\\).\n\nTrong khi đó, dòng tải \\(i_o(t)\\) có duy nhất một mũi tên tham chiếu chung (chẳng hạn quy ước dương khi chảy từ \\(A\\) sang \\(B\\)). Khi dòng tải thực sự đổi chiều sang âm (\\(i_o \u003c 0\\), tức chảy từ \\(B\\) sang \\(A\\)), dòng điện đó không thể chạy ngược chiều qua van đang có hướng từ \\(A\\) sang \\(B\\), mà tự chuyển sang chảy theo đúng chiều thuận của cặp van hướng ngược lại.\n\nCụ thể trong cầu H một pha:\nKhi \\(u_{AB} = +U\\) và \\(i_o \u003e 0\\), dòng chảy thuận qua \\((S_1, S_2)\\) nên \\(i_{S1} = i_{S2} = +i_o \u003e 0\\).\nKhi \\(u_{AB} = +U\\) nhưng \\(i_o \u003c 0\\), dòng chảy ngược về nguồn theo chiều thuận từ Anode lên Cathode của \\((D_2, D_1)\\), nên trị số dòng thuận qua diode mang dấu dương:\n\\[\ni_{D1} = i_{D2} = -i_o = |i_o| \u003e 0\n\\]\nTương tự, ở nửa chu kỳ \\(u_{AB} = -U\\): khi \\(i_o \u003c 0\\) thì \\(i_{S3} = i_{S4} = -i_o \u003e 0\\); khi \\(i_o \u003e 0\\) thì \\(i_{D3} = i_{D4} = +i_o \u003e 0\\).\n\nDấu âm chỉ xuất hiện trở lại khi ta gộp hai van song song ngược của cùng một khóa tổng hợp rồi quy về chung một chiều tham chiếu (ví dụ dòng nhánh \\(i_{\\text{nhánh trên}} = i_{S1} - i_{D1}\\)), hoặc khi tính dòng nguồn một chiều \\(i_s = (i_{S1} - i_{D1}) + (i_{S3} - i_{D3})\\). Việc vẽ riêng \\(i_{Sk} \\ge 0\\) và \\(i_{Dk} \\ge 0\\) giúp tính trực tiếp trị trung bình \\(I_{\\text{tb}}\\) và hiệu dụng \\(I_{\\text{rms}}\\) để chọn định mức và tính tổn hao cho từng van."
+                  },
+                  {
+                      "id":  82,
+                      "s":  "2.2",
+                      "q":  "Khi nào dòng nguồn âm? Vì sao diode trả năng lượng về thanh cái mà công suất trung bình của tải RL vẫn dương?",
+                      "a":  "Trong bộ nghịch lưu cầu H lý tưởng (bỏ qua tổn hao đóng cắt và tổn hao dẫn trên các van), tại mọi thời điểm công suất tức thời ở phía nguồn một chiều luôn bằng công suất tức thời ở phía tải xoay chiều:\n\\[\nU i_s(t) = u_{AB}(t) i(t) \\implies i_s(t) = \\frac{u_{AB}(t)}{U} i(t)\n\\]\nVì điện áp nguồn \\(U \u003e 0\\) không đổi và \\(u_{AB}(t)\\) chỉ nhận hai giá trị \\(\\pm U\\), dấu của dòng nguồn \\(i_s(t)\\) hoàn toàn đồng nhất với dấu của công suất tức thời phía tải \\(p_t(t) = u_{AB}(t) i(t)\\).\n\nDòng nguồn \\(i_s(t)\\) mang giá trị âm chính tại các khoảng thời gian điện áp \\(u_{AB}(t)\\) và dòng tải \\(i(t)\\) trái dấu nhau — tức ngay sau mỗi thời điểm đảo điện áp cầu khi dòng tải cảm chưa kịp đổi chiều:\nKhi \\(u_{AB} = -U\\) mà \\(i \u003e 0\\) (cặp diode \\(D_4, D_3\\) dẫn), ta có \\(i_s = -i \u003c 0\\).\nKhi \\(u_{AB} = +U\\) mà \\(i \u003c 0\\) (cặp diode \\(D_2, D_1\\) dẫn), ta có \\(i_s = +i \u003c 0\\).\nTrong cả hai khoảng này, dòng điện thực tế chảy ngược vào cực dương \\(P\\) của nguồn DC (nạp ngược lại cho tụ thanh cái DC) để thu hồi phần năng lượng từ trường đang giải phóng từ cuộn cảm \\(L\\).\n\nTuy có những khoảng diode trả năng lượng về thanh cái (\\(i_s \u003c 0\\)), tổng công suất trung bình mà tải \\(R\\text{–}L\\) tiêu thụ trên cả chu kỳ vẫn chắc chắn dương vì hai lý do vật lý tách bạch giữa cuộn cảm \\(L\\) và điện trở \\(R\\):\nThứ nhất, cuộn cảm lý tưởng \\(L\\) là phần tử thuần phản kháng không tiêu thụ hay sinh ra công suất tác dụng: ở trạng thái xác lập tuần hoàn, năng lượng từ trường trong \\(L\\) cuối chu kỳ bằng đúng đầu chu kỳ (\\(\\Delta W_L = 0\\)), nên toàn bộ phần năng lượng \\(L\\) trả về nguồn trong khoảng diode dẫn thực chất chỉ là phần năng lượng chính nguồn đã nạp vào \\(L\\) trước đó trong khoảng transistor dẫn (công suất trung bình trên \\(L\\) bằng \\(0\\)).\nThứ hai, điện trở \\(R\\) luôn tiêu thụ công suất tác dụng dương bất kể dòng đi theo chiều nào, với công suất trung bình bằng \\(P_R = R I_{\\text{rms}}^2 \u003e 0\\).\n\nDo đó, trong một chu kỳ, diện tích phần dòng nguồn dương (khi transistor dẫn) luôn lớn hơn diện tích phần dòng nguồn âm (khi diode dẫn), sao cho giá trị trung bình của dòng nguồn \\(I_s \u003e 0\\) và công suất trung bình nguồn cấp bằng đúng công suất tiêu tán trên điện trở: \\(P_d = U I_s = P_t = R I_{\\text{rms}}^2 \u003e 0\\)."
+                  },
+                  {
+                      "id":  83,
+                      "s":  "2.2",
+                      "q":  "Giải thích dạng dòng tải, điện áp trên R và điện áp trên L khi cầu H tạo sóng vuông.",
+                      "a":  "Khi cầu H một pha phát điện áp sóng vuông đối xứng \\(u_{AB}(t) = \\pm U\\) (chu kỳ \\(T\\), nửa chu kỳ \\(\\frac{T}{2}\\)) đặt lên tải \\(R\\text{–}L\\) nối tiếp, các dạng sóng dòng tải \\(i(t)\\), điện áp trên điện trở \\(u_R(t)\\) và điện áp trên cuộn cảm \\(u_L(t)\\) ở trạng thái xác lập có đặc điểm giải tích rất rõ ràng.\n\nXét dạng sóng dòng tải \\(i(t)\\): trong nửa chu kỳ dương (\\(0 \\le t \u003c \\frac{T}{2}\\), \\(u_{AB} = +U\\)), phương trình \\(L\\frac{di}{dt} + R i = +U\\) có nghiệm hàm mũ tăng dần tiệm cận tới mức \\(+\\frac{U}{R}\\) với hằng số thời gian \\(\\tau = \\frac{L}{R}\\), xuất phát từ giá trị đáy \\(-I_{\\max}\\) và đạt tới đỉnh \\(+I_{\\max}\\) ở cuối nửa chu kỳ:\n\\[\ni(t) = \\frac{U}{R} - \\left(\\frac{U}{R} + I_{\\max}\\right)e^{-t/\\tau}, \\qquad \\text{với } I_{\\max} = \\frac{U}{R}\\cdot\\frac{1 - e^{-T/(2\\tau)}}{1 + e^{-T/(2\\tau)}}\n\\]\nTrong nửa chu kỳ âm (\\(\\frac{T}{2} \\le t \u003c T\\), \\(u_{AB} = -U\\)), dạng sóng đối xứng nửa sóng hoàn toàn: giảm theo hàm mũ từ \\(+I_{\\max}\\) về \\(-I_{\\max}\\) hướng tới tiệm cận \\(-\\frac{U}{R}\\).\n\nXét dạng sóng điện áp trên điện trở \\(u_R(t) = R i(t)\\): vì chỉ nhân dòng tải với hằng số \\(R\\), \\(u_R(t)\\) hoàn toàn liên tục và đồng dạng hệt với dòng tải \\(i(t)\\), dao động giữa \\(-R I_{\\max}\\) và \\(+R I_{\\max}\\) (luôn nhỏ hơn \\(\\pm U\\)).\n\nXét dạng sóng điện áp trên cuộn cảm \\(u_L(t) = u_{AB}(t) - u_R(t) = u_{AB}(t) - R i(t)\\): trái với \\(u_R(t)\\) liên tục, \\(u_L(t)\\) nhảy bậc đột ngột tại mọi thời điểm chuyển mạch! Cụ thể, ngay tại \\(t = 0^+\\) khi \\(u_{AB}\\) nhảy lên \\(+U\\) còn dòng đang ở \\(-I_{\\max}\\), điện áp trên cuộn cảm nhảy vọt lên đỉnh cực đại \\(u_L(0^+) = U + R I_{\\max} \u003e U\\) (có thể gần bằng \\(2U\\) nếu \\(\\tau\\) lớn), rồi giảm theo hàm mũ xuống mức \\(u_L\\left(\\frac{T}{2}^-\\right) = U - R I_{\\max} \u003e 0\\); ngay tại \\(t = \\frac{T}{2}^+\\) nó lập tức nhảy bậc xuống đỉnh âm \\(-(U + R I_{\\max})\\) rồi tăng dần về \\(-(U - R I_{\\max})\\).\n\nXét trường hợp giới hạn tải cảm rất lớn (\\(\\tau = \\frac{L}{R} \\gg \\frac{T}{2}\\)): theo khai triển \\(e^{-t/\\tau} \\approx 1 - \\frac{t}{\\tau}\\), mỗi đoạn hàm mũ gần như duỗi thẳng thành đoạn thẳng tuyến tính nên dòng tải \\(i(t)\\) trông gần giống sóng tam giác đối xứng (với biên độ \\(I_{\\max} \\approx \\frac{U T}{4 L}\\)), \\(u_R \\ll U\\), và hầu như toàn bộ điện áp sóng vuông \\(u_{AB} = \\pm U\\) rơi lên cuộn cảm \\(L\\)."
+                  },
+                  {
+                      "id":  84,
+                      "s":  "2.2",
+                      "q":  "Vì sao điện áp vuông đối xứng chỉ có hài lẻ? Giải thích cách tìm biên độ hài bậc n.",
+                      "a":  "Điện áp đầu ra sóng vuông đối xứng của bộ nghịch lưu cầu H một pha (\\(u(t) = +U\\) trong \\(0 \\le \\omega t \u003c \\pi\\) và \\(u(t) = -U\\) trong \\(\\pi \\le \\omega t \u003c 2\\pi\\)) sở hữu tính đối xứng hình học đặc biệt, trực tiếp quyết định cấu trúc phổ hài Fourier của nó.\n\nTrước hết, sóng vuông đối xứng thỏa mãn tính chất đối xứng nửa sóng (half-wave symmetry): dịch thời gian đi đúng nửa chu kỳ \\(\\frac{T}{2}\\) thì hàm đổi dấu hoàn toàn:\n\\[\nu\\left(t + \\frac{T}{2}\\right) = -u(t)\n\\]\nVề mặt toán học, mọi hàm tuần hoàn có đối xứng nửa sóng đều tự động triệt tiêu thành phần một chiều (\\(a_0 = 0\\), diện tích dương bằng diện tích âm) và triệt tiêu toàn bộ các hài bậc chẵn (\\(n = 2, 4, 6,\\dots\\)), vì trên hai nửa chu kỳ tích phân nhân với \\(\\sin(n\\omega t)\\) hay \\(\\cos(n\\omega t)\\) có dấu ngược nhau và bù trừ nhau bằng \\(0\\). Hơn nữa, nếu chọn gốc tọa độ \\(t = 0\\) đúng tại cạnh lên của sóng vuông thì \\(u(-t) = -u(t)\\) là hàm lẻ, nên toàn bộ các hệ số cosin \\(a_n = 0\\), chuỗi Fourier chỉ còn lại các số hạng \\(\\sin(n\\omega t)\\) với bậc \\(n\\) lẻ.\n\nĐể tìm biên độ đỉnh \\(\\hat{U}_n = b_n\\) của hài bậc \\(n\\) lẻ, ta nhân \\(u(\\omega t)\\) với \\(\\sin(n\\omega t)\\) và lấy tích phân chuẩn hóa trên một chu kỳ (lợi dụng tính đối xứng hai nửa chu kỳ):\n\\[\n\\hat{U}_n = b_n = \\frac{2}{\\pi}\\int_0^{\\pi} U\\sin(n\\omega t)\\,d(\\omega t) = \\frac{2U}{n\\pi}\\Big[-\\cos(n\\omega t)\\Big]_0^{\\pi} = \\frac{2U}{n\\pi}\\big(1 - \\cos n\\pi\\big)\n\\]\nVới \\(n\\) chẵn, \\(\\cos(n\\pi) = 1 \\implies \\hat{U}_n = 0\\). Với \\(n\\) lẻ (\\(n = 1, 3, 5, 7,\\dots\\)), \\(\\cos(n\\pi) = -1\\), cho kết quả khai triển Fourier kinh điển:\n\\[\nu_{AB}(t) = \\sum_{n=1,3,5,\\dots}^{\\infty} \\frac{4U}{n\\pi}\\sin(n\\omega t), \\qquad \\hat{U}_n = \\frac{4U}{n\\pi}, \\qquad U_{n,\\text{rms}} = \\frac{2\\sqrt{2}\\,U}{n\\pi}\n\\]\n\nBiểu thức cho thấy biên độ hài giảm tương đối chậm theo quy luật \\(\\frac{1}{n}\\) (hài bậc 3 còn tới \\(33{,}3\\%\\), hài bậc 5 còn \\(20\\%\\), hài bậc 7 còn \\(14{,}3\\%\\) so với hài cơ bản). Chính sự hiện diện mạnh của các hài lẻ bậc thấp sát tần số cơ bản này khiến điện áp sóng vuông rất khó lọc và là động lực ra đời của điều chế SinPWM."
+                  },
+                  {
+                      "id":  85,
+                      "s":  "2.2",
+                      "q":  "Vì sao biên độ đỉnh của hài cơ bản có thể lớn hơn U dù điện áp tức thời chỉ bằng ±U?",
+                      "a":  "Một kết quả trong khai triển Fourier của sóng vuông thường khiến người học bất ngờ là: dù điện áp tức thời \\(u_{AB}(t)\\) của cầu H không bao giờ vượt quá mức \\(\\pm U\\), biên độ đỉnh của thành phần hình sin cơ bản lại lớn hơn \\(U\\):\n\\[\n\\hat{U}_1 = \\frac{4U}{\\pi} \\approx 1{,}273\\,U \u003e U\n\\]\n\nĐiều này hoàn toàn không mâu thuẫn với vật lý hay định luật bảo toàn năng lượng, mà xuất phát từ sự cộng hưởng giao thoa giữa hài cơ bản và chuỗi vô hạn các hài bậc lẻ (\\(n = 3, 5, 7,\\dots\\)) tạo nên hình dạng đỉnh bằng của sóng vuông.\n\nCụ thể, điện áp tức thời thực tế là tổng chồng chất của tất cả các thành phần:\n\\[\nu_{AB}(\\omega t) = \\frac{4U}{\\pi}\\left[\\sin(\\omega t) + \\frac{1}{3}\\sin(3\\omega t) + \\frac{1}{5}\\sin(5\\omega t) + \\frac{1}{7}\\sin(7\\omega t) + \\cdots\\right]\n\\]\nHãy xét ngay tại thời điểm đỉnh của sóng sin cơ bản (\\(\\omega t = \\frac{\\pi}{2}\\)): tại đây \\(\\sin(\\frac{\\pi}{2}) = +1\\), nhưng hài bậc 3 có \\(\\sin(\\frac{3\\pi}{2}) = -1\\) (ngược pha kéo mạnh đỉnh xuống!), hài bậc 5 là \\(+1\\), hài bậc 7 là \\(-1\\),\\(\\dots\\) Tổng chuỗi đan dấu \\(1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots\\) hội tụ đúng bằng \\(\\frac{\\pi}{4}\\), nên tổng các hài bù trừ vào đỉnh sin cơ bản làm phẳng mặt trên về chính xác \\(\\frac{4U}{\\pi}\\cdot\\frac{\\pi}{4} = U\\). Ngược lại, ở gần hai cạnh lên và cạnh xuống (\\(\\omega t\\) gần \\(0\\) và \\(\\pi\\)), các hài bậc 3, 5, 7 lại cùng dấu cộng dồn với nhau để kéo điện áp vọt thẳng đứng lên \\(U\\) trong khi sin cơ bản mới đang gần \\(0\\).\n\nNgoài ra, nếu so sánh theo năng lượng / trị hiệu dụng (RMS) thay vì giá trị đỉnh tức thời, ta luôn thấy bất đẳng thức chặt theo định lý Parseval:\n\\[\nU_{1,\\text{rms}} = \\frac{\\hat{U}_1}{\\sqrt{2}} = \\frac{2\\sqrt{2}\\,U}{\\pi} \\approx 0{,}9003\\,U \u003c U_{\\text{rms}} = U\n\\]\nNăng lượng của hài cơ bản chỉ chiếm \\(\\left(\\frac{U_{1,\\text{rms}}}{U_{\\text{rms}}}\\right)^2 = \\frac{8}{\\pi^2} \\approx 81{,}1\\%\\) tổng năng lượng toàn sóng, còn \\(18{,}9\\%\\) năng lượng còn lại nằm trong các hài bậc cao. Nhầm lẫn chỉ xảy ra khi so trực tiếp giá trị đỉnh \\(\\hat{U}_1\\) với mức biên độ vuông \\(U\\) mà quên rằng hai phép so sánh đang nói về hai đại lượng khác nhau."
+                  },
+                  {
+                      "id":  86,
+                      "s":  "2.2",
+                      "q":  "Giải thích ý nghĩa của THD điện áp. Vì sao thay đổi tần số không làm giảm THD của sóng vuông lý tưởng?",
+                      "a":  "Tổng độ méo hài điện áp \\(\\text{THD}_u\\) (Total Harmonic Distortion of Voltage) là chỉ số định lượng mức độ sai lệch của một dạng sóng điện áp tuần hoàn thực tế so với dạng sóng hình sin thuần túy lý tưởng.\n\nTheo định nghĩa chuẩn, \\(\\text{THD}_u\\) bằng tỉ số giữa trị hiệu dụng tổng của tất cả các thành phần hài bậc cao (từ bậc \\(n = 2\\) trở lên) với trị hiệu dụng của thành phần cơ bản \\(U_{1,\\text{rms}}\\):\n\\[\n\\text{THD}_u = \\frac{\\sqrt{\\sum_{n=2}^{\\infty} U_{n,\\text{rms}}^2}}{U_{1,\\text{rms}}}\n\\]\nKhi dạng sóng không chứa thành phần một chiều (\\(U_0 = 0\\)), theo định lý Parseval ta có \\(U_{\\text{rms}}^2 = U_{1,\\text{rms}}^2 + \\sum_{n=2}^{\\infty} U_{n,\\text{rms}}^2\\), nên công thức được rút gọn cực kỳ tiện dụng:\n\\[\n\\text{THD}_u = \\sqrt{\\left(\\frac{U_{\\text{rms}}}{U_{1,\\text{rms}}}\\right)^2 - 1}\n\\]\n\nGiá trị \\(\\text{THD}_u\\) càng tiến gần \\(0\\%\\) thì điện áp càng gần sóng sin sạch, chất lượng điện năng càng cao; ngược lại \\(\\text{THD}_u\\) lớn chứng tỏ năng lượng bị phân tán mạnh vào các hài bậc cao gây phát nóng, méo dòng và nhiễu cho tải.\n\nÁp dụng cho điện áp sóng vuông lý tưởng biên độ \\(\\pm U\\): ta có trị hiệu dụng toàn sóng là \\(U_{\\text{rms}} = U\\) và trị hiệu dụng cơ bản là \\(U_{1,\\text{rms}} = \\frac{2\\sqrt{2}\\,U}{\\pi}\\). Thay vào công thức thu được một hằng số tuyệt đối:\n\\[\n\\text{THD}_u = \\sqrt{\\left(\\frac{U}{\\frac{2\\sqrt{2}\\,U}{\\pi}}\\right)^2 - 1} = \\sqrt{\\frac{\\pi^2}{8} - 1} \\approx 0{,}4834 = 48{,}34\\%\n\\]\n\nBiểu thức trên cho thấy \\(\\text{THD}_u\\) của sóng vuông lý tưởng hoàn toàn không phụ thuộc vào biên độ \\(U\\) lẫn tần số \\(f_1\\). Khi ta thay đổi tần số làm việc \\(f_1\\) (chẳng hạn từ \\(50\\text{ Hz}\\) lên \\(100\\text{ Hz}\\) hay \\(400\\text{ Hz}\\)) nhưng vẫn giữ nguyên hình dạng sóng vuông đối xứng, mọi tỉ lệ tương đối giữa biên độ hài bậc \\(n\\) với hài cơ bản vẫn giữ cứng ở \\(\\frac{U_n}{U_1} = \\frac{1}{n}\\), nên \\(\\text{THD}_u\\) luôn giữ nguyên ở mức \\(48{,}34\\%\\). Muốn giảm \\(\\text{THD}_u\\) phải thay đổi hình dạng sóng (chuyển sang điều chế góc cắt, SinPWM hoặc lắp bộ lọc thông thấp)."
+                  },
+                  {
+                      "id":  87,
+                      "s":  "2.2",
+                      "q":  "Cùng một điện áp vuông, vì sao tải RL thường có THD dòng thấp hơn tải R? Dòng cơ bản trễ pha bao nhiêu?",
+                      "a":  "Khi đặt cùng một điện áp sóng vuông (có \\(\\text{THD}_u = 48{,}34\\%\\)) lên hai tải khác nhau là tải thuần trở \\(R\\) và tải cảm kháng \\(R\\text{–}L\\), dạng sóng dòng điện qua tải \\(R\\text{–}L\\) luôn \"gần sin hơn\" rõ rệt và có tổng độ méo hài dòng \\(\\text{THD}_i\\) thấp hơn nhiều so với tải thuần trở \\(R\\).\n\nCơ chế vật lý nằm ở đặc tính tổng trở phụ thuộc tần số của cuộn cảm \\(L\\). Theo nguyên lý chồng chất cho mạch tuyến tính, ở mỗi tần số hài bậc \\(n\\) (\\(f_n = n f_1\\), tần số góc \\(n\\omega\\)), cảm kháng của cuộn cảm tăng tỉ lệ thuận với bậc hài \\(X_{Ln} = n\\omega L\\), nên tổng trở tải tại bậc hài \\(n\\) là:\n\\[\nZ_n = \\sqrt{R^2 + (n\\omega L)^2} \\implies I_{n,\\text{rms}} = \\frac{U_{n,\\text{rms}}}{\\sqrt{R^2 + (n\\omega L)^2}}\n\\]\n\nSo sánh biên độ dòng hài bậc \\(n\\) với dòng cơ bản (\\(n = 1\\)) ở hai loại tải:\nĐối với tải thuần trở \\(R\\) (\\(L = 0\\)), tổng trở bằng hằng số \\(Z_n = R\\) với mọi bậc hài, nên \\(\\frac{I_n}{I_1} = \\frac{U_n}{U_1} = \\frac{1}{n}\\). Dòng điện có dạng sóng vuông hệt điện áp, suy ra \\(\\text{THD}_{i,R} = \\text{THD}_u = 48{,}34\\%\\).\nĐối với tải cảm \\(R\\text{–}L\\) (\\(L \u003e 0\\)), tỉ số dòng hài bậc \\(n\\) trên dòng cơ bản bị nén giảm thêm bởi hệ số lọc của cuộn cảm:\n\\[\n\\frac{I_n}{I_1} = \\frac{U_n}{U_1}\\cdot\\frac{\\sqrt{R^2 + (\\omega L)^2}}{\\sqrt{R^2 + (n\\omega L)^2}} \u003c \\frac{U_n}{U_1} \\qquad (\\forall n \\ge 3)\n\\]\nKhi \\(n\\omega L \\gg R\\), hài dòng giảm rất nhanh xấp xỉ theo quy luật \\(\\frac{1}{n^2}\\) (vì \\(U_n \\propto \\frac{1}{n}\\) và \\(Z_n \\propto n\\)) thay vì \\(\\frac{1}{n}\\). Chính cuộn cảm tải đóng vai trò một bộ lọc thông thấp tự nhiên chặn mạnh các dòng hài bậc cao, làm giảm đáng kể \\(\\text{THD}_i\\) (càng cảm nặng tức \\(\\frac{\\omega L}{R}\\) càng lớn thì \\(\\text{THD}_i\\) càng nhỏ, tiến sát khoảng \\(4{,}6\\%\\) cho sóng vuông khi \\(L \\to \\infty\\)).\n\nVề góc lệch pha của thành phần cơ bản: tại tần số cơ bản \\(\\omega = 2\\pi f_1\\), dòng điện cơ bản \\(i_1(t)\\) luôn trễ pha so với điện áp cơ bản \\(u_1(t)\\) một góc đúng bằng góc tổng trở tải ở tần số cơ bản:\n\\[\n\\varphi_1 = \\arctan\\left(\\frac{\\omega L}{R}\\right) = \\arctan\\left(\\frac{2\\pi f_1 L}{R}\\right)\n\\]"
+                  },
+                  {
+                      "id":  88,
+                      "s":  "2.2",
+                      "q":  "Khi tính công suất tải RL, chỉ dùng U[1]I[1]cosφ[1] có luôn đủ không? Phân biệt cosφ[1] và hệ số công suất tổng.",
+                      "a":  "Khi tải \\(R\\text{–}L\\) được cấp điện bởi điện áp không hình sin (như sóng vuông của nghịch lưu), việc tính công suất tác dụng chỉ bằng tích thành phần cơ bản \\(P_1 = U_{1,\\text{rms}} I_{1,\\text{rms}} \\cos\\varphi_1\\) không luôn đủ để ra kết quả chính xác tuyệt đối, mà chỉ là một giá trị xấp xỉ tốt khi dòng điện gần như hình sin (\\(\\text{THD}_i\\) nhỏ).\n\nVề bản chất chính xác, do tính trực giao của các hài khác bậc nhau, tổng công suất tác dụng tiêu thụ trên tải \\(R\\text{–}L\\) bằng tổng công suất tác dụng của tất cả các thành phần hài (và cũng đúng bằng công suất nhiệt tỏa ra trên điện trở \\(R\\) bởi trị hiệu dụng toàn sóng của dòng điện):\n\\[\nP = \\sum_{n=1,3,5,\\dots}^{\\infty} U_{n,\\text{rms}} I_{n,\\text{rms}}\\cos\\varphi_n = R \\sum_{n=1,3,5,\\dots}^{\\infty} I_{n,\\text{rms}}^2 = R I_{\\text{rms}}^2\n\\]\nTrong đó \\(P_1 = U_{1,\\text{rms}} I_{1,\\text{rms}} \\cos\\varphi_1 = R I_{1,\\text{rms}}^2\\) chỉ là phần công suất tác dụng cơ bản. Các dòng hài bậc cao (\\(n = 3, 5, 7,\\dots\\)) tuy không tạo ra công suất hữu ích (ví dụ không tạo mômen quay thuận đều trong động cơ), nhưng vẫn chạy qua điện trở \\(R\\) và đóng góp thêm phần công suất nhiệt \\(\\sum_{n\\ge 3} R I_{n,\\text{rms}}^2\\). Với tải cảm rất lớn (\\(\\omega L \\gg R\\)), dòng hài rất bé nên \\(P \\approx P_1\\) (sai số dưới \\(1\\%\\)); nhưng với tải ít cảm hoặc gần thuần trở, bỏ qua các hài bậc cao sẽ gây sai số lên tới gần \\(19\\%\\) (vì \\(P_1 = \\frac{8}{\\pi^2}P \\approx 0{,}811 P\\) ở tải thuần trở!).\n\nTương tự, cần phân biệt chặt chẽ giữa \\(\\cos\\varphi_1\\) và hệ số công suất tổng \\(\\text{PF}\\):\nĐại lượng \\(\\cos\\varphi_1\\) gọi là hệ số dịch pha (DPF — Displacement Power Factor), chỉ phản ánh sự lệch pha \\(\\varphi_1\\) giữa sóng sin điện áp cơ bản và sóng sin dòng điện cơ bản.\nTrong khi đó, hệ số công suất tổng (True Power Factor, \\(\\text{PF}\\)) được định nghĩa theo tổng công suất tác dụng và công suất biểu kiến toàn sóng:\n\\[\n\\text{PF} = \\frac{P}{S} = \\frac{P}{U_{\\text{rms}} I_{\\text{rms}}}\n\\]\n(Trong trường hợp điện áp là sin sạch còn dòng bị méo, ta có công thức nổi tiếng \\(\\text{PF} = \\frac{I_{1,\\text{rms}}}{I_{\\text{rms}}}\\cos\\varphi_1 = \\frac{\\cos\\varphi_1}{\\sqrt{1 + \\text{THD}_i^2}}\\)). Chỉ khi cả điện áp lẫn dòng điện đều là sóng sin thuần túy thì \\(\\text{PF} = \\cos\\varphi_1\\); còn khi dạng sóng bị méo hài, \\(\\text{PF}\\) luôn nhỏ hơn \\(\\cos\\varphi_1\\) do công suất méo hài làm tăng \\(S = U_{\\text{rms}} I_{\\text{rms}}\\) mà không tăng công suất hữu ích tương ứng."
+                  },
+                  {
+                      "id":  89,
+                      "s":  "2.2",
+                      "q":  "Vì sao thay đổi tần số sóng vuông chưa đủ để điều chỉnh độc lập biên độ áp cơ bản? Nêu ứng dụng phù hợp.",
+                      "a":  "Ở chế độ nghịch lưu cầu H sóng vuông chuẩn (mỗi cặp khóa chéo dẫn đúng nửa chu kỳ \\(180^\\circ\\) điện), việc chỉ thay đổi tần số đóng cắt \\(f_1\\) hoàn toàn không thể điều chỉnh độc lập biên độ thành phần điện áp cơ bản.\n\nChứng minh ngay từ kết quả khai triển Fourier của sóng vuông đối xứng: biên độ đỉnh và trị hiệu dụng của hài cơ bản chỉ phụ thuộc duy nhất vào điện áp nguồn một chiều \\(U\\):\n\\[\n\\hat{U}_1 = \\frac{4U}{\\pi}, \\qquad U_{1,\\text{rms}} = \\frac{2\\sqrt{2}\\,U}{\\pi} \\approx 0{,}9003\\,U\n\\]\nKhi ta thay đổi chu kỳ đóng cắt \\(T = \\frac{1}{f_1}\\), ta chỉ co giãn trục thời gian để đổi tần số cơ bản \\(f_1\\), trong khi tỉ lệ diện tích xung trên mỗi chu kỳ không hề thay đổi nên biên độ \\(\\hat{U}_1\\) vẫn bị khóa cứng ở \\(\\frac{4U}{\\pi}\\). Điều này đặc biệt bất lợi khi cấp cho động cơ AC (cần điều chỉnh đồng thời cả điện áp lẫn tần số theo luật \\(\\frac{U_1}{f_1} = \\text{const}\\) để tránh bão hòa từ thông khi giảm tốc).\n\nDo đó, nếu muốn giữ dạng sóng vuông đối xứng mà vẫn điều chỉnh được biên độ áp đầu ra, hệ thống bắt buộc phải lắp thêm một tầng biến đổi điện áp DC có điều khiển ở phía trước (như bộ chỉnh lưu có điều khiển hoặc bộ băm DC–DC Buck/Boost) để thay đổi điện áp thanh cái \\(U\\); hoặc phải bỏ sóng vuông \\(180^\\circ\\) để chuyển sang điều khiển dịch pha (sóng gần vuông có khoảng mức \\(0\\) với góc rộng xung thay đổi, \\(\\hat{U}_1 = \\frac{4U}{\\pi}\\sin\\frac{\\beta}{2}\\)) hoặc chuyển sang điều chế SinPWM.\n\nDù có hạn chế đó, nghịch lưu sóng vuông vẫn phát huy ưu thế lớn (tổn hao chuyển mạch cực thấp vì mỗi khóa chỉ đóng ngắt một lần mỗi chu kỳ, hiệu suất cao và biên độ cơ bản tận dụng tối đa thanh cái DC) trong các ứng dụng đặc thù: tải chấp nhận điện áp méo hài (bộ lưu điện UPS offline công suất nhỏ cấp cho nguồn xung máy tính), các bộ biến đổi DC–DC cách ly cầu đẩy/cầu đầy (Full-Bridge SMPS), và đặc biệt là các bộ nghịch lưu cộng hưởng cấp cho lò gia nhiệt cảm ứng cao tần hoặc nguồn chiếu sáng cao tần — nơi chính mạch cộng hưởng \\(L\\text{–}C\\) của tải tự động lọc bỏ các hài bậc cao và việc thay đổi tần số làm việc quanh tần số cộng hưởng lại trực tiếp điều khiển được công suất đầu ra."
+                  },
+                  {
+                      "id":  90,
+                      "s":  "2.2",
+                      "q":  "Tại sao cùng là cầu H nhưng khi làm bộ băm lại tạo DC, còn khi nghịch lưu lại tạo AC?",
+                      "a":  "Sự thật rằng cùng một sơ đồ mạch phần cứng cầu H bốn khóa công suất lại có thể hoạt động như một bộ băm DC–DC bốn góc phần tư (tạo điện áp một chiều \\(U_t\\)) hoặc như một bộ nghịch lưu DC–AC một pha (tạo điện áp xoay chiều \\(u_{AB}\\)) cho thấy bản chất thống nhất của điện tử công suất: mạch công suất chỉ là tầng chấp hành tạo mức áp, còn chức năng biến đổi năng lượng do quy luật điều chế xung kích và cấu trúc lọc/tải quyết định.\n\nXét riêng phần cứng cầu H (\\(S_1/D_1, S_2/D_2, S_3/D_3, S_4/D_4\\)), tại mọi thời điểm mạch cầu chỉ làm một nhiệm vụ sơ cấp duy nhất là nối hai đầu tải \\(A, B\\) tới hai thanh cái \\(P, N\\) để tạo ra một trong ba mức điện áp tức thời \\(+U\\), \\(0\\) hoặc \\(-U\\), đồng thời cho phép dòng tải chảy tự do theo cả hai chiều.\n\nKhi vận hành ở chế độ bộ băm DC–DC, bộ điều khiển giữ tỉ số đóng \\(D\\) là một hằng số (hoặc thay đổi chậm theo yêu cầu tốc độ/mômen DC) trong nhiều chu kỳ chuyển mạch liên tiếp. Do đó, thành phần trung bình ngắn hạn của chuỗi xung luôn giữ một cực tính không đổi (chẳng hạn \\(U_t = (2D - 1)U\\) ở điều khiển lưỡng cực), và tải (động cơ DC hoặc mạch lọc \\(L\\text{–}C\\) đầu ra) trích lấy thành phần một chiều này làm đại lượng hữu ích.\n\nNgược lại, khi vận hành ở chế độ bộ nghịch lưu DC–AC, bộ điều khiển làm cho cực tính và độ rộng xung thay đổi tuần hoàn đối xứng theo chu kỳ cơ bản \\(T_1 = \\frac{1}{f_1}\\) (bằng sóng vuông đảo dấu sau mỗi \\(\\frac{T_1}{2}\\) hoặc bằng SinPWM với tỉ số đóng tức thời \\(d(t) = \\frac{1 + m_a\\sin(2\\pi f_1 t)}{2}\\)). Lúc này giá trị trung bình một chiều trên cả chu kỳ bằng \\(0\\), còn thành phần hữu ích được truyền tới tải (động cơ AC, lưới điện xoay chiều hoặc bộ lọc LC sin) chính là sóng hài cơ bản xoay chiều đổi dấu ở tần số \\(f_1\\).\n\nNhư vậy, bộ băm DC–DC cầu H thực chất có thể xem như trường hợp đặc biệt của bộ nghịch lưu SinPWM có tần số cơ bản \\(f_1 = 0\\text{ Hz}\\) (sóng điều khiển là một đường thẳng hằng số thay vì hình sin); cùng một cấu trúc phần cứng cầu H nhưng thay đổi tín hiệu tham chiếu điều chế là biến đổi hoàn toàn bản chất đầu ra từ DC sang AC."
+                  },
+                  {
+                      "id":  91,
+                      "s":  "2.3",
+                      "q":  "Phân tích cách tạo điện áp lưỡng cực và các đường dẫn khi dòng tải còn dương.",
+                      "a":  "Trong bộ nghịch lưu cầu H một pha điều chế độ rộng xung lưỡng cực (Bipolar SinPWM), hai nhánh cầu không điều khiển độc lập mà ghép cứng thành hai cặp khóa chéo bổ sung là \\((S_1, S_2)\\) và \\((S_3, S_4)\\), sử dụng duy nhất một phép so sánh giữa sóng sin điều khiển \\(v_{\\text{dk}}(t)\\) và sóng mang tam giác \\(v_{\\text{tri}}(t)\\).\n\nQuy luật phát xung kích và tạo mức điện áp lưỡng cực (chỉ nhảy trực tiếp giữa \\(+U\\) và \\(-U\\), không có mức \\(0\\)) như sau:\nKhi \\(v_{\\text{dk}}(t) \u003e v_{\\text{tri}}(t)\\), bộ so sánh kích đồng thời cặp chéo \\((S_1, S_2)\\) và ngắt \\((S_3, S_4)\\), nối \\(A\\) với \\(P\\) và \\(B\\) với \\(N\\) nên điện áp tải \\(u_{AB} = +U\\).\nKhi \\(v_{\\text{dk}}(t) \u003c v_{\\text{tri}}(t)\\), bộ so sánh kích đồng thời cặp chéo \\((S_3, S_4)\\) và ngắt \\((S_1, S_2)\\), nối \\(A\\) với \\(N\\) và \\(B\\) với \\(P\\) nên điện áp tải \\(u_{AB} = -U\\).\n\nXét đường đi của dòng điện tải (quy ước dương \\(i_o \u003e 0\\) đi từ \\(A\\) sang \\(B\\)) khi dòng tải đang dương (\\(i_o \u003e 0\\)):\nỞ khoảng \\(v_{\\text{dk}} \u003e v_{\\text{tri}}\\) (kích \\(S_1, S_2\\), \\(u_{AB} = +U\\)): dòng chảy đúng chiều thuận qua hai transistor đang được kích theo vòng \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\); nguồn \\(U\\) cấp năng lượng cho tải và dòng \\(i_o\\) có xu hướng tăng.\nỞ khoảng \\(v_{\\text{dk}} \u003c v_{\\text{tri}}\\) (kích \\(S_3, S_4\\), \\(u_{AB} = -U\\)): do tải có tính cảm kháng nên dòng \\(i_o\\) vẫn tiếp tục chạy theo chiều dương từ \\(A\\) sang \\(B\\); cặp transistor \\((S_3, S_4)\\) không thể dẫn ngược chiều này nên dòng buộc phải đi qua cặp diode song song ngược \\((D_4, D_3)\\) theo vòng \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\), trả năng lượng từ cuộn cảm về nguồn \\(U\\) và làm dòng \\(i_o\\) giảm nhanh.\n\nHoàn toàn tương tự khi dòng tải đang mang dấu âm (\\(i_o \u003c 0\\), chảy từ \\(B\\) sang \\(A\\)): ở khoảng mức áp \\(+U\\) (kích \\(S_1, S_2\\)), cặp diode \\((D_2, D_1)\\) dẫn hồi tiếp theo vòng \\(N \\rightarrow D_2 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P\\); còn ở khoảng mức áp \\(-U\\) (kích \\(S_3, S_4\\)), cặp transistor \\((S_3, S_4)\\) dẫn trực tiếp theo vòng \\(P \\rightarrow S_3 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N\\).\n\nNhư vậy, trong mỗi chu kỳ sóng mang tần số cao \\(f_s\\), ngay cả khi dòng tải giữ nguyên một dấu dương, mạch vẫn liên tục luân phiên giữa hai trạng thái cấp năng lượng qua transistor và trả năng lượng về thanh cái DC qua diode."
+                  },
+                  {
+                      "id":  92,
+                      "s":  "2.3",
+                      "q":  "Tại sao biên độ hài cơ bản của PWM lưỡng cực gấp đôi bán cầu dù không tăng điện áp nguồn?",
+                      "a":  "Dù dùng chung một nguồn áp một chiều \\(U\\) và cùng chỉ số điều biên \\(m_a\\), nghịch lưu cầu H điều chế PWM lưỡng cực luôn tạo ra thành phần điện áp cơ bản có biên độ lớn gấp đúng hai lần so với nghịch lưu bán cầu. Điều này bắt nguồn từ việc tải được nối vi sai giữa hai nhánh cầu đảo pha nhau thay vì nối vào điểm giữa \\(O\\) cố định ở mức \\(\\frac{U}{2}\\).\n\nĐể chứng minh chặt chẽ, ta giả định điểm giữa ảo \\(O\\) của nguồn một chiều \\(U\\) (sao cho \\(V_P - V_O = +\\frac{U}{2}\\) và \\(V_N - V_O = -\\frac{U}{2}\\)). Trong điều chế lưỡng cực, mỗi khi nhánh \\(A\\) nối lên \\(P\\) (\\(S_1\\) đóng) thì nhánh \\(B\\) lập tức nối xuống \\(N\\) (\\(S_2\\) đóng), và khi nhánh \\(A\\) nối xuống \\(N\\) (\\(S_4\\) đóng) thì nhánh \\(B\\) nối lên \\(P\\) (\\(S_3\\) đóng). Do đó tại mọi thời điểm, điện thế cực hai nhánh so với điểm giữa \\(O\\) luôn đối dấu tuyệt đối với nhau:\n\\[\nu_{BO}(t) = -u_{AO}(t)\n\\]\n\nĐiện áp đặt trực tiếp lên hai đầu tải \\(u_{AB}(t)\\) là hiệu điện thế giữa hai cực \\(A\\) và \\(B\\):\n\\[\nu_{AB}(t) = u_{AO}(t) - u_{BO}(t) = u_{AO}(t) - \\big(-u_{AO}(t)\\big) = 2\\,u_{AO}(t)\n\\]\nVì dạng sóng \\(u_{AO}(t)\\) của một nhánh đơn chính là điện áp đầu ra của bộ nghịch lưu bán cầu (nhảy giữa \\(\\pm\\frac{U}{2}\\), có biên độ đỉnh cơ bản \\((\\hat{U}_{AO})_1 = m_a\\frac{U}{2}\\) trong vùng tuyến tính \\(m_a \\le 1\\)), nhân đôi dạng sóng tức thời kéo theo mọi thành phần hài — kể cả thành phần cơ bản — đều tăng gấp đôi.\n\nSuy ra trong vùng điều chế tuyến tính (\\(0 \\le m_a \\le 1\\)), biên độ đỉnh và trị hiệu dụng thành phần cơ bản của cầu H PWM lưỡng cực là:\n\\[\n(\\hat{U}_{AB})_1 = m_a U, \\qquad (U_{AB})_{1,\\text{rms}} = \\frac{m_a U}{\\sqrt{2}}\n\\]\nĐiểm đặc biệt có lợi về mặt kinh tế – kỹ thuật là dù điện áp đầu ra tăng gấp đôi (tận dụng \\(100\\%\\) điện áp nguồn DC), điện áp chặn cực đại đặt lên từng khóa bán dẫn riêng lẻ trong mô hình lý tưởng vẫn chỉ bằng \\(U\\) (bằng đúng điện áp chặn của khóa trong bán cầu) chứ không hề tăng lên \\(2U\\), vì mỗi khóa chỉ nằm trên một nhánh giữa hai thanh cái \\(P\\) và \\(N\\)."
+                  },
+                  {
+                      "id":  93,
+                      "s":  "2.3",
+                      "q":  "Giảm m[a] có làm giảm trị hiệu dụng toàn sóng PWM lưỡng cực chưa lọc không?",
+                      "a":  "Giảm chỉ số điều biên \\(m_a\\) trong điều chế PWM lưỡng cực hoàn toàn không làm giảm trị hiệu dụng toàn sóng (RMS tổng) của điện áp đầu ra chưa qua bộ lọc \\(u_{AB}(t)\\). Đây là một câu hỏi bẫy kinh điển kiểm tra xem sinh viên có phân biệt rạch ròi giữa \"trị hiệu dụng toàn sóng\" và \"trị hiệu dụng hài cơ bản\" hay không.\n\nTa chứng minh ngay từ định nghĩa trị hiệu dụng của điện áp tức thời \\(u_{AB}(t)\\):\n\\[\nU_{AB,\\text{rms}} = \\sqrt{\\frac{1}{T_1}\\int_0^{T_1} u_{AB}^2(t)\\,dt}\n\\]\nTrong chế độ PWM lưỡng cực lý tưởng (bỏ qua thời gian chết và sụt áp van), tại bất kỳ thời điểm \\(t\\) nào trong chu kỳ, điện áp \\(u_{AB}(t)\\) cũng chỉ nhận một trong hai giá trị \\(+U\\) hoặc \\(-U\\). Do đó bình phương tức thời của nó luôn là hằng số:\n\\[\nu_{AB}^2(t) = (\\pm U)^2 = U^2 \\quad (\\forall t) \\implies U_{AB,\\text{rms}} = \\sqrt{\\frac{1}{T_1}\\int_0^{T_1} U^2\\,dt} = U\n\\]\n\nKết quả cho thấy \\(U_{AB,\\text{rms}} = U\\) là hằng số bất biến, hoàn toàn độc lập với \\(m_a\\) (kể cả khi \\(m_a = 0{,}8\\), \\(m_a = 0{,}2\\) hay thậm chí \\(m_a = 0\\))! Khi ta giảm \\(m_a\\), tỉ lệ thời gian tồn tại của xung dương và xung âm tiến gần về \\(50\\% / 50\\%\\), làm cho trị hiệu dụng thành phần cơ bản \\((U_{AB})_{1,\\text{rms}} = \\frac{m_a U}{\\sqrt{2}}\\) giảm tuyến tính theo \\(m_a\\).\n\nVậy phần năng lượng còn lại đi đâu? Theo định lý Parseval \\(U_{AB,\\text{rms}}^2 = U_{1,\\text{rms}}^2 + \\sum_{h\\ge 2} U_{h,\\text{rms}}^2 = U^2\\), khi giảm \\(m_a\\), năng lượng chỉ chuyển dịch từ thành phần cơ bản sang các nhóm hài chuyển mạch bậc cao (quanh \\(m_f, 2m_f,\\dots\\)), khiến tổng độ méo hài điện áp \\(\\text{THD}_u = \\sqrt{\\frac{2}{m_a^2} - 1}\\) thực chất tăng vọt khi \\(m_a\\) giảm nhỏ. (Lưu ý: điều này khác với PWM đơn cực — nơi có mức \\(0\\) nên giảm \\(m_a\\) sẽ làm giảm cả \\(U_{AB,\\text{rms}}\\) toàn sóng!).\n\nDo đó, khi làm bài thi hay đọc thông số kỹ thuật nghịch lưu PWM lưỡng cực, cần đọc cực kỳ kỹ xem đề hỏi trị hiệu dụng toàn sóng chưa lọc (\\(U\\)) hay trị hiệu dụng thành phần cơ bản (\\(\\frac{m_a U}{\\sqrt{2}}\\))."
+                  },
+                  {
+                      "id":  94,
+                      "s":  "2.3",
+                      "q":  "Quá điều chế xảy ra khi nào? Vì sao muốn tăng điện áp ra bằng cách tăng m[a] lại gặp giới hạn?",
+                      "a":  "Chế độ quá điều chế (overmodulation) trong nghịch lưu SinPWM xảy ra khi biên độ đỉnh của sóng sin điều khiển vượt quá biên độ đỉnh của sóng mang tam giác, tức chỉ số điều biên \\(m_a = \\frac{\\hat{v}_{\\text{dk}}}{\\hat{v}_{\\text{tri}}} \u003e 1\\).\n\nVề mặt vật lý trên bộ so sánh PWM, khi \\(m_a \u003e 1\\), ở các vùng gần đỉnh dương và đỉnh âm của sóng sin cơ bản, đường \\(v_{\\text{dk}}(t)\\) vọt ra ngoài dải quét \\([-\\hat{v}_{\\text{tri}}, +\\hat{v}_{\\text{tri}}]\\) của sóng tam giác nên không còn cắt sóng tam giác nữa. Trong các khoảng đó, xung chuyển mạch bị \"mất rãnh\" và giữ dính cứng liên tục ở mức \\(+U\\) (vùng đỉnh dương) hoặc \\(-U\\) (vùng đỉnh âm). Quá trình mất xung này có nghĩa là tỉ số đóng cục bộ \\(d(t)\\) bị bão hòa ở \\(1\\) và \\(0\\), không còn biến thiên theo hình sin lý tưởng nữa.\n\nChính sự bão hòa đó tạo ra hai hệ quả và giới hạn chặt chẽ khi ta cố tăng \\(m_a\\) để nâng điện áp đầu ra:\nThứ nhất, biên độ thành phần cơ bản \\((\\hat{U}_{AB})_1\\) không còn tăng tuyến tính theo công thức \\(m_a U\\) nữa mà tăng chậm dần theo đường cong phi tuyến bão hòa. Khi tiếp tục tăng \\(m_a\\) rất lớn (về mặt lý thuyết \\(m_a \\to \\infty\\), thực tế với \\(m_f\\) lớn khoảng \\(m_a \u003e 3{,}24\\) là các xung gần như biến mất hết), dạng sóng PWM chuyển tiếp hoàn toàn thành dạng sóng vuông một xung mỗi nửa chu kỳ, nơi biên độ cơ bản chạm trần tuyệt đối không thể vượt qua được là:\n\\[\nU \u003c (\\hat{U}_{AB})_{1,\\text{quá điều chế}} \\le \\frac{4U}{\\pi} \\approx 1{,}273\\,U\n\\]\n(còn với nghịch lưu bán cầu thì trần tuyệt đối là \\(\\frac{2U}{\\pi}\\)).\n\nThứ hai, sự mất xung và bị xén đỉnh sóng sin điều chế khiến phổ điện áp đầu ra xuất hiện trở lại hàng loạt hài bậc thấp sát tần số cơ bản (bậc \\(3, 5, 7, 9,\\dots\\)), làm tăng mạnh \\(\\text{THD}_u\\), gây méo dòng tải, tăng tổn hao và rung mômen trong động cơ — mất đi ưu điểm cốt lõi của SinPWM.\n\nVì vậy, không bao giờ được áp dụng công thức tuyến tính \\((\\hat{U}_{AB})_1 = m_a U\\) cho \\(m_a \u003e 1\\); khi cần điện áp cơ bản cao hơn \\(U\\) mà vẫn giữ chất lượng sóng sin tốt, phải nâng điện áp thanh cái DC \\(U\\) thay vì ép \\(m_a\\) vào vùng quá điều chế sâu."
+                  },
+                  {
+                      "id":  95,
+                      "s":  "2.3",
+                      "q":  "Với m[f] = 21 và f[1] = 50 Hz, giải thích vì sao cần xét các bậc 19, 21, 23. Các tần số tương ứng là bao nhiêu?",
+                      "a":  "Trong bộ nghịch lưu bán cầu hoặc cầu H điều chế PWM lưỡng cực, phổ hài của điện áp đầu ra không phân bố rải rác ở các hài bậc thấp (\\(3, 5, 7\\)) như sóng vuông, mà được đẩy lên tập trung thành từng cụm (nhóm hài) xoay quanh tần số sóng mang \\(f_s\\) và các bội số nguyên \\(j f_s\\) của nó.\n\nTheo kết quả khai triển chuỗi Fourier hai biến (hàm Bessel) trong giáo trình, bậc hài ứng viên \\(h = \\frac{f_h}{f_1}\\) có dạng tổng quát:\n\\[\nh = j m_f \\pm k \\qquad (j = 1, 2, 3,\\dots;\\ k = 0, 1, 2,\\dots)\n\\]\nvới quy tắc chọn cặp số nguyên \\((j, k)\\) bắt buộc tổng \\(j + k\\) phải là số lẻ (vì biên độ tỉ lệ với \\(\\left|\\sin\\left(\\frac{(j+k)\\pi}{2}\\right)\\right|\\)):\nKhi \\(j\\) là số lẻ (\\(j = 1, 3, 5,\\dots\\)), chỉ tồn tại các giá trị \\(k\\) chẵn (\\(k = 0, 2, 4,\\dots\\)), tức các hài tại tâm \\(j m_f\\) và các dải biên đối xứng \\(j m_f \\pm 2,\\ j m_f \\pm 4,\\dots\\)\nKhi \\(j\\) là số chẵn (\\(j = 2, 4, 6,\\dots\\)), chỉ tồn tại các giá trị \\(k\\) lẻ (\\(k = 1, 3, 5,\\dots\\)), tức không có hài tại đúng tâm \\(j m_f\\) mà chỉ có các dải biên \\(j m_f \\pm 1,\\ j m_f \\pm 3,\\dots\\)\n\nÁp dụng cho nhóm hài thấp nhất và quan trọng nhất (nhóm \\(j = 1\\) quanh tần số sóng mang, gần tần số cơ bản nhất nên khó lọc nhất) với \\(m_f = 21\\) và \\(f_1 = 50\\text{ Hz}\\):\nLấy \\(k = 0\\) cho hài chính tại tần số sóng mang: \\(h = m_f = 21\\).\nLấy \\(k = 2\\) cho cặp dải biên chính lớn nhất sát hai bên tâm: \\(h = m_f - 2 = 19\\) và \\(h = m_f + 2 = 23\\). (Các dải biên xa hơn như \\(k = 4 \\implies h = 17, 25\\) có biên độ nhỏ hơn rất nhiều trong vùng tuyến tính \\(m_a \\le 1\\)).\n\nTần số thực của từng bậc hài tính theo \\(f_h = h f_1\\):\n\\[\nf_{19} = 19 \\times 50 = 950\\text{ Hz}, \\qquad f_{21} = 21 \\times 50 = 1\\,050\\text{ Hz}, \\qquad f_{23} = 23 \\times 50 = 1\\,150\\text{ Hz}\n\\]\nViệc xác định đúng cụm hài đầu tiên \\(19, 21, 23\\) (đặc biệt là hài thấp nhất \\(f_{19} = 950\\text{ Hz}\\)) là cơ sở trực tiếp để chọn tần số cắt \\(f_c\\) cho bộ lọc thông thấp \\(L\\text{–}C\\) đầu ra sao cho \\(f_1 \\ll f_c \\ll f_{19}\\)."
+                  },
+                  {
+                      "id":  96,
+                      "s":  "2.3",
+                      "q":  "Quy tắc chẵn lẻ của j, k có bảo đảm mọi hài dự đoán đều xuất hiện rõ trên phổ không?",
+                      "a":  "Quy tắc chẵn lẻ của cặp chỉ số \\((j, k)\\) — tức \\(j + k\\) lẻ trong biểu thức bậc hài \\(h = j m_f \\pm k\\) — là điều kiện cần để xác định các vị trí tần số có khả năng xuất hiện hài trên phổ điện áp của một nhánh nghịch lưu, chứ hoàn toàn không bảo đảm mọi bậc hài dự đoán đều xuất hiện rõ rệt với biên độ đáng kể trên phổ điện áp đầu ra.\n\nLý do toán học và vật lý thể hiện ở hai cấp độ khác nhau:\nCấp độ thứ nhất là bản thân biên độ của từng thành phần hài phụ thuộc trực tiếp vào hàm Bessel loại một bậc \\(k\\) theo chỉ số điều biên \\(m_a\\):\n\\[\n\\hat{U}_{h} \\propto \\frac{1}{j}\\left|J_k\\left(j\\frac{\\pi}{2} m_a\\right)\\sin\\left(\\frac{(j+k)\\pi}{2}\\right)\\right|\n\\]\nTrong vùng tuyến tính (\\(m_a \\le 1\\)), đối số \\(x = j\\frac{\\pi}{2} m_a\\) ở nhóm \\(j = 1\\) chỉ tối đa bằng \\(\\frac{\\pi}{2} \\approx 1{,}57\\). Tính chất của hàm Bessel \\(J_k(x)\\) là giảm cực nhanh khi bậc \\(k\\) tăng lên: chẳng hạn tại \\(m_a = 0{,}6\\) (\\(x \\approx 0{,}94\\)), \\(|J_0| \\approx 0{,}79\\) và \\(|J_2| \\approx 0{,}10\\) rất rõ, nhưng \\(|J_4| \\approx 0{,}002\\) đã nhỏ hơn \\(0{,}3\\%\\) nên gần như không thấy trên phổ đo và bị lược bỏ khỏi các bảng tra rút gọn (như Bảng 4.1 trong giáo trình) dù về mặt lý thuyết \\(m_f \\pm 4\\) vẫn hoàn toàn hợp lệ và bắt đầu rõ hơn khi \\(m_a\\) lớn! Thậm chí tại những giá trị \\(m_a\\) đặc biệt trùng với nghiệm của hàm Bessel (\\(J_k = 0\\)), một hài hợp lệ còn có thể triệt tiêu đúng bằng \\(0\\).\n\nCấp độ thứ hai là sự triệt tiêu do hiệu điện áp giữa hai nhánh (cấu trúc cầu một pha hoặc cầu ba pha): mỗi nhánh riêng lẻ vẫn chứa đầy đủ các hài theo quy tắc \\(j + k\\) lẻ, nhưng khi lấy hiệu \\(u_{AB} = u_{AN} - u_{BN}\\), mọi thành phần hài đồng pha (cùng biên độ, cùng pha ở cả hai nhánh) sẽ triệt tiêu hoàn toàn! Điển hình là trong PWM đơn cực một pha, toàn bộ nhóm hài quanh \\(m_f, 3m_f\\) (ứng với \\(j\\) lẻ, \\(k\\) chẵn) biến mất khỏi \\(u_{AB}\\); còn trong PWM ba pha với \\(m_f\\) là bội của 3, mọi hài có bậc chia hết cho 3 (kể cả hài tại đúng tâm \\(m_f\\)) biến mất hoàn toàn trong điện áp dây.\n\nVì vậy, khi đọc bảng tra phổ hài (ví dụ bảng chỉ liệt kê \\(m_f\\) và \\(m_f \\pm 2\\) ở \\(m_a\\) nhỏ), không được nhầm tưởng rằng \\(m_f \\pm 4\\) bị cấm về mặt toán học; chúng chỉ có biên độ quá nhỏ ở mức \\(m_a\\) đó nên được bỏ qua để bảng gọn gàng."
+                  },
+                  {
+                      "id":  97,
+                      "s":  "2.3",
+                      "q":  "Vì sao với m[f] nhỏ thường chọn PWM đồng bộ và m[f] lẻ cho bán cầu hoặc cầu lưỡng cực?",
+                      "a":  "Khi tỉ số tần số \\(m_f = \\frac{f_s}{f_1}\\) tương đối nhỏ (thường \\(m_f \\le 21\\) trong các ứng dụng công suất rất lớn bị giới hạn tần số đóng cắt của van), người thiết kế bắt buộc phải sử dụng phương pháp PWM đồng bộ kết hợp chọn \\(m_f\\) là số nguyên lẻ cho nghịch lưu bán cầu và cầu H lưỡng cực để bảo vệ chất lượng phổ tần số.\n\nTrước hết, xét lý do phải chọn PWM đồng bộ (tức \\(f_s\\) luôn bám chặt là bội số nguyên của \\(f_1\\), giữ \\(m_f\\) nguyên khi \\(f_1\\) thay đổi). Nếu dùng PWM không đồng bộ (\\(m_f\\) không nguyên) khi \\(m_f\\) nhỏ, vị trí tương đối giữa sóng sin và sóng mang tam giác bị trượt liên tục từ chu kỳ này sang chu kỳ khác. Sự không lặp lại mẫu xung này sinh ra các hài dưới cơ bản (subharmonics, tần số nhỏ hơn \\(f_1\\)) và hài không nguyên có biên độ đáng kể. Các thành phần tần số rất thấp này đặc biệt nguy hiểm: cuộn cảm tải và động cơ có tổng trở rất nhỏ ở tần số thấp nên gần như không lọc được, dẫn đến dòng điện lớn bất thường, bão hòa lõi từ máy biến áp/động cơ và dao động mômen mạnh (chỉ khi \\(m_f \u003e 21\\) thì biên độ hài dưới cơ bản mới đủ nhỏ để dùng PWM không đồng bộ).\n\nThứ hai, xét lý do phải chọn \\(m_f\\) là số nguyên lẻ (như \\(m_f = 9, 15, 21,\\dots\\)) cho bán cầu và cầu H lưỡng cực. Khi đồng bộ gốc \\(0\\) của sóng sin với điểm qua \\(0\\) của sóng tam giác và chọn \\(m_f\\) lẻ, sau đúng nửa chu kỳ cơ bản \\(\\frac{T_1}{2}\\), sóng sin đổi dấu còn sóng tam giác đi qua đúng \\(\\frac{m_f}{2}\\) chu kỳ (một số bán nguyên) nên cũng đổi dấu theo:\n\\[\nv_{\\text{dk}}\\left(t + \\frac{T_1}{2}\\right) = -v_{\\text{dk}}(t), \\qquad v_{\\text{tri}}\\left(t + \\frac{T_1}{2}\\right) = -v_{\\text{tri}}(t)\n\\]\nNhờ cả hai tín hiệu cùng đổi dấu, kết quả so sánh cũng đảo ngược chính xác, khiến điện áp đầu ra \\(u(t)\\) thỏa mãn hoàn hảo tính chất đối xứng nửa sóng \\(u\\left(t + \\frac{T_1}{2}\\right) = -u(t)\\).\n\nHệ quả tuyệt vời của đối xứng nửa sóng là điện áp đầu ra hoàn toàn không có thành phần một chiều (DC) và triệt tiêu toàn bộ các hài bậc chẵn (cũng dễ kiểm chứng lại từ \\(h = j m_f \\pm k\\): với \\(m_f\\) lẻ và \\(j + k\\) lẻ, tổng \\(j m_f \\pm k\\) luôn có cùng tính chẵn lẻ với \\(j + k\\) nên \\(h\\) luôn luôn là số lẻ!)."
+                  },
+                  {
+                      "id":  98,
+                      "s":  "2.3",
+                      "q":  "Vì sao tăng tần số sóng mang giúp lọc dòng nhưng không thể tăng tùy ý?",
+                      "a":  "Tăng tần số sóng mang \\(f_s\\) (tức tăng \\(m_f = \\frac{f_s}{f_1}\\) khi giữ cố định tần số cơ bản \\(f_1\\)) là biện pháp rất mạnh để cải thiện độ mịn của dòng điện tải và thu nhỏ bộ lọc, nhưng trong kỹ thuật thực tế luôn tồn tại một giới hạn trên tối ưu không thể tăng tùy ý.\n\nVề lợi ích lọc dòng điện: khi tăng \\(f_s\\), toàn bộ các cụm hài chuyển mạch (quanh \\(f_s, 2f_s,\\dots\\)) được đẩy lên vùng tần số rất cao, cách xa tần số cơ bản \\(f_1\\). Đối với tải cảm \\(R\\text{–}L\\) (như động cơ AC) hoặc bộ lọc đầu ra \\(L\\text{–}C\\), cảm kháng của cuộn cảm tăng tỉ lệ thuận với tần số hài (\\(X_{Lh} = 2\\pi f_h L\\)). Với cùng biên độ điện áp hài \\(U_h\\), dòng hài tương ứng giảm tỉ lệ nghịch với tần số:\n\\[\nI_h = \\frac{U_h}{\\sqrt{R^2 + (2\\pi f_h L)^2}} \\approx \\frac{U_h}{2\\pi f_h L}\n\\]\nDo đó, tăng \\(f_s\\) giúp dòng tải tiến rất gần sóng sin thuần túy (giảm mạnh \\(\\text{THD}_i\\), giảm tổn hao phụ và tiếng ồn rít trong động cơ), đồng thời cho phép dùng bộ lọc \\(L\\text{–}C\\) có giá trị \\(L, C\\) nhỏ gọn và rẻ tiền hơn nhiều.\n\nTuy nhiên, không thể tăng \\(f_s\\) lên quá cao vì bốn rào cản vật lý nghiêm trọng:\nThứ nhất, tổn hao chuyển mạch của các khóa bán dẫn (\\(P_{\\text{cm}} = f_s(E_{\\text{bật}} + E_{\\text{tắt}})\\)) và công suất mạch kích cổng (\\(P_{\\text{gate}} = Q_g V_{\\text{gs}} f_s\\)) tăng tuyến tính theo \\(f_s\\), làm giảm mạnh hiệu suất và đẩy nhiệt độ lớp tiếp giáp tăng cao, đòi hỏi hệ thống tản nhiệt cồng kềnh tốn kém (đặc biệt với IGBT công suất lớn chỉ thích hợp \\(f_s\\) từ vài kHz đến khoảng \\(20\\text{ kHz}\\)).\nThứ hai, khi chu kỳ sóng mang \\(T_s = \\frac{1}{f_s}\\) quá ngắn, ảnh hưởng méo áp của thời gian chết \\(t_d\\) (tỉ lệ với \\(f_s t_d\\)) tăng lên rõ rệt, làm giảm điện áp cơ bản và tăng hài bậc thấp (\\(3, 5, 7\\))!\nThứ ba, số cạnh \\(\\frac{dv}{dt}\\) và \\(\\frac{di}{dt}\\) mỗi giây tăng vọt làm nặng thêm vấn đề nhiễu điện từ EMI và ứng suất cách điện trên cuộn dây động cơ.\n\nVì vậy, chọn tần số sóng mang \\(f_s\\) luôn là bài toán tối ưu cân bằng giữa công nghệ khóa bán dẫn (IGBT công suất lớn thường \\(2\\text{–}16\\text{ kHz}\\); MOSFET Si/SiC/GaN có thể \\(20\\text{–}100\\text{ kHz}\\)), tiêu chuẩn độ gợn dòng/tiếng ồn (nên trên \\(16\\text{–}20\\text{ kHz}\\) nếu cần tránh tiếng rít nghe được), kích thước bộ lọc và khả năng tản nhiệt."
+                  },
+                  {
+                      "id":  99,
+                      "s":  "2.3",
+                      "q":  "Khi nào điều chỉnh m[a] thuận lợi hơn thay đổi điện áp thanh cái? Nêu một ứng dụng của PWM lưỡng cực.",
+                      "a":  "Để điều chỉnh biên độ thành phần điện áp cơ bản đầu ra của bộ nghịch lưu SinPWM (\\(U_{1,\\text{rms}} = \\frac{m_a U}{\\sqrt{2}}\\) với cầu H tuyến tính), ta có hai biến tác động là chỉ số điều biên \\(m_a\\) và điện áp thanh cái một chiều \\(U\\). Mỗi cách có phạm vi thuận lợi riêng trong thiết kế hệ thống.\n\nĐiều chỉnh bằng chỉ số điều biên \\(m_a\\) thuận lợi hơn rõ rệt trong hầu hết các hệ thống đang vận hành vì thực hiện hoàn toàn bằng thuật toán phần mềm bên trong bộ điều khiển (chỉ cần thay đổi biên độ sóng sin tham chiếu \\(v_{\\text{dk}}\\)) mà không cần bổ sung hay thay đổi phần cứng nguồn DC phía trước. Cách này cho tốc độ đáp ứng cực nhanh (trong phạm vi vài chu kỳ sóng mang), điều chỉnh trơn liên tục từ \\(0\\) đến giá trị định mức, và đặc biệt lý tưởng khi nguồn DC đầu vào có điện áp cố định hoặc dao động nhẹ (như bộ chỉnh lưu cầu diode từ lưới hay bộ pin/ắc quy), cho phép vòng hồi tiếp tự động thay đổi \\(m_a\\) để giữ ổn định áp AC ra.\n\nMột ứng dụng thực tế tiêu biểu của nghịch lưu cầu H PWM lưỡng cực là bộ khuếch đại công suất âm thanh cầu H lớp D (Class-D full-bridge amplifier) có bộ lọc \\(L\\text{–}C\\) đầu ra, hoặc bộ nghịch lưu UPS/nguồn xoay chiều công suất nhỏ, hay bộ điều khiển servo DC/AC đơn giản — nơi ưu điểm nổi bật của lưỡng cực là chỉ cần một bộ so sánh PWM duy nhất để tạo đồng thời lệnh kích cho cả hai cặp chéo và giữ điện áp chế độ chung không đổi.\n\nTuy nhiên, việc điều chỉnh chỉ bằng \\(m_a\\) cũng có hai giới hạn rõ rệt: thứ nhất, nếu hạ \\(m_a\\) xuống quá thấp (ví dụ \\(m_a \u003c 0{,}2\\)) trong khi giữ \\(U\\) cao, biên độ các xung vẫn bằng \\(\\pm U\\) nên độ méo hài \\(\\text{THD}_u\\) tăng mạnh và tổn hao đóng cắt không giảm; thứ hai, khi \\(m_a\\) đã chạm giới hạn vùng tuyến tính (\\(m_a = 1\\)), nếu muốn tiếp tục tăng biên độ điện áp ra mà không bị rơi vào quá điều chế (sinh hài bậc thấp làm méo sóng), bắt buộc phải chuyển sang nâng điện áp thanh cái DC \\(U\\) (chẳng hạn dùng tầng Boost phía trước)."
+                  },
+                  {
+                      "id":  100,
+                      "s":  "2.4",
+                      "q":  "Dựng u[AB] từ bốn xung kích trong PWM đơn cực. Vì sao có hai trạng thái cho điện áp bằng 0?",
+                      "a":  "Trong điều chế độ rộng xung đơn cực (Unipolar SinPWM) cho nghịch lưu cầu H một pha, thay vì điều khiển gộp hai nhánh thành hai cặp chéo cứng như ở lưỡng cực, hai nhánh cầu \\(A\\) (\\(S_1, S_4\\)) và \\(B\\) (\\(S_3, S_2\\)) được điều khiển độc lập bằng cách so sánh hai sóng sin điều khiển ngược pha nhau với cùng một sóng mang tam giác \\(v_{\\text{tri}}(t)\\).\n\nCụ thể, quy luật phát bốn xung kích bổ sung từng nhánh như sau:\nNhánh \\(A\\) dùng sóng sin dương \\(+v_{\\text{dk}}(t)\\): nếu \\(+v_{\\text{dk}} \u003e v_{\\text{tri}}\\) thì kích \\(S_1\\) (ngắt \\(S_4\\)), nối \\(A\\) lên \\(P\\) (\\(u_{AN} = U\\)); ngược lại kích \\(S_4\\) (ngắt \\(S_1\\)), nối \\(A\\) xuống \\(N\\) (\\(u_{AN} = 0\\)).\nNhánh \\(B\\) dùng sóng sin đảo dấu \\(-v_{\\text{dk}}(t)\\): nếu \\(-v_{\\text{dk}} \u003e v_{\\text{tri}}\\) thì kích \\(S_3\\) (ngắt \\(S_2\\)), nối \\(B\\) lên \\(P\\) (\\(u_{BN} = U\\)); ngược lại kích \\(S_2\\) (ngắt \\(S_3\\)), nối \\(B\\) xuống \\(N\\) (\\(u_{BN} = 0\\)).\n\nĐiện áp tức thời đặt lên tải được dựng bằng hiệu điện thế hai cực nhánh:\n\\[\nu_{AB}(t) = u_{AN}(t) - u_{BN}(t) \\in \\{+U,\\ 0,\\ -U\\}\n\\]\nCụ thể: khi \\((S_1, S_2)\\) cùng nhận lệnh (\\(u_{AN} = U, u_{BN} = 0\\)) ta có \\(u_{AB} = +U\\); khi \\((S_3, S_4)\\) cùng nhận lệnh (\\(u_{AN} = 0, u_{BN} = U\\)) ta có \\(u_{AB} = -U\\).\n\nSở dĩ tồn tại tới hai trạng thái đóng cắt khác nhau cùng tạo ra mức điện áp đầu ra \\(u_{AB} = 0\\) là vì tải nối giữa hai điểm chuyển mạch \\(A\\) và \\(B\\); hiệu điện thế \\(u_{AB} = V_A - V_B\\) sẽ bằng \\(0\\) bất cứ khi nào hai đầu \\(A\\) và \\(B\\) được nối vào cùng một thanh cái nguồn:\nTrạng thái không trên (khi cả \\(+v_{\\text{dk}}\\) và \\(-v_{\\text{dk}}\\) đều lớn hơn \\(v_{\\text{tri}}\\)): cả hai khóa trên \\((S_1, S_3)\\) cùng nhận lệnh, nối cả \\(A\\) lẫn \\(B\\) lên cực dương \\(P\\) (\\(u_{AN} = u_{BN} = U \\implies u_{AB} = 0\\)).\nTrạng thái không dưới (khi cả \\(+v_{\\text{dk}}\\) và \\(-v_{\\text{dk}}\\) đều nhỏ hơn \\(v_{\\text{tri}}\\)): cả hai khóa dưới \\((S_4, S_2)\\) cùng nhận lệnh, nối cả \\(A\\) lẫn \\(B\\) xuống cực âm \\(N\\) (\\(u_{AN} = u_{BN} = 0 \\implies u_{AB} = 0\\)).\n\nTrong cả hai trạng thái \\(0\\) này, tải không hề bị ngắt hở mà được nối tắt khép vòng tự do ngay trên thanh cái trên hoặc thanh cái dưới để duy trì dòng tải cảm liên tục. Tổ hợp bốn trạng thái xung kích và điện áp \\(u_{AB}\\) tương ứng của PWM đơn cực được trình bày gọn trong bảng dưới đây.",
+                      "table":  "uni"
+                  },
+                  {
+                      "id":  101,
+                      "s":  "2.4",
+                      "q":  "Phân tích đường dòng ở cả hai trạng thái 0 khi dòng dương và âm. Vì sao trạng thái 0 không phải là ngắt tải?",
+                      "a":  "Trong điều chế PWM đơn cực cho cầu H một pha, hai trạng thái tạo mức điện áp đầu ra \\(u_{AB} = 0\\) — gọi là trạng thái vòng tự do (freewheeling states) — hoàn toàn không phải là trạng thái ngắt hở tải, mà trái lại tạo ra mạch vòng khép kín có tổng trở gần bằng \\(0\\) nối hai đầu \\(A, B\\) của tải với nhau thông qua một transistor và một diode song song ngược.\n\nQuy ước chiều dòng tải dương \\(i_o \u003e 0\\) đi từ \\(A\\) sang \\(B\\), đường đi chi tiết của dòng điện tải ở cả hai trạng thái \\(0\\) (khi \\(i_o \u003e 0\\) và \\(i_o \u003c 0\\)) được xác định như sau:\n\nỞ trạng thái \\(0\\) phía trên (kích đồng thời hai khóa trên \\(S_1\\) và \\(S_3\\); hai khóa dưới \\(S_4, S_2\\) ngắt), hai điểm \\(A\\) và \\(B\\) cùng gắn với thanh cái dương \\(P\\):\nNếu dòng tải đang dương (\\(i_o \u003e 0\\)), dòng rời khỏi \\(B\\) đi ngược lên \\(P\\) qua diode \\(D_3\\) rồi trở về \\(A\\) qua transistor \\(S_1\\) theo vòng kín \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow D_3 \\rightarrow P\\).\nNếu dòng tải đang âm (\\(i_o \u003c 0\\), đi từ \\(B\\) sang \\(A\\)), dòng đi từ \\(A\\) lên \\(P\\) qua diode \\(D_1\\) rồi qua transistor \\(S_3\\) về \\(B\\) theo vòng kín \\(P \\rightarrow S_3 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow D_1 \\rightarrow P\\).\n\nỞ trạng thái \\(0\\) phía dưới (kích đồng thời hai khóa dưới \\(S_4\\) và \\(S_2\\); hai khóa trên \\(S_1, S_3\\) ngắt), hai điểm \\(A\\) và \\(B\\) cùng gắn với thanh cái âm \\(N\\):\nNếu dòng tải đang dương (\\(i_o \u003e 0\\)), dòng từ \\(B\\) xuống \\(N\\) qua transistor \\(S_2\\) rồi lên lại \\(A\\) qua diode \\(D_4\\) theo vòng kín \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{tải} \\rightarrow B \\rightarrow S_2 \\rightarrow N\\).\nNếu dòng tải đang âm (\\(i_o \u003c 0\\)), dòng từ \\(A\\) xuống \\(N\\) qua transistor \\(S_4\\) rồi lên lại \\(B\\) qua diode \\(D_2\\) theo vòng kín \\(N \\rightarrow D_2 \\rightarrow B \\rightarrow \\text{tải} \\rightarrow A \\rightarrow S_4 \\rightarrow N\\).\n\nTrong cả bốn trường hợp trên, dòng điện chạy tuần hoàn hoàn toàn bên trong nhánh tải và một cặp van (1 transistor + 1 diode) mà không chảy qua nguồn DC \\(U\\) (dòng nguồn \\(i_s = 0\\), không trao đổi năng lượng với nguồn). Đối với tải \\(R\\text{–}L\\), vì hai đầu tải bị nối tắt khép kín với \\(u_{AB} = 0\\), phương trình mạch vòng là \\(L\\frac{di_o}{dt} + R i_o = 0\\): dòng tải tiếp tục chảy êm và suy giảm rất chậm theo hàm mũ với độ dốc nhẹ \\(-\\frac{R}{L}i_o\\), thay vì bị ép giảm dốc gắt bởi điện áp ngược \\(\\pm U\\) như ở PWM lưỡng cực — chính điều này giúp gợn sóng dòng điện trong PWM đơn cực nhỏ hơn hẳn."
+                  },
+                  {
+                      "id":  102,
+                      "s":  "2.4",
+                      "q":  "Trong một chu kỳ tam giác, trình tự mức điện áp thay đổi thế nào khi sin điều khiển dương và khi sin âm?",
+                      "a":  "Sự xuất hiện luân phiên các mức điện áp \\(+U, 0, -U\\) trong từng chu kỳ sóng mang tam giác \\(v_{\\text{tri}}(t)\\) của PWM đơn cực thể hiện rất rõ khi ta theo dõi thứ tự giao cắt giữa hai đường tham chiếu đối dấu \\(v_A = +v_{\\text{dk}}\\) và \\(v_B = -v_{\\text{dk}}\\) với một chu kỳ sóng tam giác chuẩn đi từ đáy (\\(-\\hat{v}_{\\text{tri}}\\)) lên đỉnh (\\(+\\hat{v}_{\\text{tri}}\\)) rồi quay về đáy (\\(-\\hat{v}_{\\text{tri}}\\)).\n\nTrường hợp 1 là nửa chu kỳ dương của sóng sin điều khiển (\\(v_{\\text{dk}} \u003e 0\\)), nên đường tham chiếu nhánh \\(A\\) nằm phía trên đường tham chiếu nhánh \\(B\\) (\\(v_A \u003e 0 \u003e v_B\\)):\nBắt đầu tại đáy tam giác (\\(v_{\\text{tri}} \u003c v_B \u003c v_A\\)): cả hai nhánh đều có tham chiếu cao hơn tam giác nên \\((S_1, S_3)\\) cùng dẫn \\(\\implies u_{AB} = 0\\).\nKhi tam giác đi lên vượt qua đường thấp hơn là \\(v_B\\) (vẫn dưới \\(v_A\\)): nhánh \\(B\\) đổi trạng thái trước sang \\(S_2\\), còn nhánh \\(A\\) giữ \\(S_1\\) \\(\\implies u_{AB} = +U\\).\nKhi tam giác tiếp tục lên vượt qua cả \\(v_A\\): nhánh \\(A\\) đổi sang \\(S_4\\), cả \\((S_4, S_2)\\) cùng dẫn \\(\\implies u_{AB} = 0\\).\nTrên sườn đi xuống của tam giác, trình tự diễn ra ngược lại: cắt qua \\(v_A\\) trước cho \\((S_1, S_2) \\implies u_{AB} = +U\\); rồi cắt qua \\(v_B\\) trở về \\((S_1, S_3) \\implies u_{AB} = 0\\).\nNhư vậy, trong một chu kỳ sóng mang khi \\(v_{\\text{dk}} \u003e 0\\), điện áp \\(u_{AB}\\) chỉ biến thiên đơn cực dương theo trình tự năm đoạn: \\(0 \\rightarrow +U \\rightarrow 0 \\rightarrow +U \\rightarrow 0\\) (gồm hai xung dương đối xứng nhau).\n\nTrường hợp 2 là nửa chu kỳ âm của sóng sin điều khiển (\\(v_{\\text{dk}} \u003c 0\\)), lúc này vị trí hai đường đảo ngược thành \\(v_B \u003e 0 \u003e v_A\\):\nTrên sườn lên, tam giác cắt \\(v_A\\) trước (chuyển sang \\(S_4, S_3 \\implies u_{AB} = -U\\)) rồi cắt \\(v_B\\) (về \\(S_4, S_2 \\implies u_{AB} = 0\\)); trên sườn xuống lặp ngược lại. Trình tự năm đoạn của \\(u_{AB}\\) trong một chu kỳ sóng mang là hoàn toàn đơn cực âm: \\(0 \\rightarrow -U \\rightarrow 0 \\rightarrow -U \\rightarrow 0\\) (hai xung âm đối xứng).\n\nTrường hợp đặc biệt khi sóng sin đi qua điểm \\(0\\) (\\(v_{\\text{dk}} = 0 \\implies v_A = v_B = 0\\)): hai ngưỡng tham chiếu trùng khít lên nhau nên cả hai nhánh \\(A\\) và \\(B\\) chuyển trạng thái đồng thời tại đúng cùng thời điểm; khoảng chênh lệch bằng \\(0\\), xung điện áp vi sai \\(u_{AB}\\) hoàn toàn biến mất (\\(u_{AB} = 0\\) suốt chu kỳ đó). Đó cũng chính là nguồn gốc tên gọi \"PWM đơn cực\": trong mỗi nửa chu kỳ cơ bản, điện áp ra chỉ mang một cực tính duy nhất (hoặc dương hoặc âm) xen kẽ mức \\(0\\)."
+                  },
+                  {
+                      "id":  103,
+                      "s":  "2.4",
+                      "q":  "Tại sao nói tần số xung hiệu dụng tăng gấp đôi mà không phải mỗi khóa đóng cắt nhanh gấp đôi?",
+                      "a":  "Một trong những ưu điểm kỹ thuật sáng giá nhất của điều chế PWM đơn cực so với PWM lưỡng cực là nó tạo ra hiệu ứng nhân đôi tần số xung hiệu dụng ở tải (lên \\(2f_s\\)) trong khi tần số chuyển mạch thực tế của từng khóa bán dẫn công suất vẫn giữ nguyên ở \\(f_s\\).\n\nCơ chế tạo ra hiệu ứng này có thể nhìn thấy ngay từ dạng sóng trong một chu kỳ sóng mang \\(T_s = \\frac{1}{f_s}\\) ở trên:\nXét riêng từng nhánh cầu \\(A\\) hay \\(B\\): trong mỗi chu kỳ sóng tam giác \\(T_s\\), sóng tham chiếu chỉ cắt sóng tam giác đúng hai lần (một lần ở sườn lên và một lần ở sườn xuống), nên mỗi khóa bán dẫn \\(S_1, S_4, S_3, S_2\\) chỉ bật một lần và tắt một lần trong suốt \\(T_s\\) — tức tần số đóng cắt của từng van đúng bằng \\(f_s\\), không hề tăng gấp đôi!\n\nTuy nhiên, vì hai sóng tham chiếu \\(+v_{\\text{dk}}\\) và \\(-v_{\\text{dk}}\\) đặt đối xứng nhau qua \\(0\\), thời điểm chuyển mạch của nhánh \\(A\\) và nhánh \\(B\\) bị so le (dịch pha) nhau trong chu kỳ \\(T_s\\). Khi lấy hiệu hai điện áp cực \\(u_{AB} = u_{AN} - u_{BN}\\), trong mỗi chu kỳ \\(T_s\\) điện áp đầu ra tạo thành hai xung độc lập cùng cực tính (trình tự \\(0 \\rightarrow +U \\rightarrow 0 \\rightarrow +U \\rightarrow 0\\) ở nửa chu kỳ dương, và \\(0 \\rightarrow -U \\rightarrow 0 \\rightarrow -U \\rightarrow 0\\) ở nửa chu kỳ âm), ngăn cách nhau bởi hai trạng thái \\(0\\) xen kẽ.\n\nNhìn từ phía tải (hoặc bộ lọc đầu ra), chuỗi xung điện áp vi sai \\(u_{AB}(t)\\) lặp lại với tốc độ hai xung trong mỗi chu kỳ \\(T_s\\), tương đương tần số gợn chính tăng gấp đôi lên \\(2f_s\\). Trên miền phổ tần số, toàn bộ cụm hài quanh tần số sóng mang \\(f_s\\) (bậc \\(m_f, m_f \\pm 2,\\dots\\)) bị triệt tiêu hoàn toàn, chỉ còn lại cụm hài đầu tiên xuất hiện quanh \\(2f_s\\) (bậc \\(2m_f \\pm 1, 2m_f \\pm 3,\\dots\\)).\n\nLợi ích thực tế vô cùng lớn: ở cùng một tần số chuyển mạch van \\(f_s\\) (tức cùng giới hạn tổn hao đóng cắt của khóa công suất), PWM đơn cực kết hợp bước nhảy áp nhỏ một nửa (\\(U\\) thay vì \\(2U\\)) và tần số xung hiệu dụng gấp đôi (\\(2f_s\\)) giúp giảm mạnh độ gợn dòng tải và cho phép thu nhỏ đáng kể kích thước, giá thành của cuộn cảm và tụ lọc đầu ra."
+                  },
+                  {
+                      "id":  104,
+                      "s":  "2.4",
+                      "q":  "Vì sao thường chọn m[f] chẵn trong cách phân tích PWM đơn cực? Nếu m[f] lẻ có thể kết luận nhóm quanh f[s] chắc chắn còn lại không?",
+                      "a":  "Trong các giáo trình chuẩn về điện tử công suất (như slide Chương 4), khi phân tích PWM đơn cực người ta thường chọn tỉ số tần số \\(m_f\\) là số nguyên chẵn, nhưng đồng thời cũng cần hiểu rõ bản chất toán học để không rơi vào ngộ nhận khi gặp trường hợp \\(m_f\\) lẻ.\n\nTrước hết, giải thích vì sao chọn \\(m_f\\) chẵn làm việc phân tích đối xứng trở nên đặc biệt đẹp và chặt chẽ: khi \\(m_f = \\frac{f_s}{f_1}\\) là số chẵn, nửa chu kỳ cơ bản \\(\\frac{T_1}{2}\\) chứa đúng một số nguyên lần chu kỳ sóng mang (\\(\\frac{m_f}{2}\\) chu kỳ). Do đó sau nửa chu kỳ \\(\\frac{T_1}{2}\\), sóng tam giác lặp lại y hệt chính nó (\\(v_{\\text{tri}}(t + \\frac{T_1}{2}) = v_{\\text{tri}}(t)\\)), trong khi sóng sin điều khiển đảo dấu (\\(+v_{\\text{dk}}(t + \\frac{T_1}{2}) = -v_{\\text{dk}}(t)\\)). Vì nhánh \\(B\\) so sánh \\(-v_{\\text{dk}}\\) với cùng sóng tam giác đó, dạng sóng điện áp nhánh \\(B\\) trở thành bản dịch thời gian chính xác nửa chu kỳ cơ bản của nhánh \\(A\\):\n\\[\nu_{BN}(t) = u_{AN}\\left(t - \\frac{T_1}{2}\\right)\n\\]\nKhi lấy hiệu \\(u_{AB}(t) = u_{AN}(t) - u_{BN}(t)\\), mọi thành phần hài bậc chẵn (kể cả toàn bộ nhóm hài quanh bội lẻ của \\(m_f\\) như \\(m_f, m_f \\pm 2, 3m_f,\\dots\\) vì với \\(m_f\\) chẵn và \\(k\\) chẵn thì bậc \\(h = j m_f \\pm k\\) đều là số chẵn!) ở hai nhánh hoàn toàn trùng pha nhau và triệt tiêu tuyệt đối, đồng thời \\(u_{AB}\\) có đối xứng nửa sóng hoàn hảo \\(u_{AB}(t + \\frac{T_1}{2}) = -u_{AB}(t)\\) nên chỉ còn các hài lẻ (nhóm đầu tiên là \\(2m_f \\pm 1, 2m_f \\pm 3,\\dots\\)).\n\nBây giờ xét trường hợp \\(m_f\\) lẻ: lúc này sau nửa chu kỳ cơ bản \\(\\frac{T_1}{2}\\), sóng tam giác bị đảo dấu (\\(v_{\\text{tri}}(t + \\frac{T_1}{2}) = -v_{\\text{tri}}(t)\\)), nên \\(u_{BN}(t)\\) không còn là bản dịch \\(\\frac{T_1}{2}\\) của \\(u_{AN}(t)\\) và ta không thể dùng nguyên lập luận dịch nửa chu kỳ ở trên nữa.\n\nTuy nhiên, tuyệt đối không thể suy diễn rằng với \\(m_f\\) lẻ thì nhóm hài quanh \\(f_s\\) (bậc \\(m_f, m_f \\pm 2\\)) chắc chắn sẽ xuất hiện trở lại! Phân tích chính xác bằng chuỗi Fourier hai biến (hàm Bessel) cho thấy khi hai nhánh dùng hai sóng điều khiển đối pha (\\(\\theta_A = 0, \\theta_B = -\\pi\\)) so sánh với cùng một sóng mang lý tưởng, hệ số hiệu của từng thành phần \\((j, k)\\) giữa hai nhánh tỉ lệ với:\n\\[\n1 - e^{-j k \\pi} = 1 - (-1)^k\n\\]\nHệ số này luôn triệt tiêu bằng \\(0\\) với mọi \\(k\\) chẵn — bất kể \\(m_f\\) là chẵn hay lẻ! Vì mọi nhóm hài quanh bội lẻ của tần số sóng mang (\\(j = 1, 3, 5,\\dots\\), tức quanh \\(f_s, 3f_s,\\dots\\)) đều chỉ ứng với \\(k\\) chẵn, nên các thành phần hài quanh \\(f_s\\) vẫn bị triệt tiêu trong hiệu hai nhánh \\(u_{AB} = u_{AN} - u_{BN}\\) lý tưởng; còn nhóm hài tồn tại quanh \\(2f_s\\) có bậc \\(2m_f \\pm 1\\) vẫn luôn là bậc lẻ vì \\(2m_f\\) luôn chẵn."
+                  },
+                  {
+                      "id":  105,
+                      "s":  "2.4",
+                      "q":  "Với m[f] = 38, f[1] = 50 Hz, vì sao hai hài 75 và 77 nằm đối xứng quanh 3.800 Hz nhưng không cùng tần số?",
+                      "a":  "Với bộ nghịch lưu cầu H một pha điều chế PWM đơn cực có tỉ số tần số \\(m_f = 38\\) (số chẵn) và tần số cơ bản \\(f_1 = 50\\text{ Hz}\\), tần số sóng mang là \\(f_s = m_f f_1 = 38 \\times 50 = 1\\,900\\text{ Hz}\\).\n\nDo đặc tính triệt tiêu toàn bộ các hài quanh bội lẻ của tần số sóng mang (\\(j = 1, 3, 5,\\dots\\)), nhóm hài chuyển mạch đầu tiên xuất hiện đáng kể trong phổ điện áp đầu ra \\(u_{AB}\\) nằm quanh hai lần tần số sóng mang \\(2f_s\\), ứng với tâm bậc hài:\n\\[\nh_{\\text{tâm}} = 2 m_f = 2 \\times 38 = 76 \\implies f_{\\text{tâm}} = 76 \\times 50 = 3\\,800\\text{ Hz}\n\\]\n\nTheo quy tắc phổ hài với \\(j = 2\\) (số chẵn), chỉ số dải biên \\(k\\) bắt buộc phải là số lẻ (\\(k = 1, 3, 5,\\dots\\)), tức ngay tại đúng tâm bậc \\(76\\) (\\(k = 0\\)) không có vạch hài nào, mà thay vào đó là các cặp dải biên nằm đối xứng hai bên tâm theo công thức \\(h = 2m_f \\pm k\\). Với cặp dải biên chính lớn nhất \\(k = 1\\), hai bậc hài tương ứng là:\n\\[\nh_- = 2m_f - 1 = 75, \\qquad h_+ = 2m_f + 1 = 77\n\\]\n\nCả hai bậc hài này đều cách tâm \\(h_{\\text{tâm}} = 76\\) đúng \\(1\\) đơn vị bậc hài (tức cách tần số tâm \\(3\\,800\\text{ Hz}\\) đúng một lần tần số cơ bản \\(f_1 = 50\\text{ Hz}\\) về hai phía thấp và cao), nên hai tần số thực của chúng hoàn toàn phân biệt:\n\\[\nf_{75} = 75 \\times 50 = 3\\,750\\text{ Hz}, \\qquad f_{77} = 77 \\times 50 = 3\\,850\\text{ Hz}\n\\]\n\nĐiểm cần lưu ý để tránh nhầm lẫn khi tra bảng phổ hài (Bảng 4.2 trong giáo trình): trong bảng tra, hai bậc \\(2m_f - 1\\) và \\(2m_f + 1\\) được ghi gộp chung trên một hàng vì chúng có cùng giá trị biên độ chuẩn hóa (cùng phụ thuộc \\(|J_1(\\pi m_a)|\\)), nhưng về bản chất vật lý đây là hai thành phần sin độc lập ở hai tần số khác nhau (\\(3\\,750\\text{ Hz}\\) và \\(3\\,850\\text{ Hz}\\)). Khi tính trị hiệu dụng tổng hay tổng độ méo hài \\(\\text{THD}\\), bắt buộc phải cộng bình phương biên độ của cả hai vạch hài này chứ không được tính thiếu thành một!"
+                  },
+                  {
+                      "id":  106,
+                      "s":  "2.4",
+                      "q":  "So sánh đơn cực và lưỡng cực về hài cơ bản, bước nhảy điện áp, chi phí và tổn hao.",
+                      "a":  "PWM đơn cực và PWM lưỡng cực đều chạy trên cùng một cấu trúc phần cứng cầu H bốn khóa công suất, nhưng khác nhau về chiến lược điều khiển hai nhánh cầu, dẫn tới những khác biệt rõ rệt về dạng sóng, phổ hài, bộ lọc, chi phí hệ thống và tổn hao.\n\nVề thành phần điện áp cơ bản: trong vùng điều chế tuyến tính (\\(0 \\le m_a \\le 1\\)) với cùng nguồn \\(U\\) và chỉ số điều biên \\(m_a\\), cả hai phương pháp đều tạo ra đúng cùng một giá trị điện áp cơ bản:\n\\[\n(\\hat{U}_{AB})_1 = m_a U, \\qquad (U_{AB})_{1,\\text{rms}} = \\frac{m_a U}{\\sqrt{2}}\n\\]\n\nVề bước nhảy điện áp và phổ hài: PWM lưỡng cực chuyển mạch trực tiếp giữa \\(+U\\) và \\(-U\\) (bước nhảy điện áp lên tới \\(2U\\)), phổ hài đầu tiên xuất hiện ngay quanh tần số sóng mang \\(f_s\\) (bậc \\(m_f, m_f \\pm 2\\)). Ngược lại, PWM đơn cực chuyển mạch qua mức trung gian \\(0\\) (từ \\(0\\) lên \\(+U\\) ở nửa chu kỳ dương và từ \\(0\\) xuống \\(-U\\) ở nửa chu kỳ âm), giảm bước nhảy điện áp xuống một nửa (còn \\(U\\)), đồng thời nhân đôi tần số xung hiệu dụng lên \\(2f_s\\) và xóa sạch nhóm hài quanh \\(m_f\\) (cụm hài đầu tiên bị đẩy lên tận \\(2m_f \\pm 1\\)). Nhờ đó, ở cùng \\(f_s\\), đơn cực có độ gợn dòng và \\(\\text{THD}_u\\) nhỏ hơn rất nhiều so với lưỡng cực.\n\nVề chi phí hệ thống: số lượng khóa công suất (4 khóa) và mạch kích cổng của hai phương pháp như nhau. Đơn cực đòi hỏi khối điều chế tạo hai kênh PWM độc lập cho hai nhánh (tuy nhiên trên các vi điều khiển số hiện đại việc này hầu như không phát sinh thêm chi phí phần cứng), trong khi bù lại giảm rất mạnh kích thước và chi phí của cuộn cảm, tụ lọc đầu ra \\(L\\text{–}C\\) (có thể giảm gần \\(4\\) lần điện cảm lọc cho cùng độ gợn dòng!).\n\nVề tổn hao bán dẫn: cả hai phương pháp đều có tần số đóng cắt mỗi van bằng \\(f_s\\). Tuy nhiên, với PWM đơn cực, biên độ dòng gợn qua van nhỏ hơn và tổn hao lõi sắt từ trong cuộn lọc nhỏ hơn hẳn; đồng thời nhờ chỉ một nhánh chuyển mạch tại mỗi cạnh xung đầu ra (với bước áp \\(U\\)) và phân bố lại thời điểm đóng cắt theo dòng tức thời, tổn hao tổng và phát nhiệt của mạch đơn cực thường thấp hơn và dễ tối ưu hơn so với lưỡng cực."
+                  },
+                  {
+                      "id":  107,
+                      "s":  "2.4",
+                      "q":  "Tại sao nghịch lưu điện mặt trời một pha thường quan tâm cả điện áp vi sai lẫn điện áp chế độ chung?",
+                      "a":  "Trong các bộ nghịch lưu điện mặt trời (PV) nối lưới một pha không dùng máy biến áp cách ly (transformerless PV inverter), việc thiết kế không chỉ dừng ở kiểm soát điện áp đầu ra vi sai \\(u_{AB}\\) mà bắt buộc phải quan tâm đặc biệt đến điện áp chế độ chung (common-mode voltage, \\(u_{\\text{cm}}\\)) do bài toán dòng rò an toàn qua giàn pin quang điện.\n\nĐiện áp vi sai \\(u_{AB} = u_{AN} - u_{BN}\\) đặt lên bộ lọc và lưới điện là đại lượng quyết định trực tiếp dòng điện xoay chiều hữu ích bơm lên lưới, công suất phát và độ méo hài \\(\\text{THD}_i\\). Tuy nhiên, giàn tấm pin mặt trời có diện tích bề mặt khung kim loại nối đất rất lớn, tạo ra một điện dung ký sinh \\(C_{\\text{PV}}\\) đáng kể (thường từ vài chục \\(\\text{nF}\\) đến hàng trăm \\(\\text{nF}/\\text{kW}\\)) giữa các tế bào quang điện và đất bảo vệ (PE).\n\nKhi không có biến áp cách ly, điểm trung tính lưới điện đã nối đất khiến cực âm thanh cái DC \\(N\\) liên kết trực tiếp với điện áp đầu ra qua điện áp chế độ chung (trung bình cộng hai điện áp cực nhánh so với \\(N\\)):\n\\[\nu_{\\text{cm}} = \\frac{u_{AN} + u_{BN}}{2}\n\\]\nMọi sự biến thiên đột ngột ở tần số đóng cắt \\(f_s\\) của \\(u_{\\text{cm}}\\) sẽ bơm trực tiếp một dòng điện rò cao tần chạy khép vòng qua đất và điện dung ký sinh của giàn pin theo quan hệ \\(i_{\\text{rò}} = C_{\\text{PV}}\\frac{du_{\\text{cm}}}{dt}\\). Dòng rò này không chỉ gây nhiễu EMI cực mạnh, làm nhảy thiết bị chống dòng rò (RCD) gây ngắt hệ thống, mà còn tiềm ẩn nguy cơ mất an toàn điện giật cho người tiếp xúc khung pin.\n\nSo sánh hai kiểu điều chế PWM cầu H chuẩn cho thấy một nghịch lý thiết kế cực thú vị:\nVới PWM đơn cực, dù điện áp vi sai \\(u_{AB}\\) rất sạch, nhưng hai trạng thái \\(0\\) lại nối cả hai nhánh lên \\(P\\) (\\(u_{\\text{cm}} = U\\)) rồi xuống \\(N\\) (\\(u_{\\text{cm}} = 0\\)), khiến \\(u_{\\text{cm}}\\) nhảy liên tục giữa \\(0, \\frac{U}{2}\\) và \\(U\\) với biên độ lớn ở tần số \\(f_s\\), tạo ra dòng rò rất lớn!\nNgược lại, với PWM lưỡng cực lý tưởng, hai nhánh luôn nối vào hai thanh cái đối diện (\\(u_{AN} + u_{BN} = U\\) tại mọi thời điểm), nên điện áp chế độ chung giữ hằng số tuyệt đối \\(u_{\\text{cm}} = \\frac{U}{2}\\) (\\(\\frac{du_{\\text{cm}}}{dt} = 0\\)), gần như triệt tiêu hoàn toàn dòng rò cao tần!\n\nChính vì vậy, trong nghịch lưu PV không biến áp thực tế, người ta hoặc phải dùng PWM lưỡng cực (chấp nhận bộ lọc lớn hơn), hoặc nâng cấp phần cứng sang các cấu trúc cải tiến (như H5, H6, HERIC) cho phép cắt tách giàn pin khỏi lưới trong khoảng trạng thái \\(0\\) để vừa hưởng phổ hài đẹp của PWM đơn cực vừa khống chế được điện áp chế độ chung."
+                  },
+                  {
+                      "id":  108,
+                      "s":  "2.5",
+                      "q":  "Giải thích tên gọi nghịch lưu sáu bước dẫn 180°. Hãy lập bảng trạng thái cho tải sao cân bằng, trung tính n cô lập.",
+                      "a":  "Bộ nghịch lưu nguồn áp ba pha hai mức gồm ba nhánh công suất mắc song song trên thanh cái một chiều \\(U\\) (cực dương \\(P\\), cực âm \\(N\\)), tương ứng với ba pha \\(A, B, C\\) có các cặp khóa trên và dưới lần lượt là \\((S_1/S_4)\\), \\((S_3/S_6)\\) và \\((S_5/S_2)\\) (mỗi khóa đều có diode song song ngược).\n\nTên gọi nghịch lưu sáu bước dẫn \\(180^\\circ\\) xuất phát trực tiếp từ quy luật phát xung kích cho sáu van công suất trong một chu kỳ điện \\(360^\\circ\\):\nMỗi khóa bán dẫn nhận lệnh kích kéo dài đúng nửa chu kỳ là \\(180^\\circ\\) điện (nên gọi là chế độ dẫn \\(180^\\circ\\)), hai khóa trên và dưới cùng một nhánh kích bổ sung nhau (không bao giờ cùng đóng để tránh ngắn mạch nguồn, thực tế có chèn thời gian chết). Ba lệnh kích cho ba khóa trên \\(S_1, S_3, S_5\\) có cùng dạng sóng nhưng lệch pha đều nhau đúng \\(120^\\circ\\) điện (ứng với thứ tự pha \\(A \\to B \\to C\\)).\n\nKhi xếp chồng ba chuỗi xung \\(180^\\circ\\) lệch nhau \\(120^\\circ\\) lên cùng trục thời gian, tại mọi thời điểm luôn có đúng ba khóa được kích (hoặc hai khóa trên – một khóa dưới, hoặc một khóa trên – hai khóa dưới), và cứ sau mỗi khoảng \\(\\frac{360^\\circ}{6} = 60^\\circ\\) điện lại có đúng một nhánh đảo trạng thái. Như vậy, một chu kỳ cơ bản chia thành đúng sáu khoảng liên tiếp ứng với sáu trạng thái đóng cắt khác nhau (\\(101, 100, 110, 010, 011, 001\\)), do đó được gọi là chế độ sáu bước (six-step).\n\nĐể lập bảng trạng thái chuẩn cho tải sao cân bằng có điểm trung tính \\(n\\) cô lập (không nối về nguồn), ta dùng mã nhị phân 3 bit \\((A, B, C)\\) với quy ước bit \\(1\\) chọn khóa trên (nối cực pha lên \\(P\\), \\(u_{kN} = U\\)) và bit \\(0\\) chọn khóa dưới (nối cực pha xuống \\(N\\), \\(u_{kN} = 0\\)). Từ ba điện áp cực tính được điện áp dịch trung tính \\(u_{nN} = \\frac{u_{AN} + u_{BN} + u_{CN}}{3}\\), rồi suy ra điện áp pha \\(u_{kn} = u_{kN} - u_{nN}\\) (nhận các mức bậc thang \\(\\pm\\frac{U}{3}\\) và \\(\\pm\\frac{2U}{3}\\)).\n\nSáu bước trạng thái đóng cắt, tổ hợp khóa nhận lệnh và các giá trị điện áp pha chuẩn hóa theo \\(U\\) được tổng hợp đầy đủ trong bảng dưới đây.",
+                      "table":  "six"
+                  },
+                  {
+                      "id":  109,
+                      "s":  "2.5",
+                      "q":  "Từ trạng thái 101, suy ra đường dòng và điện áp pha khi ba điện trở bằng nhau.",
+                      "a":  "Xét trạng thái đóng cắt \\(101\\) của bộ nghịch lưu ba pha sáu bước dẫn \\(180^\\circ\\) cấp cho tải hình sao cân bằng gồm ba điện trở bằng nhau \\(R_A = R_B = R_C = R\\) với điểm trung tính \\(n\\) cô lập.\n\nTheo quy ước mã bit \\((A, B, C) = (1, 0, 1)\\): pha \\(A\\) có bit \\(1\\) nên khóa trên \\(S_1\\) dẫn, nối cực \\(A\\) với thanh cái dương \\(P\\); pha \\(B\\) có bit \\(0\\) nên khóa dưới \\(S_6\\) dẫn, nối cực \\(B\\) với thanh cái âm \\(N\\); pha \\(C\\) có bit \\(1\\) nên khóa trên \\(S_5\\) dẫn, nối cực \\(C\\) với thanh cái dương \\(P\\).\n\nTừ các kết nối trên, mạch tương đương thuần trở tại bước \\(101\\) cực kỳ trực quan: hai điện trở pha \\(A\\) và pha \\(C\\) có cùng một đầu nối chung lên \\(P\\) và đầu kia chụm tại điểm trung tính \\(n\\), tức chúng mắc song song với nhau, tạo điện trở tương đương \\(R_{AC} = R \\parallel R = \\frac{R}{2}\\). Cụm song song này mắc nối tiếp với điện trở pha \\(B\\) (nối từ \\(n\\) xuống \\(N\\)).\n\nĐường đi của dòng điện thực tế trong bước \\(101\\) khép vòng từ cực dương \\(P\\) sang cực âm \\(N\\) như sau: dòng tổng từ \\(P\\) chia đều thành hai nhánh bằng nhau đi qua \\(S_1 \\to R_A\\) và \\(S_5 \\to R_C\\), hai dòng này hội tụ tại nút trung tính \\(n\\), rồi gộp lại chảy qua điện trở pha \\(B\\) và khóa dưới \\(S_6\\) để trở về cực âm \\(N\\).\n\nTổng điện trở tương đương của toàn mạch tải là \\(R_{\\text{tđ}} = \\frac{R}{2} + R = \\frac{3R}{2}\\), nên dòng tổng (chính là độ lớn dòng pha \\(B\\)) bằng \\(I_d = \\frac{U}{3R/2} = \\frac{2U}{3R}\\), còn mỗi pha \\(A\\) và \\(C\\) mang một nửa là \\(\\frac{U}{3R}\\). Áp dụng quy tắc phân áp trên hai đoạn nối tiếp \\(\\frac{R}{2}\\) và \\(R\\) (lưu ý chiều quy ước điện áp pha \\(u_{kn} = V_k - V_n\\)):\n\\[\nu_{An} = u_{Cn} = +\\frac{R/2}{3R/2}\\,U = +\\frac{U}{3}, \\qquad u_{Bn} = -\\frac{R}{3R/2}\\,U = -\\frac{2U}{3}\n\\]\nKiểm tra nhanh thấy \\(u_{An} + u_{Bn} + u_{Cn} = \\frac{U}{3} - \\frac{2U}{3} + \\frac{U}{3} = 0\\) và hiệu \\(u_{AB} = u_{An} - u_{Bn} = +U\\), hoàn toàn chính xác."
+                  },
+                  {
+                      "id":  110,
+                      "s":  "2.5",
+                      "q":  "Hãy chỉ đường dòng trong năm khoảng còn lại nếu tải sao cân bằng thuần trở. Dựa vào đâu để tránh học thuộc từng đường?",
+                      "a":  "Với tải sao cân bằng thuần trở (\\(R_A = R_B = R_C = R\\), trung tính \\(n\\) cô lập), ta không hề phải học thuộc lòng đường dòng của cả sáu bước một cách máy móc mà chỉ cần áp dụng đúng một quy tắc vật lý duy nhất: dòng điện luôn xuất phát từ cực dương \\(P\\), đi qua khóa trên của các pha mang bit \\(1\\), chảy qua các điện trở pha đó về tụ tại nút trung tính \\(n\\), rồi đi tiếp qua các pha mang bit \\(0\\) và khóa dưới tương ứng để về cực âm \\(N\\).\n\nÁp dụng trực tiếp quy tắc đó cho năm trạng thái còn lại sau bước \\(101\\):\nỞ bước \\(100\\) (\\(S_1, S_6, S_2\\) dẫn): chỉ có pha \\(A\\) mang bit \\(1\\), còn \\(B\\) và \\(C\\) mang bit \\(0\\). Dòng đi từ \\(P \\rightarrow S_1 \\rightarrow R_A \\rightarrow n\\), sau đó tách đều sang hai nhánh song song qua \\(R_B \\rightarrow S_6\\) và \\(R_C \\rightarrow S_2\\) để cùng về \\(N\\) (vì thế \\(u_{An} = +\\frac{2U}{3}\\), \\(u_{Bn} = u_{Cn} = -\\frac{U}{3}\\)).\nỞ bước \\(110\\) (\\(S_1, S_3, S_2\\) dẫn): pha \\(A\\) và \\(B\\) mang bit \\(1\\), pha \\(C\\) mang bit \\(0\\). Dòng từ \\(P\\) chia đều qua \\(S_1 \\rightarrow R_A\\) và \\(S_3 \\rightarrow R_B\\), gặp nhau tại \\(n\\) rồi đi gộp qua \\(R_C \\rightarrow S_2 \\rightarrow N\\).\nỞ bước \\(010\\) (\\(S_4, S_3, S_2\\) dẫn): chỉ pha \\(B\\) mang bit \\(1\\), hai pha \\(A, C\\) mang bit \\(0\\). Dòng đi từ \\(P \\rightarrow S_3 \\rightarrow R_B \\rightarrow n\\), rồi chia đều qua \\(R_A \\rightarrow S_4\\) và \\(R_C \\rightarrow S_2\\) về \\(N\\).\nỞ bước \\(011\\) (\\(S_4, S_3, S_5\\) dẫn): pha \\(B\\) và \\(C\\) mang bit \\(1\\), pha \\(A\\) mang bit \\(0\\). Dòng từ \\(P\\) chia qua \\(S_3 \\rightarrow R_B\\) và \\(S_5 \\rightarrow R_C\\), tụ tại \\(n\\) rồi đi gộp qua \\(R_A \\rightarrow S_4 \\rightarrow N\\).\nỞ bước \\(001\\) (\\(S_4, S_6, S_5\\) dẫn): chỉ pha \\(C\\) mang bit \\(1\\), hai pha \\(A, B\\) mang bit \\(0\\). Dòng đi từ \\(P \\rightarrow S_5 \\rightarrow R_C \\rightarrow n\\), rồi chia đều qua \\(R_A \\rightarrow S_4\\) và \\(R_B \\rightarrow S_6\\) về \\(N\\).\n\nBí quyết để không bao giờ nhớ nhầm khi làm bài thi là chỉ cần nhớ hai điều: thứ tự 6 trạng thái quay vòng lệch \\(120^\\circ\\) (\\(101 \\to 100 \\to 110 \\to 010 \\to 011 \\to 001\\), mỗi bước chỉ đổi đúng 1 bit) và bản đồ gán khóa cố định cho ba nhánh: pha \\(A\\) là \\((S_1/S_4)\\), pha \\(B\\) là \\((S_3/S_6)\\), pha \\(C\\) là \\((S_5/S_2)\\). Từ mã bit của bất kỳ bước nào, ta lập tức ghép ra đường đi khép kín từ \\(P\\) qua nút \\(n\\) về \\(N\\) và tính ngay các mức áp \\(\\pm\\frac{U}{3}, \\pm\\frac{2U}{3}\\)."
+                  },
+                  {
+                      "id":  111,
+                      "s":  "2.5",
+                      "q":  "Nếu thay R bằng RL, có thể kết luận ba transistor được kích đều mang dòng trong suốt mỗi bước không?",
+                      "a":  "Nếu thay tải thuần trở \\(R\\) bằng tải có tính cảm kháng \\(R\\text{–}L\\), tuyệt đối không thể kết luận rằng cả ba transistor đang nhận lệnh kích trong mỗi bước \\(60^\\circ\\) đều thực sự mang dòng điện trong trọn khoảng bước đó.\n\nNguyên nhân vật lý nằm ở tính quán tính dòng điện của cuộn cảm tải: trên mỗi pha, dòng điện pha \\(i_k(t)\\) bị trễ pha so với điện áp pha \\(u_{kn}(t)\\) một góc lệch pha \\(\\varphi\\). Do đó, ngay tại khoảnh khắc một nhánh chuyển mạch (đổi bit từ \\(0\\) sang \\(1\\) hoặc từ \\(1\\) sang \\(0\\)), dòng điện của pha đó thường chưa kịp đổi dấu mà vẫn giữ nguyên chiều cũ trong một khoảng thời gian trước khi giảm qua \\(0\\) và đảo chiều.\n\nQuy ước chiều dương của dòng pha \\(i_k \u003e 0\\) hướng từ điểm giữa nhánh cầu đi vào tải (ra nút \\(n\\)), và dòng pha âm \\(i_k \u003c 0\\) hướng từ tải chảy ngược về nhánh cầu. Tại mỗi nhánh \\(k \\in \\{A, B, C\\}\\), phần tử thực sự dẫn dòng phụ thuộc vào cả mã bit lệnh kích lẫn dấu thực tế của \\(i_k\\):\nKhi nhánh chọn mức cao (bit \\(1\\), khóa trên nhận lệnh kích): nếu dòng pha dương (\\(i_k \u003e 0\\)), dòng chảy từ \\(P\\) ra tải theo đúng chiều thuận của transistor trên (\\(S_1, S_3\\) hoặc \\(S_5\\)); nhưng nếu dòng pha đang âm (\\(i_k \u003c 0\\)), transistor trên không dẫn ngược được nên dòng bắt buộc phải chạy qua diode song song ngược phía trên (\\(D_1, D_3\\) hoặc \\(D_5\\)) để trả năng lượng về cực dương \\(P\\).\nKhi nhánh chọn mức thấp (bit \\(0\\), khóa dưới nhận lệnh kích): nếu dòng pha âm (\\(i_k \u003c 0\\)), dòng chảy từ tải xuống \\(N\\) đúng chiều thuận của transistor dưới (\\(S_4, S_6\\) hoặc \\(S_2\\)); nhưng nếu dòng pha đang dương (\\(i_k \u003e 0\\)), dòng buộc phải đi từ \\(N\\) lên tải qua diode song song ngược phía dưới (\\(D_4, D_6\\) hoặc \\(D_2\\)).\n\nVì vậy, trong mỗi bước \\(60^\\circ\\) với tải \\(R\\text{–}L\\), thực tế sẽ có những tiểu khoảng mà một hoặc hai trong ba nhánh dẫn dòng qua diode song song ngược thay vì transistor (tạo hiện tượng hoàn trả năng lượng phản kháng về thanh cái DC), sau đó mới chuyển dần sang dẫn qua transistor khi dòng pha đổi dấu. Muốn xác định chính xác van dẫn ở từng thời điểm, bắt buộc phải vẽ cả dạng sóng dòng từng pha và đối chiếu dấu dòng với mã bit của từng nhánh."
+                  },
+                  {
+                      "id":  112,
+                      "s":  "2.5",
+                      "q":  "Tại sao một khóa được kích 180° nhưng điện áp dây có khoảng bằng 0? Dựng u[AB] theo sáu bước.",
+                      "a":  "Sự xuất hiện các khoảng điện áp dây bằng \\(0\\) dài \\(60^\\circ\\) mặc dù mỗi khóa công suất nhận lệnh dẫn tới \\(180^\\circ\\) là hệ quả trực tiếp của phép trừ giữa hai điện áp cực nhánh lệch pha nhau \\(120^\\circ\\).\n\nXét hai nhánh pha \\(A\\) và pha \\(B\\) so với cực âm nguồn \\(N\\): mỗi điện áp cực \\(u_{AN}\\) và \\(u_{BN}\\) là một xung chữ nhật có bề rộng mức cao \\(U\\) đúng \\(180^\\circ\\) và mức thấp \\(0\\) đúng \\(180^\\circ\\). Tuy nhiên, điện áp cực \\(u_{BN}\\) trễ pha so với \\(u_{AN}\\) đúng \\(120^\\circ\\). Vì khoảng dẫn của mỗi khóa là \\(180^\\circ \u003e 120^\\circ\\), hai xung mức cao của pha \\(A\\) và pha \\(B\\) bắt buộc phải có một đoạn chồng trùng lên nhau dài \\(180^\\circ - 120^\\circ = 60^\\circ\\) (cả hai nhánh cùng ở bit \\(1\\), cùng nối lên \\(P\\)), và tương tự hai khoảng mức thấp cũng có một đoạn chồng trùng nhau dài \\(60^\\circ\\) (cả hai nhánh cùng ở bit \\(0\\), cùng nối xuống \\(N\\)).\n\nDo điện áp dây giữa pha \\(A\\) và pha \\(B\\) được định nghĩa là hiệu hai điện áp cực:\n\\[\nu_{AB}(t) = u_{AN}(t) - u_{BN}(t)\n\\]\ntại bất kỳ bước nào mà bit của pha \\(A\\) và bit của pha \\(B\\) giống nhau (cả hai cùng bằng \\(1\\) nên \\(U - U = 0\\), hoặc cả hai cùng bằng \\(0\\) nên \\(0 - 0 = 0\\)), điện áp dây \\(u_{AB}\\) lập tức bằng \\(0\\).\n\nDựng chi tiết dạng sóng \\(u_{AB}\\) theo chuỗi sáu bước liên tiếp \\((A, B, C) = 101, 100, 110, 010, 011, 001\\) (mỗi bước kéo dài đúng \\(60^\\circ\\) điện):\nBước 1 (\\(101\\)): \\(u_{AN} = U,\\ u_{BN} = 0 \\implies u_{AB} = +U\\).\nBước 2 (\\(100\\)): \\(u_{AN} = U,\\ u_{BN} = 0 \\implies u_{AB} = +U\\).\nBước 3 (\\(110\\)): \\(u_{AN} = U,\\ u_{BN} = U \\implies u_{AB} = 0\\).\nBước 4 (\\(010\\)): \\(u_{AN} = 0,\\ u_{BN} = U \\implies u_{AB} = -U\\).\nBước 5 (\\(011\\)): \\(u_{AN} = 0,\\ u_{BN} = U \\implies u_{AB} = -U\\).\nBước 6 (\\(001\\)): \\(u_{AN} = 0,\\ u_{BN} = 0 \\implies u_{AB} = 0\\).\n\nKết quả là \\(u_{AB}\\) có dạng sóng bán vuông (quasi-square wave) với trình tự \\(+U, +U, 0, -U, -U, 0\\): xung dương \\(+U\\) kéo dài \\(120^\\circ\\), khoảng \\(0\\) kéo dài \\(60^\\circ\\), xung âm \\(-U\\) kéo dài \\(120^\\circ\\) và khoảng \\(0\\) tiếp theo kéo dài \\(60^\\circ\\). Chính bề rộng xung \\(120^\\circ\\) này là bí quyết tự nhiên giúp triệt tiêu toàn bộ các hài bội ba khỏi điện áp dây!"
+                  },
+                  {
+                      "id":  113,
+                      "s":  "2.5",
+                      "q":  "Tại sao điện áp pha tải sao không bằng điện áp cực nhánh? Giải thích sự dịch chuyển của trung tính.",
+                      "a":  "Điện áp cực nhánh \\(u_{AN} = V_A - V_N\\) (đo giữa đầu ra nhánh \\(A\\) và cực âm thanh cái \\(N\\)) luôn chỉ có hai mức \\(0\\) và \\(U\\), còn điện áp pha đặt thực sự lên cuộn dây tải sao \\(u_{An} = V_A - V_n\\) (đo giữa cực \\(A\\) và điểm trung tính tải \\(n\\)) lại là sóng bậc thang bốn mức \\(\\pm\\frac{U}{3}, \\pm\\frac{2U}{3}\\). Hai điện áp này khác nhau vì điểm gốc \\(N\\) của nguồn DC và điểm trung tính tự do \\(n\\) của tải sao không cùng một điểm và không có cùng điện thế!\n\nGiữa điện áp cực và điện áp pha của ba nhánh luôn liên hệ chặt chẽ qua điện áp dịch trung tính \\(u_{nN} = V_n - V_N\\):\n\\[\nu_{An} = u_{AN} - u_{nN}, \\qquad u_{Bn} = u_{BN} - u_{nN}, \\qquad u_{Cn} = u_{CN} - u_{nN}\n\\]\n\nXét tải ba pha nối sao cân bằng có cùng tổng trở \\(Z_A = Z_B = Z_C = Z\\) và trung tính \\(n\\) cô lập (không có dây trung tính nối về nguồn nên tổng ba dòng pha luôn bằng \\(0\\): \\(i_A + i_B + i_C = 0\\)). Vì điện áp pha bằng tổng trở nhân dòng pha (\\(u_{kn} = Z i_k\\)), tổng ba điện áp pha tại mọi thời điểm cũng bắt buộc phải bằng \\(0\\):\n\\[\nu_{An} + u_{Bn} + u_{Cn} = Z(i_A + i_B + i_C) = 0\n\\]\nThay \\(u_{kn} = u_{kN} - u_{nN}\\) vào phương trình trên và rút ra điện áp dịch chuyển của điểm trung tính \\(n\\) so với cực âm \\(N\\):\n\\[\n(u_{AN} + u_{BN} + u_{CN}) - 3 u_{nN} = 0 \\implies u_{nN} = \\frac{u_{AN} + u_{BN} + u_{CN}}{3}\n\\]\n\nQuan sát sự dịch chuyển của \\(u_{nN}\\) qua sáu bước đóng cắt:\nỞ các bước chỉ có một nhánh trên được chọn và hai nhánh dưới được chọn (\\(100, 010, 001\\)), tổng \\(u_{AN} + u_{BN} + u_{CN} = U \\implies u_{nN} = \\frac{U}{3}\\). Khi đó pha mang bit \\(1\\) nhận \\(U - \\frac{U}{3} = +\\frac{2U}{3}\\), còn hai pha mang bit \\(0\\) nhận \\(0 - \\frac{U}{3} = -\\frac{U}{3}\\).\nỞ các bước có hai nhánh trên được chọn và một nhánh dưới được chọn (\\(101, 110, 011\\)), tổng \\(u_{AN} + u_{BN} + u_{CN} = 2U \\implies u_{nN} = \\frac{2U}{3}\\). Khi đó hai pha mang bit \\(1\\) nhận \\(U - \\frac{2U}{3} = +\\frac{U}{3}\\), còn pha mang bit \\(0\\) nhận \\(0 - \\frac{2U}{3} = -\\frac{2U}{3}\\).\n\nNhư vậy, điểm trung tính \\(n\\) dao động nhảy bậc liên tục giữa hai mức \\(\\frac{U}{3}\\) và \\(\\frac{2U}{3}\\) với tần số bằng \\(3 f_1\\) (chứa thành phần một chiều \\(\\frac{U}{2}\\) và toàn bộ các hài bội ba \\(3, 9, 15,\\dots\\)). Chính sự dao động của điểm trung tính \\(n\\) đã hấp thụ toàn bộ thành phần DC và các hài bội ba của điện áp cực, giúp điện áp pha tải sao trở nên đối xứng quanh \\(0\\) và sạch hài bội ba."
+                  },
+                  {
+                      "id":  114,
+                      "s":  "2.5",
+                      "q":  "Nếu tải mất cân bằng hoặc trung tính được nối ra ngoài, công thức lấy trung bình ba điện áp cực còn dùng được không?",
+                      "a":  "Công thức tính điện áp dịch trung tính bằng trung bình cộng ba điện áp cực \\(u_{nN} = \\frac{u_{AN} + u_{BN} + u_{CN}}{3}\\) tuyệt đối không còn dùng được khi tải bị mất cân bằng hoặc khi điểm trung tính \\(n\\) được nối ra ngoài vào một điểm có điện thế cố định (như điểm giữa \\(O\\) của bộ chia tụ thanh cái DC hay nhánh trung tính thứ tư).\n\nTa thấy rõ giới hạn của công thức khi nhìn lại đúng hai giả thiết đã dùng để suy ra nó: tải phải có ba tổng trở bằng nhau (\\(Z_A = Z_B = Z_C\\)) và không có dòng chảy qua dây trung tính (\\(i_A + i_B + i_C = 0\\)).\n\nTrường hợp 1 là tải nối sao cô lập nhưng mất cân bằng (ví dụ ba điện trở khác nhau \\(R_A, R_B, R_C\\), tương ứng điện dẫn \\(G_k = \\frac{1}{R_k}\\)). Áp dụng định luật nút tại điểm trung tính \\(n\\) (\\(G_A(u_{AN} - u_{nN}) + G_B(u_{BN} - u_{nN}) + G_C(u_{CN} - u_{nN}) = 0\\)), ta thu được công thức tổng quát theo trọng số điện dẫn (định lý Millman):\n\\[\nu_{nN} = \\frac{G_A u_{AN} + G_B u_{BN} + G_C u_{CN}}{G_A + G_B + G_C}\n\\]\nBiểu thức cho thấy điện thế điểm \\(n\\) bị kéo nghiêng về gần điện thế của pha nào có tổng trở nhỏ nhất (điện dẫn \\(G_k\\) lớn nhất); chỉ khi \\(G_A = G_B = G_C\\) công thức này mới rút gọn về trung bình cộng đơn giản.\n\nTrường hợp 2 là điểm trung tính \\(n\\) được nối cứng ra ngoài vào một điểm cố định (chẳng hạn điểm giữa \\(O\\) của nguồn DC có điện thế \\(\\frac{U}{2}\\) so với \\(N\\)). Khi đó không còn điều kiện \\(i_A + i_B + i_C = 0\\) nữa vì dòng tổng \\(i_n = i_A + i_B + i_C\\) chạy về dây trung tính, và điện áp \\(u_{nN}\\) bị ép cố định đúng bằng điện thế điểm nối đó (\\(u_{nN} = u_{ON} = \\frac{U}{2}\\)). Lúc này ba pha hoạt động độc lập như ba bộ nghịch lưu bán cầu riêng lẻ với điện áp pha nhảy vuông \\(\\pm\\frac{U}{2}\\) (chứa lại cả hài bội ba!).\n\nMột điểm hết sức quan trọng cần phân biệt: dù tải mất cân bằng hay trung tính \\(n\\) nối đi đâu đi nữa, đối với cầu nghịch lưu áp lý tưởng thì phép trừ hai điện áp cực để tính điện áp dây (\\(u_{AB} = u_{AN} - u_{BN}\\), \\(u_{BC} = u_{BN} - u_{CN}\\), \\(u_{CA} = u_{CN} - u_{AN}\\)) vẫn luôn luôn đúng tuyệt đối, vì các điện áp dây nối trực tiếp giữa các cực nguồn áp của cầu mà không phụ thuộc vào nút trung tính \\(n\\)."
+                  },
+                  {
+                      "id":  115,
+                      "s":  "2.5",
+                      "q":  "Phân biệt trị hiệu dụng toàn sóng và trị hiệu dụng cơ bản của áp pha tải sao trong chế độ sáu bước.",
+                      "a":  "Trong bộ nghịch lưu ba pha sáu bước dẫn \\(180^\\circ\\) cấp cho tải sao cân bằng có trung tính cô lập, dạng sóng điện áp pha \\(u_{An}(t)\\) là sóng bậc thang không hình sin nên cần phân biệt rạch ròi giữa trị hiệu dụng toàn sóng \\(U_{\\text{pha,rms}}\\) (bao gồm cả hài cơ bản và mọi hài bậc cao) với trị hiệu dụng của riêng thành phần cơ bản \\(U_{\\text{pha},1,\\text{rms}}\\).\n\nThứ nhất, tính trị hiệu dụng toàn sóng \\(U_{\\text{pha,rms}}\\) trực tiếp trong miền thời gian: quan sát một chu kỳ sáu bước (mỗi bước kéo dài \\(\\frac{1}{6}\\) chu kỳ), điện áp pha \\(u_{An}\\) nhận các mức \\(+\\frac{U}{3}, +\\frac{2U}{3}, +\\frac{U}{3}, -\\frac{U}{3}, -\\frac{2U}{3}, -\\frac{U}{3}\\). Như vậy có đúng \\(2\\) bước có độ lớn \\(\\frac{2U}{3}\\) và \\(4\\) bước có độ lớn \\(\\frac{U}{3}\\). Lấy trung bình bình phương trên một chu kỳ rồi khai căn:\n\\[\nU_{\\text{pha,rms}} = \\sqrt{\\frac{1}{6}\\left[2\\left(\\frac{2U}{3}\\right)^2 + 4\\left(\\frac{U}{3}\\right)^2\\right]} = \\sqrt{\\frac{1}{6}\\cdot\\frac{12 U^2}{9}} = \\frac{\\sqrt{2}}{3}\\,U \\approx 0{,}4714\\,U\n\\]\n\nThứ hai, tính trị hiệu dụng thành phần cơ bản \\(U_{\\text{pha},1,\\text{rms}}\\) từ khai triển Fourier: điện áp cực \\(u_{AO}\\) (so với điểm giữa ảo \\(O\\)) là sóng vuông biên độ \\(\\pm\\frac{U}{2}\\), nên theo khai triển Fourier sóng vuông có biên độ đỉnh cơ bản là \\(\\frac{4}{\\pi}\\left(\\frac{U}{2}\\right) = \\frac{2U}{\\pi}\\). Mặt khác, với hệ ba pha cân bằng, điện áp dịch trung tính \\(u_{nO} = \\frac{u_{AO} + u_{BO} + u_{CO}}{3}\\) có tổng ba sóng sin cơ bản lệch nhau \\(120^\\circ\\) bằng \\(0\\), nên \\(u_{nO}\\) hoàn toàn không chứa thành phần cơ bản. Do đó thành phần cơ bản của điện áp pha \\(u_{An} = u_{AO} - u_{nO}\\) bằng đúng thành phần cơ bản của điện áp cực \\(u_{AO}\\):\n\\[\n\\hat{U}_{\\text{pha},1} = \\frac{2U}{\\pi}, \\qquad U_{\\text{pha},1,\\text{rms}} = \\frac{\\hat{U}_{\\text{pha},1}}{\\sqrt{2}} = \\frac{\\sqrt{2}}{\\pi}\\,U \\approx 0{,}4502\\,U\n\\]\n\nSo sánh hai giá trị thấy \\(U_{\\text{pha},1,\\text{rms}} \\approx 0{,}4502\\,U \u003c U_{\\text{pha,rms}} \\approx 0{,}4714\\,U\\); sự chênh lệch chính là phần năng lượng của các hài bậc cao (\\(5, 7, 11, 13,\\dots\\)) tồn tại trong sóng bậc thang, tương ứng với tổng độ méo hài điện áp:\n\\[\n\\text{THD}_u = \\sqrt{\\left(\\frac{U_{\\text{pha,rms}}}{U_{\\text{pha},1,\\text{rms}}}\\right)^2 - 1} = \\sqrt{\\frac{\\pi^2}{9} - 1} \\approx 31{,}08\\%\n\\]\n(thấp hơn đáng kể so với mức \\(48{,}34\\%\\) của sóng vuông một pha nhờ tự triệt tiêu các hài bội ba)."
+                  },
+                  {
+                      "id":  116,
+                      "s":  "2.5",
+                      "q":  "Vì sao hài bậc 3, 9, 15 biến mất trong điện áp dây? Các hài thấp nào còn đáng chú ý?",
+                      "a":  "Một đặc tính phổ hài cực kỳ có lợi của bộ nghịch lưu ba pha sáu bước cân bằng là toàn bộ các hài bậc bội của \\(3\\) (hài triplen: \\(h = 3, 9, 15, 21,\\dots\\)) tự động biến mất hoàn toàn trong điện áp dây (và cả trong điện áp pha của tải sao trung tính cô lập).\n\nĐể giải thích chặt chẽ, xét hai điện áp cực nhánh \\(u_{AN}(t)\\) và \\(u_{BN}(t)\\) là hai sóng vuông đồng dạng nhưng lệch pha nhau đúng \\(120^\\circ = \\frac{2\\pi}{3}\\text{ rad}\\) ở tần số cơ bản. Khai triển Fourier từng điện áp cực gồm thành phần DC và các hài lẻ \\(h = 1, 3, 5, 7,\\dots\\): với hài bậc \\(h\\), góc lệch pha giữa pha \\(A\\) và pha \\(B\\) bị nhân lên \\(h\\) lần thành \\(h \\cdot 120^\\circ\\):\n\\[\nu_{AN,h}(t) = \\hat{U}_h\\sin(h\\omega t), \\qquad u_{BN,h}(t) = \\hat{U}_h\\sin(h\\omega t - h\\cdot 120^\\circ)\n\\]\n\nKhi \\(h\\) là bội số của \\(3\\) (\\(h = 3m\\), với \\(m\\) lẻ cho \\(h = 3, 9, 15,\\dots\\)), góc lệch pha giữa hai nhánh trở thành bội số nguyên của \\(360^\\circ\\):\n\\[\nh \\cdot 120^\\circ = 3m \\cdot 120^\\circ = m \\cdot 360^\\circ\n\\]\nĐiều này có nghĩa là mọi thành phần hài bậc \\(3, 9, 15,\\dots\\) trên cả ba điện áp cực \\(u_{AN}, u_{BN}, u_{CN}\\) đều hoàn toàn đồng biên độ và đồng pha tuyệt đối (tạo thành hệ thứ tự không). Khi ta lấy hiệu hai điện áp cực để tạo điện áp dây \\(u_{AB} = u_{AN} - u_{BN}\\), hai sóng đồng pha giống hệt nhau lập tức trừ khử nhau bằng \\(0\\):\n\\[\nu_{AB,3m}(t) = \\hat{U}_{3m}\\sin(3m\\omega t) - \\hat{U}_{3m}\\sin(3m\\omega t - m\\cdot 360^\\circ) = 0\n\\]\n(Điều này cũng có thể thấy ngay từ dạng sóng bán vuông \\(120^\\circ\\) của \\(u_{AB}\\) có hệ số Fourier \\(\\hat{U}_{AB,h} = \\frac{4U}{h\\pi}\\cos\\left(\\frac{h\\pi}{6}\\right)\\): khi \\(h\\) là bội lẻ của \\(3\\), \\(\\cos\\left(\\frac{3m\\pi}{6}\\right) = \\cos\\left(\\frac{m\\pi}{2}\\right) = 0\\)).\n\nKết hợp với tính đối xứng nửa sóng của sáu bước (loại bỏ thành phần DC và toàn bộ các hài bậc chẵn \\(h = 2, 4, 6,\\dots\\)), phổ điện áp dây chỉ còn lại các hài bậc lẻ không chia hết cho \\(3\\), tức có dạng tổng quát:\n\\[\nh = 6k \\pm 1 \\qquad (k = 1, 2, 3,\\dots) \\implies h = 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19,\\dots\n\\]\nTrong đó các hài bậc thấp đáng chú ý nhất vì có biên độ lớn nhất (tỉ lệ \\(\\frac{1}{h}\\) so với cơ bản) và khó lọc nhất là bậc \\(5\\) (\\(20\\%\\)), bậc \\(7\\) (\\(14{,}3\\%\\)), bậc \\(11\\) (\\(9{,}1\\%\\)) và bậc \\(13\\) (\\(7{,}7\\%\\))."
+                  },
+                  {
+                      "id":  117,
+                      "s":  "2.5",
+                      "q":  "Khi nào nghịch lưu sáu bước có lợi trong truyền động? Tại sao động cơ có thể rung và nóng hơn khi dùng cách này?",
+                      "a":  "Chế độ nghịch lưu ba pha sáu bước dẫn \\(180^\\circ\\) có những ưu thế riêng trong truyền động công suất lớn hoặc vùng tốc độ cao, nhưng đồng thời mang nhược điểm rõ rệt về độ êm và phát nhiệt của động cơ xoay chiều.\n\nVề mặt ưu điểm, chế độ sáu bước có lợi rõ rệt trong hai trường hợp chính:\nThứ nhất, mỗi khóa công suất chỉ đóng một lần và ngắt một lần trong trọn một chu kỳ cơ bản \\(T_1\\) (tần số đóng cắt bằng đúng \\(f_1\\), ví dụ \\(50\\text{ Hz}\\)), nên tổn hao chuyển mạch cực kỳ nhỏ — rất có lợi cho các hệ truyền động công suất rất lớn (hàng trăm kW đến MW) dùng van chậm (IGCT, GTO, IGBT áp cao) bị giới hạn nghiêm ngặt về tần số chuyển mạch và tản nhiệt.\nThứ hai, sáu bước tận dụng tối đa điện áp thanh cái DC, cho điện áp dây cơ bản đạt cực đại \\(U_{\\text{dây},1,\\text{rms}} = \\frac{\\sqrt{6}}{\\pi}U \\approx 0{,}780\\,U\\), cao hơn tới \\(27{,}3\\%\\) so với giới hạn tuyến tính của SinPWM (\\(0{,}612\\,U\\)). Vì vậy nhiều biến tần công nghiệp vận hành theo SinPWM ở vùng tốc độ thấp và trung bình, rồi chuyển mượt qua quá điều chế sang chế độ sáu bước ở vùng tốc độ cao (trên tần số định mức) để đạt công suất và điện áp cực đại.\n\nNgược lại, lý do động cơ xoay chiều chạy bằng nguồn sáu bước thường nóng hơn và rung hơn so với nguồn hình sin hay SinPWM bắt nguồn trực tiếp từ các hài điện áp bậc thấp có biên độ lớn nhất là bậc \\(5\\) (\\(20\\%\\)) và bậc \\(7\\) (\\(14{,}3\\%\\)), kế đến là bậc \\(11\\) và \\(13\\):\nVề phát nhiệt: các điện áp hài này sinh ra các dòng điện hài chảy trong cuộn dây stator và rôto, làm tăng dòng hiệu dụng tổng nên tăng tổn hao đồng \\(I_{\\text{rms}}^2 R\\) (cộng thêm hiệu ứng mặt ngoài làm tăng điện trở hiệu dụng ở tần số hài), đồng thời tạo ra các thành phần từ thông hài biến thiên nhanh làm tăng mạnh tổn hao trễ và tổn hao dòng xoáy (tổn hao sắt) trong lõi thép động cơ.\nVề rung lắc và dao động mômen: theo lý thuyết máy điện ba pha, hài bậc \\(5\\) tạo ra từ trường quay ngược chiều với từ trường cơ bản (tốc độ \\(-5\\omega_1\\)), còn hài bậc \\(7\\) tạo ra từ trường quay cùng chiều (tốc độ \\(+7\\omega_1\\)). Sự tương tác giữa cả hai từ trường hài này với từ trường cơ bản (hoặc dòng rôto) tạo ra mômen đập mạch ký sinh ở tần số \\(6 f_1\\) (tương tự cặp hài \\(11, 13\\) tạo mômen đập mạch ở tần số \\(12 f_1\\)).\n\nỞ tốc độ thấp (khi \\(6 f_1\\) nhỏ), quán tính rôto không lọc hết được mômen đập mạch này nên động cơ chạy giật, rung mạnh và phát tiếng ồn từ rõ rệt. Do đó các hệ truyền động yêu cầu độ êm cao, dải tốc độ rộng và hiệu suất động cơ cao luôn ưu tiên điều chế SinPWM (hoặc SVPWM)."
+                  },
+                  {
+                      "id":  118,
+                      "s":  "2.6",
+                      "q":  "Vì sao khi đổi tải từ sao sang tam giác, điện áp mỗi phần tử tải thay đổi dù xung kích giữ nguyên?",
+                      "a":  "Khi giữ nguyên hoàn toàn bộ nghịch lưu cầu ba pha lý tưởng và chuỗi xung kích sáu bước \\(180^\\circ\\) nhưng chuyển cách đấu dây của ba phần tử tải từ hình sao (\\(Y\\)) sang hình tam giác (\\(\\Delta\\)), điện áp đặt trực tiếp lên hai đầu mỗi phần tử tải thay đổi cả về biên độ lẫn hình dạng sóng.\n\nLý do căn bản nằm ở tính chất của nghịch lưu nguồn áp (VSI) lý tưởng: với cùng một quy luật xung kích và điện áp thanh cái \\(U\\) cố định, ba nhánh cầu \\(A, B, C\\) luôn tạo ra đúng cùng ba điện áp cực \\(u_{AN}, u_{BN}, u_{CN}\\) (nhảy giữa \\(0\\) và \\(U\\)), và do đó tạo ra đúng cùng ba điện áp dây \\(u_{AB}, u_{BC}, u_{CA}\\) (sóng bán vuông \\(120^\\circ\\) gồm các mức \\(+U, 0, -U\\)), hoàn toàn không phụ thuộc vào cách đấu tải phía sau.\n\nTuy nhiên, cách nối dây của tải quyết định mỗi nhánh phần tử tải được kẹp giữa cặp điểm nào:\nKhi đấu hình sao (\\(Y\\), trung tính \\(n\\) cô lập), mỗi phần tử tải mắc giữa một cực pha (\\(A, B\\) hoặc \\(C\\)) và điểm trung tính tự do \\(n\\). Do điện thế điểm \\(n\\) dao động giữa \\(\\frac{U}{3}\\) và \\(\\frac{2U}{3}\\), mỗi phần tử tải chỉ nhận điện áp pha \\(u_{An} = u_{AN} - u_{nN}\\), là dạng sóng bậc thang 4 mức (\\(\\pm\\frac{U}{3}, \\pm\\frac{2U}{3}\\)) với trị hiệu dụng toàn sóng \\(\\frac{\\sqrt{2}}{3}U \\approx 0{,}471\\,U\\).\nKhi đổi sang đấu hình tam giác (\\(\\Delta\\)), không còn điểm trung tính \\(n\\): từng phần tử tải được đấu trực tiếp giữa hai cực pha khác nhau (\\(A\\text{–}B\\), \\(B\\text{–}C\\) và \\(C\\text{–}A\\)). Vì vậy mỗi phần tử tải nhận trọn vẹn điện áp dây (\\(u_{AB}, u_{BC}, u_{CA}\\)), là sóng bán vuông 3 mức (\\(+U, 0, -U\\)) với trị hiệu dụng toàn sóng \\(\\sqrt{\\frac{2}{3}}U \\approx 0{,}816\\,U\\) — lớn gấp đúng \\(\\sqrt{3}\\) lần so với khi nối sao!\n\nNhư vậy, bộ nghịch lưu áp ấn định hệ điện áp cực và điện áp dây ở đầu ra, còn sơ đồ đấu dây \\(Y\\) hay \\(\\Delta\\) mới là yếu tố quyết định hiệu điện thế thực tế đặt lên từng phần tử tải."
+                  },
+                  {
+                      "id":  119,
+                      "s":  "2.6",
+                      "q":  "Từ sáu trạng thái của cầu, hãy lập giản đồ u[AB], u[BC], u[CA] cho tải tam giác và giải thích cách kiểm tra.",
+                      "a":  "Khi tải đấu hình tam giác (\\(\\Delta\\)) nối trực tiếp vào ba cực \\(A, B, C\\) của cầu nghịch lưu ba pha sáu bước, điện áp trên ba nhánh tam giác chính là ba điện áp dây \\(u_{AB}, u_{BC}, u_{CA}\\).\n\nCách lập giản đồ ba điện áp dây từ chuỗi sáu trạng thái đóng cắt nhị phân \\((A, B, C) = 101, 100, 110, 010, 011, 001\\) cực kỳ nhanh gọn và không bao giờ nhầm dấu: vì bit \\(1\\) ứng với điện thế \\(U\\) và bit \\(0\\) ứng với điện thế \\(0\\) so với cực âm \\(N\\), ta chỉ việc lấy bit của cực đầu trừ bit của cực cuối rồi nhân với \\(U\\):\n\\[\nu_{AB} = (b_A - b_B)U, \\qquad u_{BC} = (b_B - b_C)U, \\qquad u_{CA} = (b_C - b_A)U\n\\]\n\nÁp dụng trực tiếp cho từng bước:\nBước 1 (\\(101\\)): \\(u_{AB} = (1 - 0)U = +U\\); \\(u_{BC} = (0 - 1)U = -U\\); \\(u_{CA} = (1 - 1)U = 0\\).\nBước 2 (\\(100\\)): \\(u_{AB} = +U\\); \\(u_{BC} = 0\\); \\(u_{CA} = -U\\).\nBước 3 (\\(110\\)): \\(u_{AB} = 0\\); \\(u_{BC} = +U\\); \\(u_{CA} = -U\\).\nBước 4 (\\(010\\)): \\(u_{AB} = -U\\); \\(u_{BC} = +U\\); \\(u_{CA} = 0\\).\nBước 5 (\\(011\\)): \\(u_{AB} = -U\\); \\(u_{BC} = 0\\); \\(u_{CA} = +U\\).\nBước 6 (\\(001\\)): \\(u_{AB} = 0\\); \\(u_{BC} = -U\\); \\(u_{CA} = +U\\).\n\nĐể kiểm tra nhanh độ chính xác của cả dấu lẫn thứ tự pha sau khi lập giản đồ, ta dùng hai phép kiểm tra chéo đơn giản:\nThứ nhất, theo định luật Kirchhoff điện áp (KVL) đi dọc theo vòng tam giác khép kín \\(A \\to B \\to C \\to A\\), tổng đại số ba điện áp dây tại mọi bước phải luôn bằng \\(0\\):\n\\[\nu_{AB} + u_{BC} + u_{CA} = 0\n\\]\n(tức ở mỗi hàng luôn có đúng một giá trị \\(+U\\), một giá trị \\(-U\\) và một giá trị \\(0\\)).\nThứ hai, kiểm tra tính đối xứng thứ tự pha thuận: dạng sóng \\(u_{BC}\\) phải giống hệt \\(u_{AB}\\) nhưng dịch trễ đi \\(2\\) bước (\\(120^\\circ\\)), và \\(u_{CA}\\) phải dịch trễ đi \\(2\\) bước nữa so với \\(u_{BC}\\).\n\nBảng sáu trạng thái đóng cắt và giá trị tương ứng của \\(u_{AB}, u_{BC}, u_{CA}\\) cho tải tam giác được trình bày chi tiết dưới đây.",
+                      "table":  "tri"
+                  },
+                  {
+                      "id":  120,
+                      "s":  "2.6",
+                      "q":  "Với tải tam giác thuần trở, các dòng điện đi qua nhánh nào trong từng bước? Điều gì thay đổi nếu mỗi nhánh có L?",
+                      "a":  "Với tải đấu hình tam giác thuần trở (\\(R_{AB} = R_{BC} = R_{CA} = R\\)) cấp bởi bộ nghịch lưu sáu bước, điện áp đặt lên từng cạnh tam giác chính là các điện áp dây \\(u_{AB}, u_{BC}, u_{CA}\\) đã xác định ở mỗi bước. Dòng điện chỉ chảy qua hai cạnh tam giác có chênh lệch điện thế (giữa cực mang bit \\(1\\) nối \\(P\\) và cực mang bit \\(0\\) nối \\(N\\)), còn cạnh thứ ba nối giữa hai cực cùng bit (điện áp bằng \\(0\\)) sẽ hoàn toàn không có dòng điện chạy qua.\n\nCụ thể đường dòng qua các nhánh tam giác trong từng bước như sau:\nBước 1 (\\(101\\), \\(A, C\\) nối \\(P\\); \\(B\\) nối \\(N\\)): điện áp \\(u_{AB} = +U, u_{CB} = +U, u_{CA} = 0\\). Dòng từ \\(P\\) qua \\(S_1\\) đi dọc cạnh \\(A \\to B\\) và qua \\(S_5\\) đi dọc cạnh \\(C \\to B\\), cùng hội tụ tại \\(B\\) rồi qua \\(S_6\\) về \\(N\\); cạnh \\(C\\text{–}A\\) không có dòng.\nBước 2 (\\(100\\), \\(A\\) nối \\(P\\); \\(B, C\\) nối \\(N\\)): dòng từ \\(P \\to S_1\\) tới \\(A\\), chia đều sang hai cạnh \\(A \\to B\\) (qua \\(S_6\\) về \\(N\\)) và \\(A \\to C\\) (qua \\(S_2\\) về \\(N\\)); cạnh \\(B\\text{–}C\\) không có dòng.\nBước 3 (\\(110\\), \\(A, B\\) nối \\(P\\); \\(C\\) nối \\(N\\)): dòng từ \\(A\\) (qua \\(S_1\\)) đi dọc cạnh \\(A \\to C\\) và từ \\(B\\) (qua \\(S_3\\)) đi dọc cạnh \\(B \\to C\\), cùng về \\(S_2 \\to N\\); cạnh \\(A\\text{–}B\\) không có dòng.\nBa bước còn lại đảo ngược hoàn toàn cực tính và chiều dòng so với ba bước đầu:\nBước 4 (\\(010\\)): dòng từ \\(B\\) chia qua \\(B \\to A\\) và \\(B \\to C\\); cạnh \\(C\\text{–}A\\) không có dòng.\nBước 5 (\\(011\\)): dòng từ \\(B \\to A\\) và \\(C \\to A\\) hội tụ về \\(A\\); cạnh \\(B\\text{–}C\\) không có dòng.\nBước 6 (\\(001\\)): dòng từ \\(C\\) chia qua \\(C \\to A\\) và \\(C \\to B\\); cạnh \\(A\\text{–}B\\) không có dòng.\n\nBây giờ xét sự thay đổi quan trọng khi mỗi cạnh tam giác là tải cảm \\(R\\text{–}L\\): lúc này, ngay cả ở cạnh tam giác đang có điện áp dây bằng \\(0\\) (hai đầu cạnh nối chung lên \\(P\\) hoặc chung xuống \\(N\\)), dòng điện trong cạnh đó vẫn tiếp tục chạy (không nhảy về \\(0\\) ngay được) do năng lượng từ trường \\(\\frac{1}{2}L i^2\\) tích trong cuộn cảm của nhánh đó xả dần theo vòng kín qua hai nhánh cầu đang nối chung thanh cái! Đồng thời, ở các cạnh vừa đảo cực tính điện áp, dòng cảm trễ pha có thể tạm thời chảy ngược chiều điện áp qua các diode song song ngược để trả năng lượng phản kháng về nguồn DC."
+                  },
+                  {
+                      "id":  121,
+                      "s":  "2.6",
+                      "q":  "Vì sao dòng dây không bằng dòng nhánh tam giác? Có thể nhân tức thời dòng nhánh với √3 để vẽ dòng dây không?",
+                      "a":  "Ở tải ba pha nối tam giác (\\(\\Delta\\)), mỗi đỉnh tam giác (\\(A, B\\) hoặc \\(C\\)) là điểm giao nhau của hai cạnh tam giác liền kề và một dây dẫn nối từ cực cầu nghịch lưu tới. Do đó, dòng điện chạy trên dây pha từ cầu ra tải (dòng dây \\(i_A, i_B, i_C\\)) không bằng dòng điện chạy bên trong từng cạnh tam giác (dòng nhánh \\(i_{AB}, i_{BC}, i_{CA}\\)).\n\nChọn quy ước chiều dương các dòng nhánh đi theo một vòng thuận \\(A \\to B\\), \\(B \\to C\\), \\(C \\to A\\), và chiều dương dòng dây hướng từ cực cầu vào các đỉnh \\(A, B, C\\). Áp dụng định luật Kirchhoff dòng điện (KCL) tại từng đỉnh tam giác, ta có quan hệ tức thời chính xác tại mọi thời điểm:\n\\[\ni_A(t) = i_{AB}(t) - i_{CA}(t), \\qquad i_B(t) = i_{BC}(t) - i_{AB}(t), \\qquad i_C(t) = i_{CA}(t) - i_{BC}(t)\n\\]\n\nNếu mạch làm việc với dòng điện hình sin thuần túy (hoặc khi chỉ xét riêng thành phần hài cơ bản cân bằng), hai dòng nhánh \\(i_{AB,1}\\) và \\(i_{CA,1}\\) là hai sóng sin cùng biên độ nhưng lệch pha nhau \\(120^\\circ\\) (\\(i_{CA,1}\\) sớm pha \\(120^\\circ\\) so với \\(i_{AB,1}\\)). Phép trừ hai vectơ pha lệch nhau \\(120^\\circ\\) tạo ra một sóng sin có độ lớn gấp đúng \\(\\sqrt{3}\\) lần dòng nhánh và bị dịch pha đi \\(30^\\circ\\):\n\\[\nI_{\\text{dây},1,\\text{rms}} = \\sqrt{3}\\,I_{\\text{nhánh},1,\\text{rms}}, \\qquad \\vec{I}_{A,1} = \\vec{I}_{AB,1} - \\vec{I}_{CA,1} = \\sqrt{3}\\,\\vec{I}_{AB,1}\\angle(-30^\\circ)\n\\]\n\nTuy nhiên, tuyệt đối không được nhân trực tiếp từng giá trị tức thời của dạng sóng dòng nhánh với \\(\\sqrt{3}\\) để vẽ dạng sóng dòng dây! Lý do là hai dạng sóng \\(i_{AB}(t)\\) và \\(i_{CA}(t)\\) không trùng pha nhau (kể cả với sóng sin, \\(i_A(t)\\) còn trễ pha \\(30^\\circ\\) so với \\(i_{AB}(t)\\), chứ không bằng \\(\\sqrt{3}\\,i_{AB}(t)\\) tại cùng thời điểm \\(t\\)).\n\nĐặc biệt đối với nghịch lưu sáu bước có dạng sóng không hình sin, sự sai khác còn thể hiện ngay ở hình dạng sóng: ví dụ với tải tam giác thuần trở \\(R\\), dòng nhánh \\(i_{AB}(t) = \\frac{u_{AB}(t)}{R}\\) là sóng bán vuông 3 mức (\\(\\pm\\frac{U}{R}\\) và \\(0\\)), nhưng khi lấy hiệu theo thời gian \\(i_A(t) = i_{AB}(t) - i_{CA}(t)\\) lại cho ra sóng bậc thang 4 mức (\\(\\pm\\frac{U}{R}\\) và \\(\\pm\\frac{2U}{R}\\) — cùng hình dạng với áp pha sao!). Ngay cả trị hiệu dụng toàn sóng, nếu dòng nhánh có chứa hài bội ba (với tải phi tuyến hay mạch không đối xứng), các hài bội ba chạy luẩn quẩn trong vòng tam giác và triệt tiêu khi trừ nên \\(I_{\\text{dây,rms}}\\) thậm chí còn nhỏ hơn \\(\\sqrt{3}\\,I_{\\text{nhánh,rms}}\\). Vì vậy muốn vẽ chính xác dòng dây, bắt buộc phải thực hiện phép trừ hai đồ thị \\(i_{AB}(t) - i_{CA}(t)\\) theo từng thời điểm."
+                  },
+                  {
+                      "id":  122,
+                      "s":  "2.6",
+                      "q":  "Suy ra trị hiệu dụng toàn sóng và cơ bản trên một nhánh tam giác. Tại sao hai kết quả khác nhau?",
+                      "a":  "Trên mỗi nhánh của tải nối tam giác (ví dụ nhánh \\(A\\text{–}B\\)) cấp bởi bộ nghịch lưu sáu bước dẫn \\(180^\\circ\\), điện áp đặt lên nhánh chính là điện áp dây \\(u_{AB}(t)\\) có dạng sóng bán vuông \\(120^\\circ\\) gồm sáu bước \\(+U, +U, 0, -U, -U, 0\\).\n\nThứ nhất, suy ra trị hiệu dụng toàn sóng \\(U_{\\text{dây,rms}}\\) trên một nhánh tam giác trực tiếp từ định nghĩa tích phân trong một chu kỳ sáu bước: điện áp dây có độ lớn bằng \\(U\\) trong \\(4\\) bước (hai bước \\(+U\\) và hai bước \\(-U\\), chiếm \\(\\frac{4}{6} = \\frac{2}{3}\\) chu kỳ) và bằng \\(0\\) trong \\(2\\) bước còn lại. Do đó:\n\\[\nU_{\\text{dây,rms}} = \\sqrt{\\frac{1}{6}\\big(4 U^2 + 2 \\cdot 0^2\\big)} = \\sqrt{\\frac{2}{3}}\\,U \\approx 0{,}8165\\,U\n\\]\n\nThứ hai, suy ra trị hiệu dụng thành phần cơ bản \\(U_{\\text{dây},1,\\text{rms}}\\) từ khai triển Fourier: mỗi điện áp cực \\(u_{AO}, u_{BO}\\) là sóng vuông \\(\\pm\\frac{U}{2}\\) nên có thành phần cơ bản hình sin với trị hiệu dụng \\(U_{\\text{pha},1,\\text{rms}} = \\frac{\\sqrt{2}}{\\pi}U\\), và hai vectơ cơ bản của pha \\(A\\) và pha \\(B\\) lệch nhau \\(120^\\circ\\). Hiệu hai vectơ bằng nhau lệch \\(120^\\circ\\) có độ lớn gấp \\(\\sqrt{3}\\) lần:\n\\[\nU_{\\text{dây},1,\\text{rms}} = \\sqrt{3}\\,U_{\\text{pha},1,\\text{rms}} = \\sqrt{3}\\cdot\\frac{\\sqrt{2}}{\\pi}\\,U = \\frac{\\sqrt{6}}{\\pi}\\,U \\approx 0{,}7797\\,U\n\\]\n(cũng có thể kiểm chứng trực tiếp bằng tích phân Fourier sóng bán vuông \\(120^\\circ\\): \\(\\hat{U}_{\\text{dây},1} = \\frac{4U}{\\pi}\\cos(30^\\circ) = \\frac{2\\sqrt{3}}{\\pi}U \\implies U_{\\text{dây},1,\\text{rms}} = \\frac{\\hat{U}_{\\text{dây},1}}{\\sqrt{2}} = \\frac{\\sqrt{6}}{\\pi}U\\)).\n\nCả hai giá trị đều đo trên cùng một nhánh tam giác nhưng khác nhau (\\(0{,}8165\\,U \u003e 0{,}7797\\,U\\)) là vì ý nghĩa phổ tần số của chúng khác nhau: \\(U_{\\text{dây,rms}}\\) phản ánh tổng năng lượng toàn sóng gồm cả thành phần cơ bản lẫn tất cả các hài bậc cao (\\(h = 5, 7, 11, 13,\\dots\\)), còn \\(U_{\\text{dây},1,\\text{rms}}\\) chỉ giữ lại riêng thành phần hình sin cơ bản ở tần số \\(f_1\\). Theo định lý Parseval, \\(U_{\\text{dây,rms}}^2 = U_{\\text{dây},1,\\text{rms}}^2 + \\sum_{h=5,7,\\dots} U_{\\text{dây},h,\\text{rms}}^2\\), với tổng độ méo hài \\(\\text{THD}_u = \\sqrt{\\frac{\\pi^2}{9} - 1} \\approx 31{,}08\\%\\) (giống hệt \\(\\text{THD}_u\\) của điện áp pha tải sao cân bằng!)."
+                  },
+                  {
+                      "id":  123,
+                      "s":  "2.6",
+                      "q":  "Cùng điện áp dây và cùng ba điện trở R, công suất khi nối tam giác khác nối sao thế nào? Có thể đổi tùy ý để tăng công suất động cơ không?",
+                      "a":  "Xét cùng một cầu nghịch lưu ba pha sáu bước lý tưởng có điện áp thanh cái \\(U\\) (nên cùng hệ điện áp dây \\(U_{\\text{dây,rms}} = \\sqrt{\\frac{2}{3}}U\\)) và cùng ba điện trở giống nhau có trị số \\(R\\). So sánh tổng công suất tác dụng tiêu thụ trên tải khi đấu hình tam giác (\\(\\Delta\\)) và hình sao (\\(Y\\)):\n\nKhi đấu hình sao (\\(Y\\)), mỗi điện trở nhận điện áp pha \\(U_{\\text{pha,rms}} = \\frac{U_{\\text{dây,rms}}}{\\sqrt{3}} = \\frac{\\sqrt{2}}{3}U\\). Tổng công suất ba pha là:\n\\[\nP_Y = 3\\cdot\\frac{U_{\\text{pha,rms}}^2}{R} = 3\\cdot\\frac{\\frac{2}{9}U^2}{R} = \\frac{2 U^2}{3 R}\n\\]\n\nKhi chuyển sang đấu hình tam giác (\\(\\Delta\\)), mỗi điện trở nhận trực tiếp điện áp dây \\(U_{\\text{dây,rms}} = \\sqrt{\\frac{2}{3}}U\\), cao gấp \\(\\sqrt{3}\\) lần điện áp trên mỗi điện trở khi đấu sao. Vì công suất tỉ lệ với bình phương điện áp, công suất trên từng nhánh tăng \\((\\sqrt{3})^2 = 3\\) lần, kéo theo tổng công suất tăng đúng gấp \\(3\\) lần:\n\\[\nP_{\\Delta} = 3\\cdot\\frac{U_{\\text{dây,rms}}^2}{R} = 3\\cdot\\frac{\\frac{2}{3}U^2}{R} = \\frac{2 U^2}{R} = 3 P_Y\n\\]\n(Điều này đúng tổng quát cho mọi hệ điện áp ba pha cân bằng, không riêng sáu bước, miễn không có hài bội ba).\n\nTuy nhiên, đối với động cơ xoay chiều ba pha thực tế, tuyệt đối không được tự ý chuyển đấu dây từ sao sang tam giác trên cùng điện áp lưới/nghịch lưu để mong tăng gấp ba công suất! Mỗi động cơ được thiết kế cho một điện áp định mức cuộn dây pha cố định (ví dụ nhãn ghi \\(Y/\\Delta = 380/220\\text{ V}\\), nghĩa là mỗi cuộn dây chỉ chịu tối đa \\(220\\text{ V}\\)).\n\nNếu một động cơ đang đấu sao chạy đúng định mức ở điện áp dây \\(380\\text{ V}\\) (mỗi cuộn dây chịu \\(220\\text{ V}\\)) mà ta tự ý chuyển sang đấu tam giác ở cùng \\(380\\text{ V}\\), điện áp đặt lên mỗi cuộn dây tăng vọt gấp \\(\\sqrt{3}\\) lần lên \\(380\\text{ V}\\). Điều này đẩy từ thông lõi thép tăng vọt gấp \\(\\sqrt{3}\\) lần vào vùng bão hòa từ nặng, làm dòng từ hóa và dòng dây tăng vọt gấp nhiều lần (có thể gấp \\(3\\text{–}5\\) lần định mức), gây cháy cách điện cuộn dây động cơ và quá dòng ngắt hoặc phá hỏng ngay bộ nghịch lưu. Việc chuyển \\(Y \\to \\Delta\\) chỉ hợp lệ trong các trường hợp đúng kỹ thuật (như khởi động sao–tam giác cho động cơ có định mức \\(\\Delta = 380\\text{ V}\\), hoặc khi giảm tương ứng điện áp nghịch lưu theo chế độ \\(U/f\\) phù hợp)."
+                  },
+                  {
+                      "id":  124,
+                      "s":  "2.7",
+                      "q":  "Giải thích cách tạo ba chuỗi xung SinPWM cân bằng. Làm sao xác định được van dẫn trong từng khoảng?",
+                      "a":  "Để điều chế độ rộng xung hình sin (SinPWM) cho bộ nghịch lưu áp ba pha hai mức gồm ba nhánh \\(A\\,(S_1/S_4)\\), \\(B\\,(S_3/S_6)\\), \\(C\\,(S_5/S_2)\\), bộ điều chế sử dụng ba sóng sin điều khiển cân bằng so sánh đồng thời với duy nhất một sóng mang tam giác chung \\(v_{\\text{tri}}(t)\\) tần số cao \\(f_s\\).\n\nBa tín hiệu sin điều khiển có cùng biên độ đỉnh \\(\\hat{v}_{\\text{dk}}\\), cùng tần số cơ bản \\(f_1\\) và lệch pha đều nhau \\(120^\\circ\\) điện:\n\\[\nv_{\\text{dk},A} = \\hat{v}_{\\text{dk}}\\sin(\\omega_1 t), \\qquad v_{\\text{dk},B} = \\hat{v}_{\\text{dk}}\\sin(\\omega_1 t - 120^\\circ), \\qquad v_{\\text{dk},C} = \\hat{v}_{\\text{dk}}\\sin(\\omega_1 t + 120^\\circ)\n\\]\nQuy luật so sánh được thực hiện độc lập trên từng pha \\(k \\in \\{A, B, C\\}\\) với cùng sóng tam giác \\(v_{\\text{tri}}(t)\\): khi \\(v_{\\text{dk},k}(t) \u003e v_{\\text{tri}}(t)\\), bộ so sánh xuất bit \\(1\\) để kích khóa trên và ngắt khóa dưới của nhánh \\(k\\) (nối cực pha \\(k\\) lên thanh cái dương \\(P\\)); ngược lại, khi \\(v_{\\text{dk},k}(t) \u003c v_{\\text{tri}}(t)\\), xuất bit \\(0\\) để ngắt khóa trên và kích khóa dưới (nối cực pha \\(k\\) xuống thanh cái âm \\(N\\)).\n\nKhi sắp xếp toàn bộ các thời điểm giao cắt của cả ba sóng sin với sóng tam giác theo trục thời gian, mỗi khoảng thời gian nhỏ giữa hai lần chuyển mạch kế tiếp tương ứng với một bộ ba bit \\((b_A, b_B, b_C)\\) xác định hoàn toàn trạng thái lệnh kích của cả sáu khóa (thuộc một trong tám tổ hợp từ \\(000\\) đến \\(111\\)).\n\nĐể xác định chính xác van bán dẫn nào (transistor hay diode song song ngược) thực sự đang dẫn dòng trong từng khoảng thời gian đó, ta xét độc lập từng pha dựa trên quy ước dòng pha dương \\(i_k \u003e 0\\) hướng từ nhánh cầu đi ra tải:\nTại nhánh có bit \\(1\\) (khóa trên nhận lệnh kích): nếu dòng pha dương (\\(i_k \u003e 0\\)), transistor trên (\\(S_1, S_3\\) hoặc \\(S_5\\)) dẫn dòng từ \\(P\\) ra tải; nếu dòng pha âm (\\(i_k \u003c 0\\)), diode trên (\\(D_1, D_3\\) hoặc \\(D_5\\)) dẫn dòng từ tải trả về \\(P\\).\nTại nhánh có bit \\(0\\) (khóa dưới nhận lệnh kích): nếu dòng pha âm (\\(i_k \u003c 0\\)), transistor dưới (\\(S_4, S_6\\) hoặc \\(S_2\\)) dẫn dòng từ tải xuống \\(N\\); nếu dòng pha dương (\\(i_k \u003e 0\\)), diode dưới (\\(D_4, D_6\\) hoặc \\(D_2\\)) dẫn dòng từ \\(N\\) ra tải.\n\nNhư vậy, bộ ba bit xác định điện áp đầu ra của cầu, còn dấu của bộ ba dòng pha \\((i_A, i_B, i_C)\\) xác định chính xác từng transistor hay diode đang mang dòng ở mỗi tiểu khoảng chuyển mạch."
+                  },
+                  {
+                      "id":  125,
+                      "s":  "2.7",
+                      "q":  "Vì sao cầu ba pha có tám trạng thái đóng cắt nhưng chỉ sáu trạng thái tạo điện áp dây khác 0?",
+                      "a":  "Trong bộ nghịch lưu áp ba pha hai mức, hai khóa trên và dưới của mỗi nhánh luôn kích bổ sung nên mỗi nhánh chỉ có đúng hai trạng thái hợp lệ (bit \\(1\\) nối cực pha lên thanh cái dương \\(P\\), hoặc bit \\(0\\) nối xuống thanh cái âm \\(N\\)). Với ba nhánh độc lập \\(A, B, C\\), tổng số tổ hợp đóng cắt hợp lệ của cả bộ nghịch lưu là:\n\\[\n2^3 = 8 \\text{ trạng thái} \\in \\{000,\\ 001,\\ 010,\\ 011,\\ 100,\\ 101,\\ 110,\\ 111\\}\n\\]\n\nTuy nhiên, trong tám trạng thái đó chỉ có sáu trạng thái tạo ra điện áp dây khác \\(0\\) (gọi là sáu trạng thái tích cực hay sáu vectơ không gian khác không), còn hai trạng thái còn lại tạo ra điện áp dây hoàn toàn bằng \\(0\\) (gọi là hai trạng thái không hay hai vectơ không).\n\nXét hai trạng thái không là \\(111\\) và \\(000\\):\nỞ trạng thái \\(111\\) (cả ba khóa trên \\(S_1, S_3, S_5\\) được kích), cả ba cực đầu ra \\(A, B, C\\) cùng nối chung lên thanh cái dương \\(P\\) (\\(u_{AN} = u_{BN} = u_{CN} = U\\)).\nỞ trạng thái \\(000\\) (cả ba khóa dưới \\(S_4, S_6, S_2\\) được kích), cả ba cực đầu ra \\(A, B, C\\) cùng nối chung xuống thanh cái âm \\(N\\) (\\(u_{AN} = u_{BN} = u_{CN} = 0\\)).\nTrong cả hai trường hợp, hiệu điện thế giữa bất kỳ hai cực nào cũng đều bằng \\(0\\):\n\\[\nu_{AB} = u_{BC} = u_{CA} = 0\n\\]\nLúc này tải ba pha bị nối tắt ba đầu chụm lại với nhau, tách hoàn toàn khỏi nguồn DC (dòng nguồn \\(i_s = 0\\)); tuy nhiên dòng điện trong tải cảm \\(R\\text{–}L\\) không bị gián đoạn mà vẫn khép vòng tự do chạy êm qua các transistor và diode cùng phía thanh cái (trên hoặc dưới).\n\nNgược lại, ở sáu trạng thái còn lại (\\(100, 110, 010, 011, 001, 101\\)), luôn có ít nhất một pha nối với \\(P\\) và ít nhất một pha nối với \\(N\\), nên chắc chắn tồn tại hiệu điện thế \\(\\pm U\\) giữa các cặp pha để truyền năng lượng trực tiếp giữa thanh cái DC và tải ba pha. Chính sự kết hợp khéo léo thời gian tồn tại của các trạng thái tích cực với hai trạng thái không \\(000, 111\\) là nền tảng giúp SinPWM và SVPWM điều chỉnh mượt biên độ điện áp ra từ \\(0\\) đến giá trị tối đa."
+                  },
+                  {
+                      "id":  126,
+                      "s":  "2.7",
+                      "q":  "Ở trạng thái 000, nếu i[A] \u003e 0, i[B] \u003c 0 và i[C] \u003c 0 thì dòng chạy theo đường nào? So sánh với trạng thái 111.",
+                      "a":  "Trạng thái \\(000\\) và trạng thái \\(111\\) đều tạo ra điện áp dây \\(u_{AB} = u_{BC} = u_{CA} = 0\\) (cả ba đầu tải sao nối tắt với nhau và dòng nguồn DC \\(i_s = 0\\)), nhưng đường dẫn cụ thể qua các linh kiện bán dẫn và điện thế chế độ chung của tải so với cực âm nguồn \\(N\\) lại hoàn toàn khác nhau.\n\nXét tải ba pha đấu sao có điểm trung tính \\(n\\) cô lập với dấu dòng pha tại thời điểm đang xét là \\(i_A \u003e 0\\) (dòng đi từ nhánh \\(A\\) vào tải tới \\(n\\)), \\(i_B \u003c 0\\) và \\(i_C \u003c 0\\) (dòng từ \\(n\\) đi qua pha \\(B\\) và pha \\(C\\) trở ngược về các nhánh \\(B, C\\), thỏa mãn định luật nút \\(i_A + i_B + i_C = 0 \\implies i_A = |i_B| + |i_C|\\)).\n\nỞ trạng thái \\(000\\) (cả ba khóa dưới \\(S_4, S_6, S_2\\) nhận lệnh kích; ba khóa trên tắt), cả ba cực tải nối về thanh cái âm \\(N\\):\nNhánh \\(A\\) có dòng dương hướng ra tải (\\(i_A \u003e 0\\)), ngược chiều dẫn của \\(S_4\\), nên dòng buộc phải đi từ \\(N\\) lên \\(A\\) qua diode dưới \\(D_4\\).\nNhánh \\(B\\) và nhánh \\(C\\) có dòng âm hướng từ tải về cầu (\\(i_B \u003c 0, i_C \u003c 0\\)), đúng chiều thuận của các transistor dưới, nên dòng đi xuống \\(N\\) qua \\(S_6\\) và \\(S_2\\).\nĐường vòng dòng điện khép kín hoàn toàn trên thanh cái âm \\(N\\): từ \\(N \\rightarrow D_4 \\rightarrow A \\rightarrow \\text{pha } A \\rightarrow n\\), tại nút \\(n\\) tách thành hai nhánh qua \\(\\text{pha } B \\rightarrow B \\rightarrow S_6 \\rightarrow N\\) và qua \\(\\text{pha } C \\rightarrow C \\rightarrow S_2 \\rightarrow N\\).\n\nỞ trạng thái \\(111\\) (cả ba khóa trên \\(S_1, S_3, S_5\\) nhận lệnh kích; ba khóa dưới tắt), cả ba cực tải nối lên thanh cái dương \\(P\\):\nNhánh \\(A\\) có dòng dương hướng ra tải (\\(i_A \u003e 0\\)), đúng chiều thuận của transistor trên \\(S_1\\), nên dòng đi từ \\(P\\) qua \\(S_1\\) ra pha \\(A\\).\nNhánh \\(B\\) và nhánh \\(C\\) có dòng âm hướng về cầu (\\(i_B \u003c 0, i_C \u003c 0\\)), ngược chiều \\(S_3, S_5\\), nên dòng đi ngược lên thanh cái dương \\(P\\) qua hai diode trên \\(D_3\\) và \\(D_5\\).\nĐường vòng dòng điện khép kín hoàn toàn trên thanh cái dương \\(P\\): từ \\(P \\rightarrow S_1 \\rightarrow A \\rightarrow \\text{pha } A \\rightarrow n\\), tại \\(n\\) tách thành hai nhánh qua \\(\\text{pha } B \\rightarrow B \\rightarrow D_3 \\rightarrow P\\) và qua \\(\\text{pha } C \\rightarrow C \\rightarrow D_5 \\rightarrow P\\).\n\nSo sánh hai trạng thái cho thấy: cả hai đều tạo vòng tự do duy trì dòng tải cảm với tổn hao dẫn tương đương (mỗi vòng đi qua \\(1\\) van nhánh \\(A\\) nối tiếp \\(2\\) van song song ở nhánh \\(B, C\\)), nhưng ở trạng thái \\(000\\) điện thế trung tính tải so với \\(N\\) bằng \\(u_{nN} = 0\\), còn ở trạng thái \\(111\\) điện thế trung tính nhảy lên \\(u_{nN} = U\\). Việc phân bổ luân phiên cân đối giữa \\(000\\) và \\(111\\) trong SinPWM/SVPWM giúp cân bằng nhiệt đều cho cả khóa trên lẫn khóa dưới và giảm số lần chuyển mạch mỗi chu kỳ."
+                  },
+                  {
+                      "id":  127,
+                      "s":  "2.7",
+                      "q":  "Tại sao hệ số điện áp dây cơ bản của SinPWM ba pha là khoảng 0,612m[a]U? Công thức này áp dụng cho sao hay tam giác?",
+                      "a":  "Hệ số \\(0{,}612\\,m_a U\\) là một trong những công thức quan trọng nhất của bộ nghịch lưu áp ba pha SinPWM trong vùng điều chế tuyến tính (\\(0 \\le m_a \\le 1\\)), cho biết trực tiếp trị hiệu dụng của thành phần điện áp dây cơ bản (cũng chính là giá trị chuẩn hóa \\(0{,}612\\,m_a\\) ở Bảng 4.3 trong giáo trình).\n\nTa chứng minh từng bước rất gọn từ một nhánh đơn lẻ:\nTrong bộ nghịch lưu ba pha SinPWM, xét riêng mỗi nhánh pha \\(A, B, C\\) so với điểm giữa ảo \\(O\\) của thanh cái DC \\(U\\), mỗi nhánh hoạt động y hệt một bộ nghịch lưu bán cầu một pha. Do đó, trong vùng tuyến tính \\(0 \\le m_a \\le 1\\), thành phần hình sin cơ bản của từng điện áp cực nhánh \\(u_{AO}, u_{BO}, u_{CO}\\) có biên độ đỉnh và trị hiệu dụng bằng:\n\\[\n(\\hat{U}_{AO})_1 = m_a\\frac{U}{2}, \\qquad (U_{AO})_{1,\\text{rms}} = \\frac{m_a U}{2\\sqrt{2}} \\approx 0{,}3536\\,m_a U\n\\]\n\nVì ba sóng sin tham chiếu lệch pha đều nhau \\(120^\\circ\\), ba vectơ điện áp cực cơ bản của ba pha tạo thành một hệ ba pha cân bằng có cùng độ lớn \\((U_{AO})_{1,\\text{rms}}\\) và lệch nhau \\(120^\\circ\\). Điện áp dây giữa hai cực bất kỳ (ví dụ \\(u_{AB} = u_{AO} - u_{BO}\\)) là hiệu hai vectơ lệch nhau \\(120^\\circ\\), nên có độ lớn gấp đúng \\(\\sqrt{3}\\) lần điện áp cực cơ bản:\n\\[\n(U_{AB})_{1,\\text{rms}} = \\sqrt{3}\\cdot\\frac{m_a U}{2\\sqrt{2}} = \\frac{\\sqrt{3}}{2\\sqrt{2}}\\,m_a U \\approx 0{,}6124\\,m_a U\n\\]\n(còn biên độ đỉnh của điện áp dây cơ bản là \\((\\hat{U}_{AB})_1 = \\sqrt{3}\\,m_a\\frac{U}{2} \\approx 0{,}866\\,m_a U\\)).\n\nVề phạm vi áp dụng cho tải sao (\\(Y\\)) hay tải tam giác (\\(\\Delta\\)): công thức \\(U_{\\text{dây},1,\\text{rms}} = 0{,}612\\,m_a U\\) là điện áp dây giữa hai đầu cực đầu ra của cầu nghịch lưu áp, nên nó đúng cho cả hai kiểu đấu tải vì điện áp dây do cầu tạo ra không phụ thuộc cách đấu tải! Tuy nhiên, điện áp đặt lên mỗi phần tử (cuộn dây) tải lại khác nhau tùy cách đấu:\nNếu tải đấu hình tam giác (\\(\\Delta\\)), mỗi nhánh tam giác mắc trực tiếp giữa hai dây nên nhận trọn vẹn trị hiệu dụng cơ bản \\(0{,}612\\,m_a U\\).\nNếu tải đấu hình sao cân bằng (\\(Y\\), trung tính cô lập), mỗi pha sao chỉ nhận giá trị nhỏ hơn \\(\\sqrt{3}\\) lần, tức bằng đúng điện áp cực cơ bản \\(U_{\\text{pha},1,\\text{rms}} = \\frac{0{,}612\\,m_a U}{\\sqrt{3}} = \\frac{m_a U}{2\\sqrt{2}} \\approx 0{,}354\\,m_a U\\)."
+                  },
+                  {
+                      "id":  128,
+                      "s":  "2.7",
+                      "q":  "Vì sao thường chọn m[f] lẻ và là bội của 3? Có phải mọi hài lân cận tần số sóng mang đều biến mất không?",
+                      "a":  "Trong bộ nghịch lưu áp ba pha SinPWM đồng bộ (đặc biệt khi \\(m_f\\) không quá lớn, ví dụ \\(m_f \\le 21\\)), quy tắc vàng trong giáo trình là chọn tỉ số tần số \\(m_f = \\frac{f_s}{f_1}\\) vừa là số nguyên lẻ, vừa là bội số của \\(3\\) (tức \\(m_f = 9, 15, 21, 27,\\dots\\)). Mỗi điều kiện đảm nhiệm một nhiệm vụ khử hài riêng biệt và bổ sung cho nhau.\n\nĐiều kiện thứ nhất là chọn \\(m_f\\) là số lẻ: tương tự như ở nghịch lưu một pha bán cầu, khi \\(m_f\\) lẻ thì sau nửa chu kỳ cơ bản \\(\\frac{T_1}{2}\\), cả sóng sin tham chiếu lẫn sóng mang tam giác đều đồng thời đổi dấu. Nhờ vậy mỗi điện áp cực \\(u_{AO}, u_{BO}, u_{CO}\\) đều có đối xứng nửa sóng hoàn hảo, tự động triệt tiêu thành phần một chiều DC và toàn bộ các hài bậc chẵn (\\(h = 2, 4, 6,\\dots\\)) ngay từ từng nhánh cầu.\n\nĐiều kiện thứ hai là chọn \\(m_f\\) chia hết cho \\(3\\) (\\(m_f = 3q\\)): một phần ba chu kỳ cơ bản \\(\\frac{T_1}{3}\\) (tức \\(120^\\circ\\) điện) tương ứng với đúng \\(q\\) chu kỳ nguyên vẹn của sóng mang tam giác (\\(q = \\frac{m_f}{3}\\)). Do đó, sau mỗi góc dịch \\(120^\\circ\\) điện, sóng tam giác lặp lại y hệt chính nó, khiến ba điện áp cực \\(u_{AN}(t), u_{BN}(t), u_{CN}(t)\\) trở thành bản dịch thời gian đối xứng hoàn hảo nhau đúng \\(120^\\circ\\) kể cả các xung PWM cao tần!\n\nHệ quả cực kỳ lợi hại của sự đối xứng \\(120^\\circ\\) này là mọi thành phần hài có bậc chia hết cho \\(3\\) — bao gồm cả hài chính ngay tại tần số sóng mang \\(h = m_f\\) và các bội lẻ của nó \\(3m_f, 5m_f,\\dots\\) — đều hoàn toàn đồng pha trên cả ba điện áp cực (thứ tự không). Khi lấy hiệu tạo điện áp dây \\(u_{AB} = u_{AN} - u_{BN}\\) (hoặc điện áp pha tải sao trung tính cô lập), hài chính biên độ lớn nhất tại \\(h = m_f\\) và tất cả các hài bội ba khác đều triệt tiêu hoàn toàn bằng \\(0\\)!\n\nTuy nhiên, tuyệt đối không được hiểu nhầm rằng toàn bộ nhóm hài quanh tần số sóng mang \\(f_s\\) đều biến mất! Các cặp dải biên nằm sát hai bên tâm \\(m_f\\) như \\(h = m_f - 2\\) và \\(h = m_f + 2\\) (và xa hơn như \\(m_f \\pm 4\\), cũng như \\(2m_f \\pm 1\\)) có bậc không chia hết cho \\(3\\) (vì \\(m_f\\) chia hết cho \\(3\\) nên \\(m_f \\pm 2\\) không thể chia hết cho \\(3\\)). Chúng tạo thành các hệ ba pha thứ tự thuận hoặc nghịch (lệch nhau \\(\\pm 120^\\circ\\)) chứ không đồng pha, nên vẫn tồn tại rõ rệt trong điện áp dây (đây cũng là lý do Bảng 4.3 trong giáo trình không có hàng \\(m_f\\), mà bắt đầu ngay từ hàng \\(m_f \\pm 2\\), \\(2m_f \\pm 1,\\dots\\))."
+                  },
+                  {
+                      "id":  129,
+                      "s":  "2.7",
+                      "q":  "So sánh khả năng tận dụng nguồn DC của SinPWM tuyến tính và sáu bước. Quá điều chế có ý nghĩa gì trong biến tần?",
+                      "a":  "Khả năng tận dụng điện áp nguồn một chiều \\(U\\) (tức tỉ số điện áp dây cơ bản đầu ra đạt được trên một điện áp thanh cái DC cho trước) là sự đánh đổi quan trọng giữa chất lượng phổ hài của SinPWM tuyến tính và biên độ cực đại của chế độ sáu bước trong các biến tần công nghiệp.\n\nTại ranh giới cao nhất của vùng điều chế tuyến tính SinPWM (\\(m_a = 1\\)), trị hiệu dụng điện áp dây cơ bản tối đa đạt được là:\n\\[\nU_{\\text{dây},1,\\text{tuyến tính,max}} = \\frac{\\sqrt{3}}{2\\sqrt{2}}\\,U \\approx 0{,}612\\,U\n\\]\nTrong khi đó, ở chế độ nghịch lưu sáu bước dẫn \\(180^\\circ\\) (ứng với một xung vuông mỗi nửa chu kỳ nhánh), trị hiệu dụng điện áp dây cơ bản lên tới:\n\\[\nU_{\\text{dây},1,\\text{sáu bước}} = \\frac{\\sqrt{6}}{\\pi}\\,U \\approx 0{,}780\\,U\n\\]\nSo sánh trực tiếp cho thấy SinPWM tuyến tính thuần túy chỉ khai thác được khoảng \\(\\frac{0{,}612}{0{,}780} = \\frac{\\pi}{4} \\approx 78{,}5\\%\\) khả năng điện áp của chế độ sáu bước (nói cách khác, sáu bước cho điện áp cơ bản cao hơn khoảng \\(27{,}3\\%\\) từ cùng một thanh cái DC \\(U\\)). Ví dụ với thanh cái \\(U = 540\\text{ V}\\) sau chỉnh lưu cầu ba pha lưới \\(380\\text{ V}\\), SinPWM tuyến tính tối đa chỉ tạo ra \\(0{,}612 \\times 540 \\approx 330\\text{ V}_{\\text{rms}}\\), chưa đủ \\(380\\text{ V}\\) định mức của động cơ!\n\nĐây chính là lý do vùng quá điều chế (\\(m_a \u003e 1\\), kéo dài cho đến khi mất hết xung ở khoảng \\(m_a \\approx 3{,}24\\) với \\(m_f\\) lớn) có ý nghĩa thực tiễn rất lớn trong biến tần truyền động:\nQuá điều chế đóng vai trò chiếc cầu nối chuyển tiếp trơn tru liên tục giữa giới hạn \\(0{,}612\\,U\\) của SinPWM tuyến tính và giới hạn trần \\(0{,}780\\,U\\) của chế độ sáu bước. Khi động cơ cần tăng tốc lên sát hoặc vượt tần số định mức mà điện áp thanh cái DC đã cố định, biến tần cho phép \\(m_a\\) vượt qua \\(1\\) để khai thác thêm gần \\(27\\%\\) dự trữ điện áp (bên cạnh kỹ thuật tiêm hài bậc ba / SVPWM giúp nâng giới hạn tuyến tính từ \\(0{,}612\\,U\\) lên \\(0{,}707\\,U\\) trước khi vào quá điều chế).\n\nSự đánh đổi bắt buộc phải chấp nhận khi vận hành trong vùng quá điều chế là quan hệ giữa \\(U_{\\text{dây},1}\\) và \\(m_a\\) trở nên phi tuyến (cần thuật toán bù độ lợi), đồng thời xuất hiện trở lại các hài bậc thấp (\\(5, 7, 11, 13,\\dots\\)) làm tăng độ méo dòng điện, tăng phát nóng và gây dao động mômen động cơ."
+                  },
+                  {
+                      "id":  130,
+                      "s":  "2.7",
+                      "q":  "Vì sao đổi tần số sin tham chiếu có thể điều chỉnh tốc độ động cơ AC? Muốn đảo chiều quay phải làm gì?",
+                      "a":  "Khả năng điều chỉnh trơn và rộng tốc độ của động cơ xoay chiều ba pha (động cơ không đồng bộ lồng sóc và động cơ đồng bộ) bằng bộ biến tần SinPWM bắt nguồn trực tiếp từ việc tốc độ từ trường quay trong khe hở không khí tỉ lệ thuận tuyệt đối với tần số cơ bản \\(f_1\\) của điện áp stator.\n\nVới động cơ xoay chiều có \\(p\\) đôi cực từ (tức \\(2p\\) cực từ), tốc độ đồng bộ của từ trường quay tính theo vòng/phút (rpm) được xác định bởi:\n\\[\nn_s = \\frac{60 f_1}{p}\n\\]\nĐối với động cơ đồng bộ, rôto quay đúng bằng tốc độ đồng bộ \\(n = n_s\\). Đối với động cơ không đồng bộ ba pha phổ biến nhất trong công nghiệp, rôto luôn quay chậm hơn từ trường quay một độ trượt \\(s = \\frac{n_s - n}{n_s}\\) nhỏ (thường \\(s \\approx 1\\%\\text{–}5\\%\\) ở tải định mức), nên tốc độ trục động cơ là:\n\\[\nn = n_s(1 - s) = \\frac{60 f_1}{p}(1 - s)\n\\]\nVì số đôi cực \\(p\\) là cố định theo cấu tạo cuộn dây và độ trượt \\(s\\) nhỏ, khi bộ nghịch lưu thay đổi tần số \\(f_1\\) của ba sóng sin tham chiếu (ví dụ từ \\(5\\text{ Hz}\\) đến \\(50\\text{ Hz}\\) hay \\(100\\text{ Hz}\\)), tốc độ từ trường quay \\(n_s\\) và tốc độ rôto \\(n\\) thay đổi tỉ lệ thuận một cách mượt mà, hiệu suất cao mà không cần hộp số cơ khí hay tiêu tán năng lượng qua điện trở phụ.\n\nMuốn đảo chiều quay của động cơ xoay chiều ba pha, ta cần đảo chiều quay của từ trường stator bằng cách đảo thứ tự pha của hai trong ba pha cấp nguồn (ví dụ đổi từ thứ tự thuận \\(A\\text{–}B\\text{–}C\\) sang thứ tự nghịch \\(A\\text{–}C\\text{–}B\\)). Trong bộ nghịch lưu SinPWM, thao tác này thực hiện cực kỳ gọn nhẹ hoàn toàn bằng phần mềm mà không cần công tắc tơ đảo dây động lực: chỉ cần hoán đổi góc lệch pha của hai trong ba sóng sin điều khiển (từ \\(0^\\circ, -120^\\circ, +120^\\circ\\) sang \\(0^\\circ, +120^\\circ, -120^\\circ\\)).\n\nCần lưu ý tránh nhầm lẫn: chỉ thay đổi riêng tần số sóng mang tam giác \\(f_s\\) (tăng hay giảm \\(m_f\\) mà giữ nguyên \\(f_1\\)) hoàn toàn không làm thay đổi tốc độ hay chiều quay của động cơ, vì rôto chỉ phản ứng với tần số cơ bản \\(f_1\\) của sóng sin tham chiếu."
+                  },
+                  {
+                      "id":  131,
+                      "s":  "2.7",
+                      "q":  "Trong điều khiển động cơ theo U/f, tại sao giảm tần số mà giữ nguyên điện áp có thể gây tăng dòng?",
+                      "a":  "Luật điều khiển giữ không đổi tỉ số điện áp trên tần số (\\(\\frac{U_1}{f_1} = \\text{const}\\)) là nguyên lý nền tảng nhất trong điều khiển vô hướng tốc độ động cơ xoay chiều ba pha bằng biến tần ở vùng tốc độ dưới định mức. Lý do tuyệt đối không được giảm tần số \\(f_1\\) mà vẫn giữ nguyên biên độ điện áp \\(U_1\\) xuất phát từ hiện tượng bão hòa mạch từ lõi thép stator.\n\nTheo định luật cảm ứng điện từ Faraday áp dụng cho cuộn dây stator của động cơ xoay chiều, khi bỏ qua sụt áp nhỏ trên điện trở dây quấn \\(R_s\\) ở vùng tần số trung bình – cao, điện áp pha cơ bản đặt lên cuộn dây cân bằng với sức điện động cảm ứng \\(E_1\\):\n\\[\nU_1 \\approx E_1 = 4{,}44\\, k_w N_1 f_1 \\Phi_m \\implies \\Phi_m \\approx \\frac{U_1}{4{,}44\\, k_w N_1 f_1} \\propto \\frac{U_1}{f_1}\n\\]\ntrong đó \\(\\Phi_m\\) là biên độ từ thông cực đại trong khe hở không khí, còn \\(k_w, N_1\\) là các hằng số kết cấu dây quấn.\n\nBản thân lõi thép động cơ đã được nhà sản xuất thiết kế làm việc ngay sát điểm uốn (đầu gối) của đường cong từ hóa \\(B\\text{–}H\\) tại điện áp và tần số định mức để đạt mômen tối ưu. Nếu ta hạ tần số \\(f_1\\) xuống (ví dụ giảm tốc xuống \\(25\\text{ Hz}\\), bằng một nửa \\(50\\text{ Hz}\\)) mà vẫn giữ nguyên điện áp định mức \\(U_1\\), tỉ số \\(\\frac{U_1}{f_1}\\) tăng vọt lên gấp đôi, ép từ thông \\(\\Phi_m\\) tăng vượt sâu vào vùng bão hòa từ của lõi sắt!\n\nKhi lõi sắt đã bão hòa, cảm kháng từ hóa \\(X_m\\) sụt giảm thê thảm; để tạo thêm chỉ một chút từ thông, cuộn dây stator buộc phải hút một dòng từ hóa cực lớn (gấp nhiều lần dòng định mức) bị méo nhọn mạnh. Dòng quá lớn này gây tổn hao đồng và tổn hao sắt tăng vọt, nhanh chóng làm cháy cuộn dây động cơ và kích hoạt bảo vệ quá dòng ngắt biến tần. Vì vậy, khi giảm \\(f_1\\) dưới tần số cơ bản, bộ điều khiển phải giảm đồng thời \\(U_1\\) (bằng cách giảm chỉ số điều biên \\(m_a\\)) sao cho \\(\\frac{U_1}{f_1} = \\text{const}\\) nhằm giữ từ thông không đổi ở mức định mức (giữ mômen cực đại không đổi).\n\nMột hiệu chỉnh thực tế quan trọng ở vùng tốc độ rất thấp (ví dụ \\(f_1 \u003c 5\\text{–}10\\text{ Hz}\\)): lúc này \\(U_1\\) đã giảm xuống rất nhỏ nên sụt áp thuần trở \\(I_1 R_s\\) không còn bỏ qua được nữa (chiếm tỉ lệ lớn trong \\(U_1\\)), khiến \\(E_1 = U_1 - I_1 R_s\\) bị tụt sâu làm suy giảm từ thông và yếu mômen khởi động. Do đó biến tần luôn phải tích hợp chức năng bù áp tần số thấp (voltage boost — nâng nhẹ \\(U_1\\) thêm một lượng \\(U_0\\) gần bằng \\(I_1 R_s\\) tại \\(f_1 \\to 0\\)) để duy trì đủ từ thông và mômen khởi động."
+                  },
+                  {
+                      "id":  132,
+                      "s":  "2.7",
+                      "q":  "So sánh nghịch lưu một pha và ba pha về ứng dụng, phần cứng và công suất tức thời phía DC.",
+                      "a":  "Bộ nghịch lưu nguồn áp một pha (cầu H) và bộ nghịch lưu nguồn áp ba pha (cầu 3 nhánh) khác biệt rõ rệt không chỉ về quy mô phần cứng và lĩnh vực ứng dụng mà còn về đặc tính công suất tức thời phía thanh cái DC — một điểm vật lý cực kỳ sâu sắc quyết định kích thước tụ lọc thanh cái DC.\n\nVề cấu trúc phần cứng: cầu một pha gồm 2 nhánh với 4 khóa bán dẫn công suất, 4 diode song song ngược và 4 kênh kích cổng; cầu ba pha gồm 3 nhánh với 6 khóa, 6 diode và 6 kênh kích cổng, kèm mạch đo dòng/điều khiển phức tạp hơn (tuy nhiên ở cùng công suất lớn, dòng mỗi nhánh ba pha lại nhỏ hơn một pha nên mật độ công suất cao hơn).\n\nVề ứng dụng điển hình: nghịch lưu một pha dùng cho công suất nhỏ và trung bình (từ vài trăm W đến vài kW) như bộ lưu điện UPS gia đình, nghịch lưu điện mặt trời dân dụng nối lưới 1 pha \\(220\\text{ V}\\), bộ nguồn xoay chiều độc lập cho thiết bị văn phòng/xe cộ. Nghịch lưu ba pha thống trị dải công suất trung bình đến rất lớn (từ vài kW tới hàng MW) như biến tần điều khiển động cơ AC ba pha công nghiệp, hệ thống truyền động xe điện/đầu máy, điện mặt trời thương mại và tuabin gió nối lưới ba pha.\n\nĐiểm khác biệt sâu sắc nhất về mặt điện – năng lượng nằm ở công suất tức thời phía thanh cái DC (khi xét thành phần cơ bản hình sin):\nỞ nghịch lưu một pha, với điện áp \\(u(t) = \\hat{U}\\sin(\\omega t)\\) và dòng \\(i(t) = \\hat{I}\\sin(\\omega t - \\varphi)\\), công suất tức thời truyền ra tải là:\n\\[\np_{\\text{1 pha}}(t) = u(t) i(t) = U_{\\text{rms}} I_{\\text{rms}}\\cos\\varphi - U_{\\text{rms}} I_{\\text{rms}}\\cos(2\\omega t - \\varphi)\n\\]\nNgoài thành phần trung bình không đổi \\(P\\), công suất tức thời một pha luôn mang một thành phần dao động mạnh ở tần số gấp đôi tần số lưới (\\(2f_1 = 100\\text{ Hz}\\)) có biên độ bằng cả công suất biểu kiến \\(S\\)! Vì nguồn DC phía trước (ắc quy, dàn pin PV) cần dòng phẳng, bắt buộc phải đặt một tụ lọc thanh cái DC dung lượng rất lớn (thường là cụm tụ hóa cồng kềnh, tuổi thọ hạn chế) để liên tục hấp thụ và nhả năng lượng đệm ở tần số \\(2f_1\\).\n\nNgược lại, ở nghịch lưu ba pha cân bằng với ba pha sin lệch nhau \\(120^\\circ\\), tổng ba thành phần dao động ở tần số \\(2f_1\\) lệch pha nhau \\(240^\\circ\\) tự động triệt tiêu nhau tuyệt đối:\n\\[\np_{\\text{3 pha}}(t) = p_A(t) + p_B(t) + p_C(t) = 3 U_{\\text{pha,rms}} I_{\\text{pha,rms}}\\cos\\varphi = \\text{hằng số}\n\\]\nCông suất tức thời cơ bản là hằng số phẳng tuyệt đối không có gợn tần số thấp \\(2f_1\\)! Thanh cái DC ba pha chỉ còn phải lọc phần dòng gợn chuyển mạch ở tần số cao \\(f_s\\), cho phép giảm kích thước tụ thanh cái DC đi rất nhiều lần (thậm chí dùng được tụ màng film độ bền rất cao)."
+                  },
+                  {
+                      "id":  133,
+                      "s":  "2.7",
+                      "q":  "Trong hệ PV nối lưới hai tầng, Boost và nghịch lưu đảm nhận nhiệm vụ nào? Vì sao chỉ tạo đúng điện áp 50 Hz vẫn chưa đủ?",
+                      "a":  "Hệ thống điện mặt trời (PV) nối lưới hai tầng gồm tầng DC–DC Boost mắc nối tiếp với tầng nghịch lưu DC–AC nối lưới (qua tụ thanh cái DC trung gian và bộ lọc L/LCL). Cấu trúc hai tầng tách rời rõ rệt hai nhiệm vụ điều khiển độc lập để hệ thống làm việc tối ưu trong mọi điều kiện bức xạ và lưới điện.\n\nNhiệm vụ của tầng DC–DC Boost là ghép nối dàn pin PV (có điện áp thay đổi rộng theo bức xạ, nhiệt độ và số tấm mắc nối tiếp) lên mức điện áp thanh cái DC đủ cao cho nghịch lưu, đồng thời trực tiếp thực hiện thuật toán bám điểm công suất cực đại (MPPT). Bằng cách thay đổi tỉ số đóng \\(D\\), tầng Boost điều chỉnh điểm làm việc \\((U_{\\text{PV}}, I_{\\text{PV}})\\) trên đặc tính phi tuyến của dàn pin để luôn khai thác công suất lớn nhất có thể.\n\nNhiệm vụ của tầng nghịch lưu nối lưới gồm hai mục tiêu gắn chặt với nhau: thứ nhất là điều khiển dòng điện xoay chiều hình sin chất lượng cao (\\(\\text{THD}_i\\) thấp) bơm vào lưới theo đúng công suất tác dụng \\(P\\) và công suất phản kháng \\(Q\\) yêu cầu (thường đặt hệ số công suất \\(\\cos\\varphi \\approx 1\\)); thứ hai là giữ ổn định điện áp thanh cái DC trung gian \\(U_{\\text{dc}}\\) — bằng cơ chế cân bằng công suất: nếu công suất từ Boost đổ vào thanh cái làm \\(U_{\\text{dc}}\\) nhích lên, vòng ngoài tự động tăng biên độ dòng đặt bơm lên lưới để đẩy hết công suất đó ra lưới, giữ \\(U_{\\text{dc}}\\) không đổi.\n\nSở dĩ trong hệ nối lưới, việc nghịch lưu chỉ tạo ra đúng điện áp \\(50\\text{ Hz}\\) thôi là hoàn toàn chưa đủ (và cực kỳ nguy hiểm nếu đóng hòa lưới tùy tiện!) vì lưới điện là một nguồn áp cứng công suất vô cùng lớn đã ấn định sẵn biên độ, tần số và góc pha \\(u_{\\text{lưới}}(t)\\). Dòng điện trao đổi giữa nghịch lưu và lưới đi qua cuộn cảm lọc \\(L_f\\) hoàn toàn do vectơ hiệu điện áp giữa hai đầu bộ lọc quyết định:\n\\[\n\\vec{I}_{\\text{lưới}} = \\frac{\\vec{U}_{\\text{inv}} - \\vec{U}_{\\text{lưới}}}{j\\omega L_f}\n\\]\nDo cảm kháng lọc \\(\\omega L_f\\) rất nhỏ, chỉ cần điện áp nghịch lưu lệch pha hoặc lệch biên độ dù chỉ một phần nhỏ so với lưới cũng đủ tạo ra dòng ngắn mạch cực lớn phá hủy ngay bộ nghịch lưu!\n\nVì vậy, nghịch lưu nối lưới bắt buộc phải có bộ vòng khóa pha (PLL — Phase-Locked Loop) để đo và bám chính xác liên tục tần số, góc pha và biên độ tức thời của điện áp lưới (cũng như phát hiện mất lưới để bảo vệ chống phát đảo — anti-islanding), từ đó điều khiển vòng kín dòng điện bơm lên lưới một cách an toàn và chính xác theo chuẩn hòa lưới."
+                  },
+                  {
+                      "id":  134,
+                      "s":  "2.7",
+                      "q":  "So sánh bộ lọc L, LC và LCL ở đầu ra nghịch lưu. Vì sao lọc càng mạnh chưa chắc càng tốt?",
+                      "a":  "Bộ lọc thông thấp ở đầu ra bộ nghịch lưu SinPWM có nhiệm vụ chặn các thành phần hài chuyển mạch tần số cao (quanh \\(f_s, 2f_s,\\dots\\)) để cung cấp điện áp hoặc dòng điện gần hình sin sạch cho tải độc lập hay lưới điện. Ba cấu trúc phổ biến nhất là bộ lọc \\(L\\), \\(LC\\) và \\(LCL\\), mỗi loại có đặc trưng tần số và phạm vi ứng dụng riêng.\n\nBộ lọc \\(L\\) (bậc nhất, độ dốc suy giảm chỉ \\(-20\\text{ dB/decade}\\) trên tần số cắt) gồm một cuộn cảm mắc nối tiếp giữa cầu nghịch lưu và lưới điện. Ưu điểm là cấu trúc đơn giản nhất, không phát sinh điểm cộng hưởng nội bộ nên rất dễ điều khiển ổn định. Tuy nhiên, để đạt tiêu chuẩn độ méo dòng hài nghiêm ngặt (\\(\\text{THD}_i \u003c 5\\%\\)), nhất là ở tần số chuyển mạch trung bình, giá trị điện cảm \\(L\\) bắt buộc phải rất lớn — dẫn tới cuộn cảm cực kỳ nặng, đắt tiền, tăng sụt áp cơ bản \\(\\omega_1 L I_1\\) (đòi hỏi nâng điện áp thanh cái DC cao hơn) và làm chậm tốc độ đáp ứng dòng điện.\n\nBộ lọc \\(LC\\) (bậc hai, độ dốc suy giảm \\(-40\\text{ dB/decade}\\)) mắc thêm tụ song song phía đầu ra tạo thành bộ chia áp thông thấp. Cấu trúc này đặc biệt thích hợp cho nghịch lưu chạy độc lập (UPS, nguồn AC tự tạo) để làm phẳng trực tiếp điện áp đầu ra \\(u_o\\) cấp cho tải. Tuy nhiên khi nối vào lưới điện cứng (tổng trở lưới rất nhỏ), tụ song song nối gần như thẳng lên nguồn áp cứng nên hiệu quả lọc dòng hài phía lưới bị suy giảm và dễ hút dòng hài từ chính lưới điện.\n\nBộ lọc \\(LCL\\) (bậc ba, độ dốc suy giảm cực mạnh \\(-60\\text{ dB/decade}\\) trên tần số cộng hưởng) là tiêu chuẩn vàng cho nghịch lưu nối lưới hiện đại. Nhờ độ suy giảm bậc ba rất dốc ở tần số sóng mang \\(f_s\\), bộ lọc \\(LCL\\) đạt chất lượng lọc dòng hài vượt trội trong khi tổng điện cảm \\(L_1 + L_2\\) nhỏ hơn nhiều lần so với bộ lọc \\(L\\) đơn lẻ, giúp giảm đáng kể kích thước, chi phí và sụt áp tần số cơ bản.\n\nTuy nhiên, trong thiết kế bộ lọc tuyệt đối không phải cứ lọc càng mạnh (tăng bậc lọc hoặc tăng thật lớn \\(L, C\\) để kéo tần số cắt xuống càng thấp) là càng tốt, vì ba lý do thực tế:\nThứ nhất, các bộ lọc bậc cao \\(LC\\) và \\(LCL\\) luôn xuất hiện đỉnh cộng hưởng sắc nhọn tại tần số cộng hưởng \\(f_{\\text{res}}\\) (với \\(LCL\\) là \\(f_{\\text{res}} = \\frac{1}{2\\pi}\\sqrt{\\frac{L_1 + L_2}{L_1 L_2 C}}\\)); nếu không phối hợp đặt \\(f_{\\text{res}}\\) đúng dải an toàn (thường \\(10 f_1 \u003c f_{\\text{res}} \u003c \\frac{f_s}{2}\\)) và bổ sung biện pháp giảm chấn thụ động (điện trở nối tiếp tụ) hoặc giảm chấn chủ động trong bộ điều khiển, mạch sẽ tự khuếch đại dao động gây mất ổn định nghiêm trọng.\nThứ hai, tăng \\(L\\) quá lớn làm sụt áp cơ bản lớn, tăng tổn hao đồng/lõi và làm chậm đáp ứng động.\nThứ ba, tăng \\(C\\) quá lớn làm tăng dòng phản kháng tần số cơ bản \\(I_C = \\omega_1 C U\\) chảy vô ích vào tụ, làm giảm hệ số công suất ở tải nhẹ và tăng dòng gánh cho khóa nghịch lưu."
+                  },
+                  {
+                      "id":  135,
+                      "s":  "2.7",
+                      "q":  "Khi so sánh hiệu suất hai nghịch lưu, cần đo những gì? Vì sao cùng công suất cơ bản mà nhiệt độ bộ công suất có thể khác?",
+                      "a":  "Để so sánh công bằng hiệu suất của hai bộ nghịch lưu DC–AC trong thực tế, phép đo bắt buộc phải đánh giá đúng tổng công suất tác dụng thực tại hai cổng vào – ra trên cùng một khoảng thời gian ở trạng thái xác lập nhiệt (khi nhiệt độ linh kiện đã ổn định).\n\nCác đại lượng cần đo gồm:\nPhía ngõ vào một chiều: đo giá trị trung bình của công suất DC tức thời trên một số nguyên chu kỳ cơ bản \\(T_1\\):\n\\[\nP_{\\text{DC}} = \\frac{1}{T_1}\\int_0^{T_1} u_d(t) i_d(t)\\,dt\n\\]\n(cần dùng máy phân tích công suất hoặc đo đồng bộ \\(u_d, i_d\\) băng thông rộng, không chỉ đọc vôn kế và ampe kế thường nếu điện áp thanh cái có gợn lớn).\nPhía ngõ ra xoay chiều: đo tổng công suất tác dụng AC \\(P_{\\text{AC}}\\) của tất cả các pha (đối với ba pha dùng phương pháp 2 watt kế hoặc 3 watt kế băng thông đủ rộng để lấy cả thành phần cơ bản và hài):\n\\[\nP_{\\text{AC}} = \\frac{1}{T_1}\\int_0^{T_1} \\sum_{k} u_k(t) i_k(t)\\,dt\n\\]\nTừ đó hiệu suất biến đổi năng lượng và tổng công suất tổn hao biến thành nhiệt bên trong nghịch lưu được xác định bằng:\n\\[\n\\eta = \\frac{P_{\\text{AC}}}{P_{\\text{DC}}} \\times 100\\%, \\qquad \\Delta P = P_{\\text{DC}} - P_{\\text{AC}}\n\\]\n\nSở dĩ hai bộ nghịch lưu cùng phát ra đúng một mức công suất cơ bản \\(P_1\\) giống hệt nhau nhưng nhiệt độ của bộ công suất (khối van bán dẫn và tản nhiệt) lại có thể chênh lệch rất lớn là do tổng tổn hao nhiệt \\(\\Delta P\\) và điều kiện thoát nhiệt khác nhau ở năm yếu tố chính:\nThứ nhất là độ méo hài dòng điện (\\(\\text{THD}_i\\)): dù công suất cơ bản \\(P_1\\) như nhau, bộ nào có nhiều hài dòng hơn sẽ có dòng hiệu dụng tổng \\(I_{\\text{rms}} = I_1\\sqrt{1 + \\text{THD}_i^2}\\) lớn hơn, kéo theo tổn hao dẫn \\(I_{\\text{rms}}^2 R_{\\text{DS(on)}}\\) và tổn hao dây quấn bộ lọc tăng lên.\nThứ hai là tần số chuyển mạch \\(f_s\\) và chiến lược điều chế (ví dụ SinPWM lưỡng cực, đơn cực, SVPWM hay sáu bước): tần số \\(f_s\\) càng cao thì tổn hao đóng cắt \\(f_s(E_{\\text{bật}} + E_{\\text{tắt}})\\) tăng tuyến tính, trực tiếp làm nóng chip bán dẫn dù hiệu ứng lọc tốt hơn.\nThứ ba là đặc tính linh kiện bán dẫn: sụt áp bão hòa \\(V_{\\text{CE(sat)}}\\), điện trở dẫn \\(R_{\\text{DS(on)}}\\), sụt áp thuận \\(V_F\\) và điện tích phục hồi ngược \\(Q_{\\text{rr}}\\) của diode song song ngược (ví dụ công nghệ SiC MOSFET tỏa nhiệt ít hơn hẳn Si IGBT ở tần số cao).\nThứ tư là tổn hao trên các phần tử phụ trợ (lõi từ bộ lọc \\(L/LCL\\), điện trở \\(\\text{ESR}\\) tụ DC) và thứ năm là trở nhiệt hệ thống tản nhiệt \\(R_{\\text{th}}\\) (diện tích cánh tản nhiệt, lưu lượng quạt gió, keo tản nhiệt): ngay cả ở cùng mức tổn hao \\(\\Delta P\\), bộ có tản nhiệt kém hơn sẽ có nhiệt độ lớp tiếp giáp cao hơn nhiều."
+                  },
+                  {
+                      "id":  136,
+                      "s":  "2.7",
+                      "q":  "Dạng sóng đo được bị méo quanh điểm dòng qua 0 và có đỉnh nhọn ở cạnh xung. Giải thích nguyên nhân và cách kiểm tra.",
+                      "a":  "Hai hiện tượng đo được trên máy hiện sóng — dạng sóng dòng/áp bị méo bậc (chững lại) quanh điểm dòng qua \\(0\\) và xuất hiện các đỉnh nhọn (spike/ringing) ngay tại cạnh chuyển mạch — là hai dấu hiệu thực tế kinh điển phản ánh sự sai khác giữa mô hình nghịch lưu lý tưởng và mạch công suất thực.\n\nNguyên nhân của méo dạng sóng quanh điểm dòng đổi dấu (\\(i = 0\\)) bắt nguồn từ thời gian chết (dead-time, \\(t_d\\)) kết hợp với sụt áp dẫn của khóa và diode: trong suốt khoảng \\(t_d\\) cả hai khóa cùng nhánh đều tắt, điện áp cực nhánh không theo lệnh PWM mà bị ép bởi chiều dòng tải thông qua diode song song ngược (khi \\(i \u003e 0\\) thì diode dưới dẫn kéo cực xuống \\(N\\) làm mất bớt độ rộng xung dương; khi \\(i \u003c 0\\) thì diode trên dẫn kéo cực lên \\(P\\) làm tăng độ rộng xung dương). Sai số điện áp trung bình \\(\\Delta u_{\\text{err}} \\approx -\\text{sgn}(i)\\cdot U f_s t_d\\) đột ngột đổi dấu ngay tại thời điểm \\(i = 0\\) (cộng với sự nhảy dấu của sụt áp van \\(V_{\\text{CE}}, V_F\\)), tạo ra vết khấc/bẹp rất rõ trên dòng điện quanh trục \\(0\\) và sinh thêm hài bậc thấp (\\(3, 5, 7\\)).\n\nNguyên nhân của các đỉnh nhọn quá áp và dao động tắt dần tại cạnh xung là sự tương tác giữa tốc độ biến thiên dòng – áp rất nhanh (\\(\\frac{di}{dt}, \\frac{dv}{dt}\\)) với các phần tử ký sinh không thể tránh khỏi của mạch công suất: khi tắt khóa nhanh, điện cảm ký sinh \\(L_{\\sigma}\\) của thanh cái DC, dây nối và chân linh kiện sinh ra xung quá áp \\(u_{\\text{spike}} = L_{\\sigma}\\frac{di}{dt}\\) cộng chồng lên điện áp nguồn \\(U\\), đồng thời kích thích cộng hưởng với điện dung ký sinh của khóa tạo dao động cao tần; khi bật khóa, dòng phục hồi ngược \\(I_{\\text{rr}}\\) của diode song song ngược đối diện cũng tạo gai dòng và gai áp tương tự.\n\nQuy trình kiểm tra chẩn đoán trên mạch thực: đối chiếu đồng bộ theo thời gian ba nhóm tín hiệu là xung kích cổng \\(v_{\\text{GS}}/v_{\\text{GE}}\\) (đo kiểm tra độ rộng thời gian chết \\(t_d\\) và tốc độ cạnh lên/xuống của điện trở cổng \\(R_g\\)), dòng điện pha (dùng đầu dò dòng kẹp/Rogowski để xem độ méo tại \\(i = 0\\)) và điện áp dây/điện áp khóa (đo biên độ đỉnh quá áp để kiểm tra hệ số an toàn và hiệu quả tụ dập xung/snubber gần thanh cái).\n\nNguyên tắc an toàn đo lường bắt buộc tuyệt đối với máy hiện sóng: hầu hết các điểm đo trong nghịch lưu (như điện áp dây \\(u_{AB}\\), điện áp khóa nhánh trên \\(u_{\\text{CE},S1}\\), tín hiệu kích cổng \\(v_{\\text{GS},S1}\\)) đều là các điểm đo nổi (không nối đất, điện thế nhảy liên tục hàng trăm volt ở tần số kHz). Do vỏ kẹp mass của tất cả các kênh máy hiện sóng thường nối thông với nhau và nối trực tiếp xuống đất bảo vệ (PE) của ổ cắm điện, tuyệt đối không được kẹp dây mass của đầu dò thường vào nút chuyển mạch \\(A, B\\) hay thanh cái dương/âm (sẽ gây nổ ngắn mạch ngay lập tức qua dây tiếp địa!), và cũng tuyệt đối không được cắt dây tiếp địa bảo vệ của máy hiện sóng để đo \"nổi vỏ\" (rất nguy hiểm điện giật chết người). Bắt buộc phải sử dụng đầu dò vi sai cao áp (high-voltage differential probe) hoặc máy hiện sóng có các kênh cách ly hoàn toàn đúng cấp điện áp và băng thông định mức."
+                  }
+              ],
+    "tables":  {
+                   "motor":  {
+                                 "widths":  [
+                                                27,
+                                                28,
+                                                20,
+                                                25
+                                            ],
+                                 "rows":  [
+                                              [
+                                                  "Thời gian",
+                                                  "Phần tử dẫn",
+                                                  "u[t]",
+                                                  "Dòng tải"
+                                              ],
+                                              [
+                                                  "0 đến DT",
+                                                  "S",
+                                                  "U",
+                                                  "Tăng"
+                                              ],
+                                              [
+                                                  "DT đến t[2]",
+                                                  "D[0]",
+                                                  "0",
+                                                  "Giảm về 0"
+                                              ],
+                                              [
+                                                  "t[2] đến T",
+                                                  "Không có",
+                                                  "E",
+                                                  "Bằng 0"
+                                              ]
+                                          ]
+                             },
+                   "bid":  {
+                               "widths":  [
+                                              31,
+                                              24,
+                                              23,
+                                              22
+                                          ],
+                               "rows":  [
+                                            [
+                                                "Chiều công suất",
+                                                "Chế độ",
+                                                "L tích năng lượng",
+                                                "L nhả năng lượng"
+                                            ],
+                                            [
+                                                "Thanh cái → pin",
+                                                "Giảm áp",
+                                                "S[1]",
+                                                "D[4]"
+                                            ],
+                                            [
+                                                "Pin → thanh cái",
+                                                "Tăng áp",
+                                                "S[4]",
+                                                "D[1]"
+                                            ]
+                                        ]
+                           },
+                   "bridge4":  {
+                                   "widths":  [
+                                                  15,
+                                                  19,
+                                                  17,
+                                                  49
+                                              ],
+                                   "rows":  [
+                                                [
+                                                    "Khoảng",
+                                                    "Kích",
+                                                    "Dấu u, i",
+                                                    "Đường dòng thực tế"
+                                                ],
+                                                [
+                                                    "I",
+                                                    "S[1], S[2]",
+                                                    "+, +",
+                                                    "P → S[1] → A → tải → B → S[2] → N"
+                                                ],
+                                                [
+                                                    "II",
+                                                    "S[3], S[4]",
+                                                    "−, +",
+                                                    "N → D[4] → A → tải → B → D[3] → P"
+                                                ],
+                                                [
+                                                    "III",
+                                                    "S[3], S[4]",
+                                                    "−, −",
+                                                    "P → S[3] → B → tải → A → S[4] → N"
+                                                ],
+                                                [
+                                                    "IV",
+                                                    "S[1], S[2]",
+                                                    "+, −",
+                                                    "N → D[2] → B → tải → A → D[1] → P"
+                                                ]
+                                            ]
+                               },
+                   "uni":  {
+                               "widths":  [
+                                              11,
+                                              11,
+                                              11,
+                                              11,
+                                              20,
+                                              20,
+                                              16
+                                          ],
+                               "rows":  [
+                                            [
+                                                "S[1]",
+                                                "S[2]",
+                                                "S[3]",
+                                                "S[4]",
+                                                "u[AN]",
+                                                "u[BN]",
+                                                "u[AB]"
+                                            ],
+                                            [
+                                                "1",
+                                                "1",
+                                                "0",
+                                                "0",
+                                                "U",
+                                                "0",
+                                                "+U"
+                                            ],
+                                            [
+                                                "1",
+                                                "0",
+                                                "1",
+                                                "0",
+                                                "U",
+                                                "U",
+                                                "0"
+                                            ],
+                                            [
+                                                "0",
+                                                "1",
+                                                "0",
+                                                "1",
+                                                "0",
+                                                "0",
+                                                "0"
+                                            ],
+                                            [
+                                                "0",
+                                                "0",
+                                                "1",
+                                                "1",
+                                                "0",
+                                                "U",
+                                                "−U"
+                                            ]
+                                        ]
+                           },
+                   "six":  {
+                               "widths":  [
+                                              18,
+                                              13,
+                                              27,
+                                              14,
+                                              14,
+                                              14
+                                          ],
+                               "rows":  [
+                                            [
+                                                "Góc điện",
+                                                "ABC",
+                                                "Khóa được kích",
+                                                "u[An]/U",
+                                                "u[Bn]/U",
+                                                "u[Cn]/U"
+                                            ],
+                                            [
+                                                "0°–60°",
+                                                "101",
+                                                "S[1], S[5], S[6]",
+                                                "1/3",
+                                                "−2/3",
+                                                "1/3"
+                                            ],
+                                            [
+                                                "60°–120°",
+                                                "100",
+                                                "S[1], S[2], S[6]",
+                                                "2/3",
+                                                "−1/3",
+                                                "−1/3"
+                                            ],
+                                            [
+                                                "120°–180°",
+                                                "110",
+                                                "S[1], S[2], S[3]",
+                                                "1/3",
+                                                "1/3",
+                                                "−2/3"
+                                            ],
+                                            [
+                                                "180°–240°",
+                                                "010",
+                                                "S[2], S[3], S[4]",
+                                                "−1/3",
+                                                "2/3",
+                                                "−1/3"
+                                            ],
+                                            [
+                                                "240°–300°",
+                                                "011",
+                                                "S[3], S[4], S[5]",
+                                                "−2/3",
+                                                "1/3",
+                                                "1/3"
+                                            ],
+                                            [
+                                                "300°–360°",
+                                                "001",
+                                                "S[4], S[5], S[6]",
+                                                "−1/3",
+                                                "−1/3",
+                                                "2/3"
+                                            ]
+                                        ]
+                           },
+                   "tri":  {
+                               "widths":  [
+                                              20,
+                                              16,
+                                              16,
+                                              16,
+                                              16,
+                                              16
+                                          ],
+                               "rows":  [
+                                            [
+                                                "Góc điện",
+                                                "ABC",
+                                                "u[AB]",
+                                                "u[BC]",
+                                                "u[CA]",
+                                                "Cạnh 0 V"
+                                            ],
+                                            [
+                                                "0°–60°",
+                                                "101",
+                                                "+U",
+                                                "−U",
+                                                "0",
+                                                "CA"
+                                            ],
+                                            [
+                                                "60°–120°",
+                                                "100",
+                                                "+U",
+                                                "0",
+                                                "−U",
+                                                "BC"
+                                            ],
+                                            [
+                                                "120°–180°",
+                                                "110",
+                                                "0",
+                                                "+U",
+                                                "−U",
+                                                "AB"
+                                            ],
+                                            [
+                                                "180°–240°",
+                                                "010",
+                                                "−U",
+                                                "+U",
+                                                "0",
+                                                "CA"
+                                            ],
+                                            [
+                                                "240°–300°",
+                                                "011",
+                                                "−U",
+                                                "0",
+                                                "+U",
+                                                "BC"
+                                            ],
+                                            [
+                                                "300°–360°",
+                                                "001",
+                                                "0",
+                                                "−U",
+                                                "+U",
+                                                "AB"
+                                            ]
+                                        ]
+                           }
+               }
 };
