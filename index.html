@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f32">
+<title>EE2021 · Ôn tập Điện tử công suất (Nhóm đồng bộ)</title>
+<meta name="description" content="Ôn lý thuyết theo từng mạch DC–DC và DC–AC, tự trả lời, đối chiếu lời giải và đồng bộ ngân hàng câu hỏi theo nhóm.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ui.css">
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script defer src="firebase-config.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bank.js"></script>
+<script defer src="topics.js"></script>
+<script defer src="lingua.js"></script>
+<script defer src="assist.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<div id="shade" data-action="navclose"></div>
+<aside id="sidenav" aria-label="Danh mục ôn tập">
+ <div class="brand"><img src="mark.svg" width="42" alt=""><div><strong>EE2021</strong><span>Điện tử công suất</span></div><button class="icon phone" data-action="navclose" data-icon="x" title="Đóng mục lục"></button></div>
+ <div class="navbody"><div id="syncbox"></div><div id="progress"></div><nav id="nav" aria-label="Chọn mạch"></nav></div>
+ <div class="footnav"><button data-action="data"><i data-icon="share"></i>Chia sẻ &amp; dữ liệu</button><button class="icon" data-action="trash" data-icon="bin" title="Thùng rác"></button></div>
+</aside>
+<div id="right">
+<header>
+ <button class="icon phone" data-action="nav" data-icon="menu" title="Mục lục"></button>
+ <label class="search"><i data-icon="search"></i><input id="seek" type="search" autocomplete="off" placeholder="Tìm câu hỏi, mạch, từ khóa..." aria-label="Tìm trong toàn bộ câu hỏi"><kbd>/</kbd></label>
+ <button class="light" data-action="assist" aria-label="Trợ lý AI"><i data-icon="spark"></i><span>Trợ lý AI</span></button>
+ <button class="primary" data-action="add" aria-label="Thêm câu hỏi"><i data-icon="plus"></i><span>Thêm câu hỏi</span></button>
+</header>
+<main id="main">
+ <div id="intro"></div><div id="controls"></div><section id="questions" aria-label="Danh sách câu hỏi"></section>
+</main></div>
+<dialog id="box" aria-labelledby="dialogtitle"></dialog>
+<dialog id="chat" aria-label="Trợ lý tạo câu hỏi">
+ <div class="modalhead"><div class="row"><i data-icon="spark"></i><h2>Trợ lý soạn câu</h2></div><button class="icon" data-action="closechat" data-icon="x" title="Đóng trợ lý"></button></div>
+ <div class="config">
+  <label>Mạch<select id="chatsec"></select></label>
+  <label>Cách tạo<select id="mode"><option value="quick">Gợi ý nhanh</option><option value="model">AI trên máy</option><option value="gpt">Qua ChatGPT</option></select></label>
+ </div>
+ <div id="modenote"></div>
+ <div id="thread" aria-live="polite"></div>
+ <div id="prompts"></div>
+ <form id="send"><textarea id="prompt" required maxlength="1200" rows="2" aria-label="Yêu cầu tạo câu hỏi" placeholder="Ví dụ, tạo 2 câu về đường dòng khi ngắt khóa"></textarea><button class="primary icon" aria-label="Gửi yêu cầu" data-icon="send"></button></form>
+</dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="loadfile" accept=".json,application/json" hidden>
+<noscript>Vui lòng bật JavaScript để sử dụng trang ôn tập EE2021.</noscript>
+</body></html>
