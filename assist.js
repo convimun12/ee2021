@@ -83,7 +83,7 @@ function quickDraft(t,s,n){
 }
 function modelPrompt(t,s,n){
  const context=rankQuestions(t,s).slice(0,3).map(r=>r.q+' '+r.a+(r.table?' '+BANK.tables[r.table].rows.map(a=>a.join(' ')).join(' / '):'')).join('\n');
- return `Soạn ${n} câu hỏi tự luận mới và đáp án bằng tiếng Việt cho học phần EE2021, mạch ${sec(s).title}. Yêu cầu của sinh viên: ${t}\nBám sát kiến thức dưới đây. Phát biểu đủ giả thiết, đáp án giải thích nguyên nhân và hệ quả trong 3–5 câu, đúng chiều dòng và số hiệu khóa. Không trích dẫn, không lặp lại câu mẫu. Chỉ trả về JSON hợp lệ dạng {"items":[{"q":"Câu hỏi","a":"Đáp án"}]}. Mẫu tham khảo:\n${context}`
+ return `Soạn ${n} câu hỏi tự luận mới và đáp án bằng tiếng Việt cho học phần EE2021, mạch ${sec(s).title}. Yêu cầu của sinh viên: ${t}\nBám sát kiến thức dưới đây. Phát biểu đủ giả thiết. Đáp án viết theo văn phong tự luận chuẩn bài thi: chia 4–6 đoạn văn xuôi mạch lạc (ngăn cách bằng dòng trống, không gạch đầu dòng), trình bày rõ công thức lý tưởng (dùng LaTeX \\[...\\] cho công thức tách dòng và \\(...\\) cho ký hiệu trong dòng), phân tích cơ chế vật lý (đường dòng, tích/nhả năng lượng, đúng số hiệu khóa/diode), liên hệ hệ quả thực tế/trường hợp biên và kết luận ngắn gọn. Không trích dẫn, không lặp lại câu mẫu. Chỉ trả về JSON hợp lệ dạng {"items":[{"q":"Câu hỏi","a":"Đáp án"}]}. Mẫu tham khảo:\n${context}`
 }
 function bubble(text,user=false){
  const el=document.createElement('div');el.className='bubble'+(user?' user':'');el.textContent=text;$('thread').appendChild(el);scrollChat();return el
@@ -94,7 +94,7 @@ function choices(rows,kind){
  rows.forEach(x=>{
  const j=previousDrafts.push(x)-1;seenPrompts.add(x.q);
  const el=document.createElement('div');el.className='suggestion';
- el.innerHTML=`<div class="number">${esc(kind)} · ${esc(sec(x.s).short)}</div><p><strong>${rich(x.q)}</strong></p><p>${rich(x.a)}</p><div class="chatbuttons"><button data-action="preview" data-value="${j}" class="outline">${icon('edit')}Xem và thêm</button></div>`;
+ el.innerHTML=`<div class="number">${esc(kind)} · ${esc(sec(x.s).short)}</div><p><strong>${rich(x.q)}</strong></p><div class="answer">${renderAnswer(x.a)}</div><div class="chatbuttons"><button data-action="preview" data-value="${j}" class="outline">${icon('edit')}Xem và thêm</button></div>`;
  $('thread').append(el)
  });scrollChat()
 }

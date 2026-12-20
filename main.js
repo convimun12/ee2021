@@ -15,7 +15,49 @@ const PATHS={
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${PATHS[k]}"/></svg>`;
 const $=s=>document.getElementById(s), $$=s=>[...document.querySelectorAll(s)], sec=id=>BANK.sections.find(o=>o.id===id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const rich=s=>esc(s).replace(/([A-Za-zΔ]+)\[([^\]\n]{1,10})\]/g,'<span class="math">$1<sub>$2</sub></span>');
+function renderTex(expr,displayMode=false){
+ const tex=String(expr||'').trim();
+ if(!tex)return '';
+ if(window.katex){
+  try{return katex.renderToString(tex,{displayMode,throwOnError:false,strict:'ignore'})}
+  catch{}
+ }
+ return `<code class="texfallback">${esc(tex)}</code>`;
+}
+const richPlain=s=>esc(s).replace(/([A-Za-zΔ]+)\[([^\]\n]{1,10})\]/g,'<span class="math">$1<sub>$2</sub></span>');
+function rich(s){
+ const str=String(s??'');
+ const re=/(\\\([\s\S]*?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$)/g;
+ let out='',last=0,m;
+ while((m=re.exec(str))){
+  if(m.index>last)out+=richPlain(str.slice(last,m.index));
+  const tok=m[0];
+  const expr=tok.startsWith('\\(')?tok.slice(2,-2):tok.slice(1,-1);
+  out+=renderTex(expr,false);
+  last=re.lastIndex;
+ }
+ if(last<str.length)out+=richPlain(str.slice(last));
+ return out;
+}
+function renderAnswer(text){
+ const str=String(text??'');
+ const re=/(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)/g;
+ let out='',last=0,m;
+ const pushParas=chunk=>{
+  for(const line of chunk.split('\n').map(t=>t.trim()).filter(Boolean)){
+   out+=`<p>${rich(line)}</p>`;
+  }
+ };
+ while((m=re.exec(str))){
+  if(m.index>last)pushParas(str.slice(last,m.index));
+  const tok=m[0];
+  const expr=tok.slice(2,-2);
+  out+=`<div class="mathblock">${renderTex(expr,true)}</div>`;
+  last=re.lastIndex;
+ }
+ if(last<str.length)pushParas(str.slice(last));
+ return out;
+}
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d').replace(/[\[\]]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const safeid=()=>Date.now()*100+Math.floor(Math.random()*100);
 const box=$('box'),chat=$('chat'),KEY='ee2021:local:v2';
@@ -211,7 +253,7 @@ function card(q){
  </div></div>
  <button type="button" class="qtext" data-action="toggle" aria-expanded="${open}">${rich(q.q)}</button>
  ${single?`<textarea class="pad" aria-label="Câu trả lời của bạn" rows="4" placeholder="Viết lập luận của bạn trước khi xem đáp án…">${esc(practice.notes[q.id]||'')}</textarea>`:''}
- ${open?`<div class="answer"><h3>Đáp án</h3>${q.a.split('\n').map(t=>`<p>${rich(t)}</p>`).join('')}${tableOf(q)}</div>`:''}
+ ${open?`<div class="answer"><h3>Đáp án</h3>${renderAnswer(q.a)}${tableOf(q)}</div>`:''}
  <div class="qfoot">${btn('toggle',open?'Ẩn đáp án':'Xem đáp án','',open?'up':'down')}${trash?'':btn('done',q.done?'Đã thuộc':'Đánh dấu đã thuộc',q.done?'know done':'know',q.done?'check':'circle')}</div></article>`;
 }
 function renderQs(){
@@ -292,7 +334,7 @@ function edit(q=null){
  modal(q?.id?'Chỉnh sửa câu hỏi':'Thêm câu hỏi',`<form id="editform"><label class="field">Mạch<select id="sec">${sectionOptions(editItem.s)}</select></label>
  <label class="field">Câu hỏi<textarea id="newq" rows="3" required maxlength="1400" placeholder="Nhập câu hỏi tự luận…">${esc(editItem.q)}</textarea></label>
  <label class="field">Đáp án<textarea id="newa" rows="6" maxlength="6500" required placeholder="Giải thích bằng lập luận…">${esc(editItem.a)}</textarea></label>
- <p class="small">Nhập U[o] để viết U<sub>o</sub>. ${editItem.table?'Bảng trạng thái đi kèm được giữ nguyên. ':''}${syncNote}</p>
+ <p class="small">Hỗ trợ công thức LaTeX (<code>\[...\]</code>, <code>\(...\)</code>, <code>$...$</code>) hoặc <code>U[o]</code>. ${editItem.table?'Bảng trạng thái đi kèm được giữ nguyên. ':''}${syncNote}</p>
  <div class="buttons">
   ${canResetOrig?btn('resetorig','Khôi phục bản gốc','outline','restore'):''}
   ${btn('close','Hủy','outline')}
