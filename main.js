@@ -68,11 +68,12 @@ const btn=(a,t,cl='outline',k='')=>`<button type="button" class="${cl}" data-act
 $$('[data-icon]').forEach(e=>{e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)});
 
 // Dữ liệu cá nhân (lưu riêng trên từng máy): tiến độ Đã thuộc, Đã lưu, tên & mã phòng, cộng bản dự phòng cục bộ khi chưa bật Firebase.
-let local={profile:{name:'',room:''},progress:{},last:'1.1',localShared:{added:{},edits:{}}};
+let local={clientId:'',profile:{name:'',room:''},progress:{},last:'1.1',localShared:{added:{},edits:{}}};
 let badStore=false;
 try{
  const stored=JSON.parse(localStorage.getItem(KEY));
  if(stored&&typeof stored==='object'){
+  if(typeof stored.clientId==='string'&&stored.clientId)local.clientId=stored.clientId;
   if(stored.profile)local.profile={name:String(stored.profile.name||''),room:String(stored.profile.room||'')};
   if(stored.progress&&typeof stored.progress==='object')local.progress=stored.progress;
   if(sec(stored.last))local.last=stored.last;
@@ -84,6 +85,10 @@ try{
   }
  }
 }catch{badStore=true}
+if(!local.clientId){
+ local.clientId='c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+ try{localStorage.setItem(KEY,JSON.stringify(local))}catch{}
+}
 
 // Hỗ trợ đường dẫn mời nhanh ?room=xxx
 try{
@@ -101,12 +106,41 @@ try{
 
 // Kho câu hỏi đồng bộ từ Firebase (khi đã kết nối phòng)
 let remote={added:{},edits:{}};
+let members={};
+let presenceErr='';
 let syncStatus={state:'local',error:''};
 let lastLocalWriteAt=0;
 
 const usingCloud=()=>Sync.isConfigured()&&!!local.profile.room.trim();
 const shared=()=>usingCloud()?remote:local.localShared;
 const authorName=()=>local.profile.name.trim()||'Thành viên';
+const currentLabel=()=>view==='section'?current:({all:'Tất cả',stars:'Đã lưu',mine:'Nhóm thêm',trash:'Thùng rác'}[view]||current);
+
+function fmtAgo(ts){
+ const n=Number(ts);
+ if(!n||!Number.isFinite(n))return 'chưa rõ';
+ const diff=Math.max(0,Math.floor((Date.now()-n)/1000));
+ if(diff<45)return 'vừa xong';
+ if(diff<3600)return Math.floor(diff/60)+' phút trước';
+ if(diff<86400)return Math.floor(diff/3600)+' giờ trước';
+ const days=Math.floor(diff/86400);
+ if(days===1)return 'hôm qua';
+ if(days<30)return days+' ngày trước';
+ return new Date(n).toLocaleDateString('vi-VN');
+}
+
+function sectionBadge(code){
+ const s=sec(code);
+ if(s)return `${s.id} · ${s.short}`;
+ return code||'';
+}
+
+function getMemberList(){
+ return Object.entries(members||{})
+  .filter(([,m])=>m&&typeof m==='object')
+  .map(([id,m])=>({id,name:String(m.name||'Thành viên'),section:String(m.section||''),online:m.online===true,lastSeen:Number(m.lastSeen)||0}))
+  .sort((a,b)=>(b.online-a.online)||(b.lastSeen-a.lastSeen));
+}
 
 let current=sec(location.hash.slice(1))?.id||local.last,view='section',filter='all',opened=new Set(),practice=null,query='',undo=0,nextImport=null,toastTimer,editItem;
 
@@ -210,11 +244,54 @@ function renderSyncBox(){
  const sub=usingCloud()
   ?(who?`${who} · phòng ${room}`:`Phòng ${room}`)
   :(Sync.isConfigured()?'Bấm để nhập tên & mã phòng':'Bấm để cấu hình phòng nhóm');
- $('syncbox').innerHTML=`<button type="button" class="syncpill" data-action="room" title="Cài đặt tên & phòng nhóm">
+ let html=`<button type="button" class="syncpill" data-action="room" title="Cài đặt tên & phòng nhóm">
   <span class="dot ${esc(syncStatus.state)}"></span>
   <span class="synctext"><strong>${esc(labels[syncStatus.state]||labels.local)}</strong><small>${esc(sub)}</small></span>
   ${icon('users')}
  </button>`;
+ if(usingCloud()){
+  const list=getMemberList();
+  const onlineCt=list.filter(m=>m.online).length;
+  const text=presenceErr
+   ?'Thành viên · cần cập nhật Rules'
+   :`${onlineCt} đang online · ${list.length} thành viên`;
+  html+=`<button type="button" class="memberspill" data-action="members" title="Xem những ai đã vào phòng này">
+   <span class="dot ${onlineCt>0?'online':''}"></span>
+   <span>${esc(text)}</span>
+  </button>`;
+ }
+ $('syncbox').innerHTML=html;
+}
+
+function membersDialog(){
+ const list=getMemberList();
+ const note=presenceErr==='PERMISSION_DENIED'
+  ?`<p class="small warnbox">Chưa cấp quyền ghi <code>presence</code> trong Firebase Rules. Xem mục cập nhật Rules trong <code>SETUP.md</code> rồi bấm <strong>Publish</strong> là sẽ hiện danh sách online &amp; đã ghé phòng.</p>`
+  :(presenceErr?`<p class="small warnbox">${esc(presenceErr)}</p>`:'');
+ const rows=list.length
+  ?`<div class="memberlist">${list.map(m=>{
+     const isMe=m.id===local.clientId;
+     const initial=(m.name.trim()[0]||'?').toUpperCase();
+     const secTxt=sectionBadge(m.section);
+     const statusTxt=m.online?'Đang online':'Truy cập '+fmtAgo(m.lastSeen);
+     const whereTxt=secTxt?(m.online?` · đang xem ${secTxt}`:` · gần nhất ${secTxt}`):'';
+     return `<div class="memberrow">
+      <div class="avatar ${m.online?'on':''}">${esc(initial)}</div>
+      <div class="membermeta">
+       <div class="membername"><strong>${esc(m.name)}</strong>${isMe?'<span class="mebadge">bạn</span>':''}</div>
+       <small><span class="inlinedot ${m.online?'online':''}"></span>${esc(statusTxt+whereTxt)}</small>
+      </div>
+     </div>`;
+    }).join('')}</div>`
+  :`<p class="small">Chưa ghi nhận thành viên nào trong phòng này.</p>`;
+ modal(`Thành viên phòng ${local.profile.room}`,`
+  ${note}
+  <p class="small">Hiển thị những người đã vào phòng <strong>${esc(local.profile.room)}</strong> (mỗi trình duyệt được tính là 1 thiết bị).</p>
+  ${rows}
+  <div class="buttons">
+   ${btn('copyinvite','Sao chép link mời','light','share')}
+   ${btn('close','Đóng','outline')}
+  </div>`,'members');
 }
 
 function renderNav(){
@@ -274,6 +351,7 @@ function resetView(v='section',id=current,openFirst=true){
  if(openFirst&&view==='section')opened.add(visible()[0]?.id);
  try{history.replaceState(null,'','#'+current)}catch{}
  document.body.classList.remove('navopen');render();persistLocal();window.scrollTo(0,0);
+ if(usingCloud())Sync.updatePresence({name:authorName(),section:currentLabel()});
 }
 function refreshCard(id){
  if(filter!=='all'&&!practice||view==='stars'){render();return}
@@ -419,6 +497,7 @@ document.addEventListener('click',async e=>{
   case 'nav':document.body.classList.add('navopen');break;
   case 'navclose':document.body.classList.remove('navopen');break;
   case 'room':document.body.classList.remove('navopen');roomDialog();break;
+  case 'members':document.body.classList.remove('navopen');membersDialog();break;
   case 'all':case 'stars':case 'mine':case 'trash':resetView(act);break;
   case 'section':resetView('section',v);break;
   case 'toggle':if(opened.has(id))opened.delete(id);else opened.add(id);refreshCard(id);if(!opened.has(id)&&$('q'+id)?.getBoundingClientRect().top<65)$('q'+id).scrollIntoView({block:'start'});break;
@@ -465,6 +544,8 @@ document.addEventListener('click',async e=>{
 
 function connectRoom(){
  remote={added:{},edits:{}};
+ members={};
+ presenceErr='';
  if(!usingCloud()){
   Sync.disconnect();
   syncStatus={state:'local',error:''};
@@ -472,6 +553,8 @@ function connectRoom(){
   return;
  }
  Sync.connect(local.profile.room,{
+  clientId:local.clientId,
+  meta:{name:authorName(),section:currentLabel()},
   onData(data,isFirst){
    remote=data;
    const typingPad=document.activeElement?.matches('.pad');
@@ -486,6 +569,11 @@ function connectRoom(){
   onStatus(state,error){
    syncStatus={state,error};
    renderSyncBox();
+  },
+  onPresence(map,err){
+   if(err){presenceErr=err}else{presenceErr='';members=map||{}}
+   renderSyncBox();
+   if(box.open&&box.classList.contains('members'))membersDialog();
   }
  });
 }

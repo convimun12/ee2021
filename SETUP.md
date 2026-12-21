@@ -33,6 +33,11 @@ Thư mục này chạy trực tiếp bằng HTML/CSS/JS tĩnh (không cần cài
           "$qid": {
             ".write": "$roomId.matches(/^r_[a-f0-9]{16}$/) && (newData.val() == null || ((!newData.child('q').exists() || (newData.child('q').isString() && newData.child('q').val().length <= 1500)) && (!newData.child('a').exists() || (newData.child('a').isString() && newData.child('a').val().length <= 7000))))"
           }
+        },
+        "presence": {
+          "$clientId": {
+            ".write": "$roomId.matches(/^r_[a-f0-9]{16}$/) && $clientId.matches(/^[a-zA-Z0-9_-]{1,40}$/) && (newData.val() == null || (newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('online').isBoolean()))"
+          }
         }
       }
     }

@@ -1,20 +1,30 @@
 'use strict';
 
-// Lớp đồng bộ kho câu hỏi chung qua Firebase Realtime Database.
-// - Tách biệt hoàn toàn: kho câu hỏi dùng chung (added + edits) nằm trên Firebase,
-//   còn tiến độ cá nhân (Đã thuộc, Đã lưu) lưu cục bộ ở main.js.
+// Lớp đồng bộ kho câu hỏi chung & hiện diện thành viên qua Firebase Realtime Database.
+// - Tách biệt hoàn toàn: kho câu hỏi dùng chung (added + edits) và danh sách thành viên (presence)
+//   nằm trên Firebase; tiến độ cá nhân (Đã thuộc, Đã lưu) lưu cục bộ ở main.js.
 // - Nếu chưa điền FIREBASE_CONFIG.databaseURL, tự động chạy chế độ cục bộ (local fallback).
 
 const Sync = (() => {
   let dbRef = null;
   let roomRef = null;
+  let addedRef = null;
+  let editsRef = null;
+  let presenceRef = null;
+  let myPresenceRef = null;
   let connRef = null;
   let onDataCb = null;
   let onStatusCb = null;
+  let onPresenceCb = null;
   let currentRoomId = '';
+  let currentClientId = '';
+  let currentMeta = { name: '', section: '' };
   let state = 'local'; // 'local' | 'connecting' | 'online' | 'offline' | 'error'
-  let ready = false;
+  let readyAdded = false;
+  let readyEdits = false;
   let lastError = '';
+  let cacheData = { added: {}, edits: {} };
+  let isConnected = false;
 
   // Hàm băm xác định (pure JS, hoạt động giống hệt nhau trên cả HTTPS, localhost lẫn file://)
   // biến mã phòng thành khóa hợp lệ cho Firebase RTDB dạng r_<16 ký tự hex>.
@@ -53,9 +63,14 @@ const Sync = (() => {
       dbRef = firebase.database();
       connRef = dbRef.ref('.info/connected');
       connRef.on('value', (snap) => {
+        isConnected = snap.val() === true;
         if (!currentRoomId) return;
-        if (snap.val() === true) setStatus('online');
-        else if (state !== 'error') setStatus('offline');
+        if (isConnected) {
+          setStatus('online');
+          writeOnlinePresence();
+        } else if (state !== 'error') {
+          setStatus('offline');
+        }
       });
       return true;
     } catch (e) {
@@ -64,18 +79,47 @@ const Sync = (() => {
     }
   }
 
-  function detach() {
-    if (roomRef) {
-      roomRef.off();
-      roomRef = null;
-    }
-    currentRoomId = '';
-    ready = false;
+  function writeOnlinePresence() {
+    if (!myPresenceRef || !isConnected) return;
+    const ts = firebase.database.ServerValue.TIMESTAMP;
+    const payload = {
+      name: String(currentMeta.name || 'Thành viên').slice(0, 32),
+      section: String(currentMeta.section || '').slice(0, 24),
+      online: true,
+      lastSeen: ts
+    };
+    myPresenceRef.onDisconnect().update({ online: false, lastSeen: ts }).catch(() => {});
+    myPresenceRef.set(payload).catch((err) => {
+      if (onPresenceCb) onPresenceCb(null, err?.code === 'PERMISSION_DENIED' ? 'PERMISSION_DENIED' : (err?.message || 'Lỗi ghi hiện diện'));
+    });
   }
 
-  function connect(roomCode, { onData, onStatus }) {
+  function detach() {
+    if (myPresenceRef) {
+      try {
+        myPresenceRef.onDisconnect().cancel().catch(() => {});
+        myPresenceRef.update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+      } catch {}
+      myPresenceRef = null;
+    }
+    if (addedRef) { addedRef.off(); addedRef = null; }
+    if (editsRef) { editsRef.off(); editsRef = null; }
+    if (presenceRef) { presenceRef.off(); presenceRef = null; }
+    roomRef = null;
+    currentRoomId = '';
+    readyAdded = false;
+    readyEdits = false;
+    cacheData = { added: {}, edits: {} };
+  }
+
+  function emitData(isFirst) {
+    if (onDataCb) onDataCb({ added: cacheData.added, edits: cacheData.edits }, isFirst);
+  }
+
+  function connect(roomCode, { onData, onStatus, onPresence, clientId, meta }) {
     onDataCb = onData;
     onStatusCb = onStatus;
+    onPresenceCb = onPresence;
     detach();
 
     const roomId = hashRoomCode(roomCode);
@@ -90,28 +134,58 @@ const Sync = (() => {
     if (!ensureFirebase()) return false;
 
     currentRoomId = roomId;
+    currentClientId = String(clientId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || ('c_' + Date.now().toString(36));
+    if (meta) currentMeta = { ...currentMeta, ...meta };
+
     setStatus('connecting');
     roomRef = dbRef.ref('rooms/' + roomId);
+    addedRef = roomRef.child('added');
+    editsRef = roomRef.child('edits');
+    presenceRef = roomRef.child('presence');
+    myPresenceRef = presenceRef.child(currentClientId);
 
-    roomRef.on(
-      'value',
-      (snap) => {
-        const val = snap.val() || {};
-        const added = val.added && typeof val.added === 'object' ? val.added : {};
-        const edits = val.edits && typeof val.edits === 'object' ? val.edits : {};
-        const isFirst = !ready;
-        ready = true;
-        setStatus('online');
-        if (onDataCb) onDataCb({ added, edits }, isFirst);
-      },
-      (err) => {
-        const msg = err?.code === 'PERMISSION_DENIED'
-          ? 'Bị từ chối quyền truy cập Firebase Rules'
-          : (err?.message || 'Không thể đọc dữ liệu từ Firebase');
-        setStatus('error', msg);
+    const onDbErr = (err) => {
+      const msg = err?.code === 'PERMISSION_DENIED'
+        ? 'Bị từ chối quyền truy cập Firebase Rules'
+        : (err?.message || 'Không thể đọc dữ liệu từ Firebase');
+      setStatus('error', msg);
+    };
+
+    addedRef.on('value', (snap) => {
+      const val = snap.val();
+      cacheData.added = val && typeof val === 'object' ? val : {};
+      const wasReady = readyAdded && readyEdits;
+      readyAdded = true;
+      setStatus('online');
+      if (readyEdits) emitData(!wasReady);
+    }, onDbErr);
+
+    editsRef.on('value', (snap) => {
+      const val = snap.val();
+      cacheData.edits = val && typeof val === 'object' ? val : {};
+      const wasReady = readyAdded && readyEdits;
+      readyEdits = true;
+      setStatus('online');
+      if (readyAdded) emitData(!wasReady);
+    }, onDbErr);
+
+    presenceRef.on('value', (snap) => {
+      const val = snap.val();
+      const map = val && typeof val === 'object' ? val : {};
+      if (onPresenceCb) onPresenceCb(map, '');
+    }, (err) => {
+      if (onPresenceCb) {
+        onPresenceCb(null, err?.code === 'PERMISSION_DENIED' ? 'PERMISSION_DENIED' : (err?.message || 'Không đọc được danh sách thành viên'));
       }
-    );
+    });
+
+    if (isConnected) writeOnlinePresence();
     return true;
+  }
+
+  function updatePresence(meta) {
+    currentMeta = { ...currentMeta, ...meta };
+    writeOnlinePresence();
   }
 
   // Ghi/cập nhật 1 câu hỏi mới thêm (added)
@@ -167,6 +241,7 @@ const Sync = (() => {
     isConfigured,
     connect,
     disconnect: () => { detach(); setStatus('local'); },
+    updatePresence,
     saveAdded,
     saveAddedBatch,
     patchAdded,
